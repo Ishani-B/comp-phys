@@ -19,6 +19,7 @@ import argparse
 import csv
 import datetime as dt
 import json
+import re
 import os
 import time
 import urllib.error
@@ -50,13 +51,41 @@ def load_key():
     return key
 
 
+SELF_HOSTED = "Vast (self-hosted vLLM)"
+EMPTY_THOUGHT = re.compile(r"<\|channel>thought\s*<channel\|>\s*")
+
+
+def clean_self_hosted(data):
+    """vLLM's Gemma tool parser keeps special tokens, so an empty thinking marker can appear in the text.
+    Hosted APIs remove it. Only the empty marker is removed, so any real thinking would stay visible."""
+    for choice in data.get("choices", []):
+        message = choice.get("message") or {}
+        if message.get("content"):
+            message["content"] = EMPTY_THOUGHT.sub("", message["content"])
+    data["provider"] = SELF_HOSTED
+    return data
+
+
+def route(payload, key):
+    """Normal calls go to OpenRouter. With GEMMA_BASE_URL set (confirmatory run, PLAN.md Amendment 3),
+    Gemma goes to our own server instead, and the OpenRouter key is never sent there."""
+    base = os.environ.get("GEMMA_BASE_URL")
+    if not base or "gemma" not in payload.get("model", ""):
+        return URL, key, payload, False
+    sent = {k: v for k, v in payload.items() if k not in ("provider", "reasoning", "usage")}
+    sent["model"] = "google/gemma-4-31B-it"
+    sent["chat_template_kwargs"] = {"enable_thinking": False}
+    return base.rstrip("/") + "/chat/completions", "none", sent, True
+
+
 def call(payload, key, tries=10):
     """POST with retries on rate limits and server errors (waits 15s, 30s, ... up to 120s).
     Raises after the last try."""
-    body = json.dumps(payload).encode()
+    url, auth, sent, self_hosted = route(payload, key)
+    body = json.dumps(sent).encode()
     for attempt in range(1, tries + 1):
-        req = urllib.request.Request(URL, data=body, headers={
-            "Authorization": f"Bearer {key}",
+        req = urllib.request.Request(url, data=body, headers={
+            "Authorization": f"Bearer {auth}",
             "Content-Type": "application/json",
             "X-Title": "counterfactual-physics-starter",
         })
@@ -65,11 +94,11 @@ def call(payload, key, tries=10):
                 data = json.load(r)
             if "error" in data:
                 raise RuntimeError(f"OpenRouter error: {data['error']}")
-            return data
+            return clean_self_hosted(data) if self_hosted else data
         except urllib.error.HTTPError as e:
             detail = e.read().decode(errors="replace")[:500]
             if e.code in (429, 500, 502, 503, 504) and attempt < tries:
-                wait = min(15 * attempt, 120)
+                wait = min(15 * attempt, int(os.environ.get("OPENROUTER_MAX_RETRY_WAIT", 120)))
                 print(f"    HTTP {e.code}, retrying in {wait}s: {detail[:120]}")
                 time.sleep(wait)
                 continue

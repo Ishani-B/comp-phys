@@ -1,0 +1,202 @@
+run C20261123T004529Z: 1000 calls to send, 0 already logged
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 30s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 30s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 30s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 45s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 30s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  25/1000 done, $0.267 so far
+    HTTP 429, retrying in 60s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 45s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 60s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  50/1000 done, $0.615 so far
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 75s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 30s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 45s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 75s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  75/1000 done, $0.952 so far
+    HTTP 429, retrying in 90s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 60s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 90s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  100/1000 done, $1.236 so far
+    HTTP 429, retrying in 75s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 105s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  125/1000 done, $1.506 so far
+    HTTP 429, retrying in 105s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 90s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  150/1000 done, $1.788 so far
+    HTTP 429, retrying in 120s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 120s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  175/1000 done, $2.067 so far
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 120s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  200/1000 done, $2.318 so far
+    HTTP 429, retrying in 30s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 45s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 120s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  225/1000 done, $2.623 so far
+    HTTP 429, retrying in 60s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 120s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  250/1000 done, $2.880 so far
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 30s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 120s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 45s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  275/1000 done, $3.200 so far
+    HTTP 429, retrying in 60s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 120s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  300/1000 done, $3.506 so far
+    HTTP 429, retrying in 120s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 30s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  325/1000 done, $3.761 so far
+    HTTP 429, retrying in 45s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    request hung for 900s, retrying (1/3)
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 120s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 30s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 60s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  350/1000 done, $4.075 so far
+    request hung for 900s, retrying (1/3)
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 120s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 30s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 45s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 75s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  375/1000 done, $4.351 so far
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 120s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 30s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 60s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 45s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  400/1000 done, $4.626 so far
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 30s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 75s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 30s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 45s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 120s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  425/1000 done, $4.902 so far
+    HTTP 429, retrying in 45s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 60s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 90s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 60s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  450/1000 done, $5.172 so far
+    HTTP 429, retrying in 75s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 120s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 105s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  475/1000 done, $5.472 so far
+    HTTP 429, retrying in 30s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 45s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+run C20261123T010758Z: 507 calls to send, 493 already logged
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+  error on gemma|table|story|C-FF-R-06 (left for the next run): HTTP 429: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-limited upst
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 15s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+    HTTP 429, retrying in 20s: {"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"google/gemma-4-31b-it is temporarily rate-li
+run C20261123T023216Z: 520 calls to send, 480 already logged
+  25/520 done, $0.000 so far
+  50/520 done, $0.000 so far
+  75/520 done, $0.000 so far
+  100/520 done, $0.000 so far
+  125/520 done, $0.000 so far
+  150/520 done, $0.000 so far
+  175/520 done, $0.000 so far
+  200/520 done, $0.000 so far
+  225/520 done, $0.000 so far
+  250/520 done, $0.000 so far
+  275/520 done, $0.000 so far
+  300/520 done, $0.000 so far
+  325/520 done, $0.000 so far
+  350/520 done, $0.000 so far
+  375/520 done, $0.000 so far
+  400/520 done, $0.000 so far
+  425/520 done, $0.000 so far
+  450/520 done, $0.000 so far
+  475/520 done, $0.000 so far
+  500/520 done, $0.000 so far
+finished 520 calls this run, $0.000; 0 still to send

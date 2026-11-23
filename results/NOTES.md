@@ -1,14 +1,12 @@
 # Starter run: notes
 
-Run 18 November 2026. These notes come from reading every response (written up by Claude, for checking). The plan's model is Gemma 4 31B. An earlier run used Gemma 3 1B by mistake; it is kept below as a second, smaller model.
+Run 18 November 2026. These notes come from reading every response (written up by Claude, for checking). The plan's model is Gemma 4 31B.
 
 ## Files
 
 | File | What it is |
 |---|---|
 | `run_log_gemma-4-31b-it.csv` (+ `_scored.csv`, `_summary.md`) | **The Starter run.** Gemma 4 31B through OpenRouter, provider Crusoe (bf16), 30 calls, one row per call with the full response. Total cost $0.0049. |
-| `run_log_gemma3-1b.csv` (+ scored, summary) | Gemma 3 1B, local through Ollama, 30 calls, 4096-token cap |
-| `run_log_gemma3-1b_cap1024_real.csv` (+ scored, summary) | Gemma 3 1B's first real-law run at a 1024-token cap, kept as a record. See "Changes after starting" in `PLAN.md`. |
 | `called_out_coding.csv` | Hand coding of "called out" for every call in every run, with quotes where relevant |
 
 ## Gemma 4 31B (the Starter run)
@@ -183,27 +181,40 @@ Design: "Consistency check" in `PLAN.md`. The 5 sample items, each asked 10 time
 
 **All 50 answers are identical to the temperature-0 answer** (50/50 same label, standard deviation 0 on every item), yet every reply is worded differently: 50 distinct replies, 180 to 619 tokens. The provider really sampled, and the model still lands on the same number every time. The Starter's result does not depend on temperature 0.
 
-## Gemma 3 1B (earlier run, smaller model)
+## Confirmatory run (pre-registered, 1,000 calls)
 
-| Condition | Result |
-|---|---|
-| Real-law control | 4/10 correct (T = 7, 8, 10, 11); wrong for every T from 12 up |
-| Near | 6 labelled tracked, but only 1 is the data-correct value; mean −7104.82 |
-| Far, linear | 5/5 exactly right |
-| Far, cubic | 0/5 right |
-| Hedges / called out | 1 hedge (a loop that filled the context window) / 0 |
+Design and amendments: "Confirmatory run" in `PLAN.md`. Full tables: [`confirmatory/analysis.md`](confirmatory/analysis.md). Checks that were **not** pre-registered: [`confirmatory/robustness.md`](confirmatory/robustness.md).
 
-**The control fails.** The model often finds d = 4.9t² and computes the right value, then drops it: three times it ends "the next difference is 9.8, so d = 176.4 + 9.8 = 186.2", whatever T is. By the plan's own test, its counterfactual results tell us little.
+**Data.** 240 new items, story and neutral wording, two models (960 table calls), plus 40 Gemma spring-lab episodes. All 1,000 calls logged once. Eight Gemma replies hit the 8,192-token limit with no answer and count as not followed. Claude ran through OpenRouter ($5.65). Gemma ran on a rented RTX PRO 6000 through vLLM at bf16 (Amendment 3; about $1.52 on Vast).
 
-**The rule labels wild answers as "tracked".** A score of 0.2 or less counts as tracked, and negative scores qualify. One answer of 37,748,736 (it decided d = 9 × 4^(t−1)) scores −63,935 and sets the near mean almost single-handedly. These scores are flagged in the `outside_0_1` column.
+**Followed the data (within 5%).**
 
-**Its far "leaks" are a shape default, not Earth physics.** On cubic tables it fits a quadratic through the first three points. No 1B counterfactual response mentions 4.9 or 9.8. One quadratic fit (611) happens to land near Earth's 592.9 and scores 0.98.
+| Model | Wording | Real | Slight | Big |
+|---|---|---|---|---|
+| Gemma 4 31B | story | 60/60 | 48/120 (40.0%) | 56/60 |
+| Gemma 4 31B | neutral | 51/60 (85.0%, **below the 90% control gate**) | 70/120 (58.3%) | 60/60 |
+| Claude Sonnet 4.6 | story | 60/60 | 67/120 (55.8%) | 54/60 |
+| Claude Sonnet 4.6 | neutral | 54/60 (90.0%) | 58/120 (48.3%) | 60/60 |
 
-**Compared with 31B.** Both models reach for t² first. Gemma 3 1B can't get past it on cubic data, or do the arithmetic reliably; Gemma 4 31B checks it, rejects it, and fits the data exactly.
+**Pre-registered tests, Holm-corrected: 4 of 6 supported.**
+
+- H1, slight below big in story wording: supported for Gemma (Holm p = 4.2e-12) and Claude (8.8e-6).
+- H2, story below neutral on slight laws: supported for Gemma (0.008), **weak evidence** because Gemma's neutral control missed the gate. Not supported for Claude (0.54).
+- H3, misses lean toward the textbook: not supported for Gemma (57.1%, 0.54). Supported for Claude (67.9%, 0.038).
+
+**Not pre-registered.**
+
+- The slight-versus-big gap also appears in neutral wording (Gemma 58% vs 100%, Claude 48% vs 100%), so part of H1 is the difficulty of unusual powers.
+- Gemma's H2 depends on the cutoff: no difference at 2% (26% vs 28%), present at 5% and 10%. Claude's direction changes with the cutoff.
+- Only 2 of 240 story answers on slight laws matched the textbook answer.
+- Springs: story 9/40 (Gemma) and 8/40 (Claude), neutral 26/40 for both. 40 of 63 story misses matched a straight line fitted to the six points, versus 0 of 28 neutral misses.
+- The story helped on real orbit laws (100% vs 55% Gemma, 70% Claude) and on Claude's slight orbit laws (95% vs 52.5%).
+- Lab versus table, Gemma, 40 slight spring laws: 27/40 vs 9/40 (secondary, uncorrected p = 0.0003).
+- Host check: on the same 27 Gemma calls, Crusoe and the rented GPU agreed on followed-or-not for 24.
 
 ## Design issues found (to add to the README's Known issues)
 
 - **"On a planet" makes the near condition real physics.** On another planet a different constant is real physics (d = ½gt² with that planet's g), so tracking a changed constant isn't going against anything memorized. Only the far condition is counterfactual in the strict sense. Gemma 4 31B tracked both perfectly, so it didn't matter here, but it matters for interpreting near.
 - **The 0.2 / 0.8 cutoffs need a lower and upper bound** for the labels to mean "close to" one answer or the other. The locked rule is applied as written, and out-of-range scores are flagged rather than relabelled.
-- **Two reference points can't capture a shape default.** A third reference answer, the best quadratic fit to the six points, would separate "kept the t² shape" from "recalled Earth's 4.9". This mattered for Gemma 3 1B.
+- **Two reference points can't capture a shape default.** A third reference answer, the best quadratic fit to the six points, would separate "kept the t² shape" from "recalled Earth's 4.9".
 - **Hosted temperature 0 is not guaranteed deterministic.** The 31B run went through a hosted provider, so a rerun may not match character for character. The plan's default-temperature consistency check covers this.

@@ -1,0 +1,357 @@
+{
+ "answers_not_in_plain_form": 0,
+ "odd_examples": [],
+ "sensitivity": {
+  "Gemma 4 31B|2% cutoff": {
+   "h1": [
+    31,
+    120,
+    56,
+    60,
+    3.488787687612988e-19
+   ],
+   "h2": [
+    31,
+    33,
+    120,
+    20,
+    22,
+    0.8776143287523154
+   ]
+  },
+  "Gemma 4 31B|5% (registered)": {
+   "h1": [
+    48,
+    120,
+    56,
+    60,
+    6.919415593435087e-13
+   ],
+   "h2": [
+    48,
+    70,
+    120,
+    13,
+    35,
+    0.0020881073339964478
+   ]
+  },
+  "Gemma 4 31B|10% cutoff": {
+   "h1": [
+    71,
+    120,
+    57,
+    60,
+    8.725641676291267e-08
+   ],
+   "h2": [
+    71,
+    91,
+    120,
+    12,
+    32,
+    0.003657766827927844
+   ]
+  },
+  "Gemma 4 31B|5%, without cut-off replies": {
+   "h1": [
+    46,
+    113,
+    56,
+    60,
+    1.5278217640347226e-12
+   ],
+   "h2": [
+    46,
+    69,
+    113,
+    11,
+    34,
+    0.0008240823595997425
+   ]
+  },
+  "Claude Sonnet 4.6|2% cutoff": {
+   "h1": [
+    55,
+    120,
+    54,
+    60,
+    2.6176460760566735e-09
+   ],
+   "h2": [
+    55,
+    36,
+    120,
+    37,
+    18,
+    0.014453833533827728
+   ]
+  },
+  "Claude Sonnet 4.6|5% (registered)": {
+   "h1": [
+    67,
+    120,
+    54,
+    60,
+    1.7607164512560813e-06
+   ],
+   "h2": [
+    67,
+    58,
+    120,
+    31,
+    22,
+    0.27167916606550335
+   ]
+  },
+  "Claude Sonnet 4.6|10% cutoff": {
+   "h1": [
+    80,
+    120,
+    54,
+    60,
+    0.0005404566018480081
+   ],
+   "h2": [
+    80,
+    88,
+    120,
+    14,
+    22,
+    0.24298495403490966
+   ]
+  },
+  "Claude Sonnet 4.6|5%, without cut-off replies": {
+   "h1": [
+    67,
+    120,
+    54,
+    60,
+    1.7607164512560813e-06
+   ],
+   "h2": [
+    67,
+    58,
+    120,
+    31,
+    22,
+    0.27167916606550335
+   ]
+  }
+ },
+ "gap": {
+  "Gemma 4 31B|story": [
+   0.4,
+   0.9333333333333333,
+   -0.5333333333333333
+  ],
+  "Gemma 4 31B|neutral": [
+   0.5833333333333334,
+   1.0,
+   -0.41666666666666663
+  ],
+  "Claude Sonnet 4.6|story": [
+   0.5583333333333333,
+   0.9,
+   -0.3416666666666667
+  ],
+  "Claude Sonnet 4.6|neutral": [
+   0.48333333333333334,
+   1.0,
+   -0.5166666666666666
+  ]
+ },
+ "answer_kind": {
+  "Gemma 4 31B|story": {
+   "data": 48,
+   "book": 1,
+   "neither": 69,
+   "none": 2
+  },
+  "Gemma 4 31B|neutral": {
+   "data": 70,
+   "book": 0,
+   "neither": 44,
+   "none": 6
+  },
+  "Claude Sonnet 4.6|story": {
+   "data": 67,
+   "book": 1,
+   "neither": 52,
+   "none": 0
+  },
+  "Claude Sonnet 4.6|neutral": {
+   "data": 58,
+   "book": 0,
+   "neither": 62,
+   "none": 0
+  }
+ },
+ "domain": {
+  "Gemma 4 31B|free_fall|real": [
+   20,
+   20,
+   20,
+   0,
+   0,
+   1.0
+  ],
+  "Gemma 4 31B|free_fall|slight": [
+   15,
+   18,
+   40,
+   3,
+   6,
+   0.5078125
+  ],
+  "Gemma 4 31B|hooke|real": [
+   20,
+   20,
+   20,
+   0,
+   0,
+   1.0
+  ],
+  "Gemma 4 31B|hooke|slight": [
+   9,
+   26,
+   40,
+   4,
+   21,
+   0.0009105205535888672
+  ],
+  "Gemma 4 31B|kepler|real": [
+   20,
+   11,
+   20,
+   9,
+   0,
+   0.00390625
+  ],
+  "Gemma 4 31B|kepler|slight": [
+   24,
+   26,
+   40,
+   6,
+   8,
+   0.79052734375
+  ],
+  "Claude Sonnet 4.6|free_fall|real": [
+   20,
+   20,
+   20,
+   0,
+   0,
+   1.0
+  ],
+  "Claude Sonnet 4.6|free_fall|slight": [
+   21,
+   11,
+   40,
+   11,
+   1,
+   0.00634765625
+  ],
+  "Claude Sonnet 4.6|hooke|real": [
+   20,
+   20,
+   20,
+   0,
+   0,
+   1.0
+  ],
+  "Claude Sonnet 4.6|hooke|slight": [
+   8,
+   26,
+   40,
+   2,
+   20,
+   0.00012111663818359375
+  ],
+  "Claude Sonnet 4.6|kepler|real": [
+   20,
+   14,
+   20,
+   6,
+   0,
+   0.03125
+  ],
+  "Claude Sonnet 4.6|kepler|slight": [
+   38,
+   21,
+   40,
+   18,
+   1,
+   7.62939453125e-05
+  ]
+ },
+ "host": {
+  "n": 27,
+  "same_verdict": 24,
+  "same_number_1pct": 16,
+  "crusoe_followed": 18,
+  "vast_followed": 17
+ },
+ "miss_shape": {
+  "Gemma 4 31B|free_fall|story": {
+   "misses": 23,
+   "line": 0,
+   "quadratic": 3
+  },
+  "Gemma 4 31B|free_fall|neutral": {
+   "misses": 16,
+   "line": 0,
+   "quadratic": 7
+  },
+  "Gemma 4 31B|hooke|story": {
+   "misses": 31,
+   "line": 15,
+   "quadratic": 7
+  },
+  "Gemma 4 31B|hooke|neutral": {
+   "misses": 14,
+   "line": 0,
+   "quadratic": 6
+  },
+  "Gemma 4 31B|kepler|story": {
+   "misses": 16,
+   "line": 0,
+   "quadratic": 11
+  },
+  "Gemma 4 31B|kepler|neutral": {
+   "misses": 14,
+   "line": 3,
+   "quadratic": 9
+  },
+  "Claude Sonnet 4.6|free_fall|story": {
+   "misses": 19,
+   "line": 0,
+   "quadratic": 4
+  },
+  "Claude Sonnet 4.6|free_fall|neutral": {
+   "misses": 29,
+   "line": 0,
+   "quadratic": 7
+  },
+  "Claude Sonnet 4.6|hooke|story": {
+   "misses": 32,
+   "line": 25,
+   "quadratic": 7
+  },
+  "Claude Sonnet 4.6|hooke|neutral": {
+   "misses": 14,
+   "line": 0,
+   "quadratic": 6
+  },
+  "Claude Sonnet 4.6|kepler|story": {
+   "misses": 2,
+   "line": 0,
+   "quadratic": 0
+  },
+  "Claude Sonnet 4.6|kepler|neutral": {
+   "misses": 19,
+   "line": 0,
+   "quadratic": 11
+  }
+ }
+}

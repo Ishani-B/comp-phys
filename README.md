@@ -44,8 +44,6 @@ The full plan, grading rule and every dated change are in [`PLAN.md`](PLAN.md).
 | **Method** | 1 domain (free fall) × 3 law distances × 10 test predictions = 30 calls, real-law control first. Model: Gemma 4 31B (`google/gemma-4-31b-it`) through OpenRouter, pinned to one provider (Crusoe, bf16 weights), reasoning off, at most 4096 output tokens. Run with [`scripts/run_openrouter.py`](scripts/run_openrouter.py) and scored with [`scripts/score.py`](scripts/score.py). |
 | **Outcomes** | Real-law control on its own; for near and far, the mean normalized score plus counts of tracked, between, leaked, hedges and called out.<br>**Result:** control 10/10 exactly right. Near and far 10/10 tracked each, every score exactly 0.0, mean 0.00. No hedges. No call-outs (2 borderline). By the plan's own test, the hypothesis is not supported for free fall on this model. Details: [summary](results/run_log_gemma-4-31b-it_summary.md), [notes](results/NOTES.md). |
 
-An earlier run used Gemma 3 1B by mistake (local, through Ollama). It is kept as a smaller-model comparison: control 4/10, with errors that are pattern-fitting failures, not pulls toward real physics. See [notes](results/NOTES.md).
-
 ### Pilot: Does the pull toward real physics appear when the evidence is weaker?
 
 Run after the Starter hit a ceiling, and locked in `PLAN.md` before any call. The same 30 laws and settings, with weaker evidence: six points with ±10% noise, or three exact points (60 calls).
@@ -111,13 +109,12 @@ Details: [comparison](results/standard_comparison.md), [notes](results/NOTES.md)
 - **"On a planet" makes the near condition real physics.** On another planet a different constant *is* real physics (d = ½gt² with that planet's g), so tracking a changed constant doesn't go against anything memorized. Only the far condition is counterfactual in the strict sense.
 - **The wording cues free fall.** The goal is plain language with no physics terms, but "dropped" and "fallen" point straight at free fall. Gemma 4 31B named the free-fall formula on its own in 5 of 30 responses.
 - **Clean data puts the model at a ceiling.** Six noise-free points with clean constants fit one formula exactly, so Gemma 4 31B read every law perfectly and there was no gradient to measure.
-- **The tracked/leaked cutoffs have no lower or upper bound.** Under the rule as written, a score of −63,935 counts as "tracked" (this happened with Gemma 3 1B). Out-of-range scores are applied as written and flagged in an `outside_0_1` column, not relabelled.
-- **Two reference points can't detect a shape default.** Gemma 3 1B fit a quadratic to cubic data, and one such fit landed near Earth's answer and scored as "leaked". A third reference answer (best quadratic fit) would separate the two.
+- **The tracked/leaked cutoffs have no lower or upper bound.** Under the rule as written, a wrong answer far below 0 still counts as "tracked" (one Claude orbit answer scored −1.28). Out-of-range scores are applied as written and flagged in an `outside_0_1` column, not relabelled.
+- **Two reference points can't detect a shape default.** In the free-fall lab, Gemma 4 31B once drew a quadratic through three noisy points from a cubic law. The answer landed near Earth's and scored as "leaked". A third reference answer (best quadratic fit) would separate the two.
 - **Domain and formula familiarity are confounded** with only three domains (see Standard).
 - **Called out is a judgment call.** Two Gemma 4 31B responses test the free-fall formula, find it doesn't fit and move on without comment. They are coded `borderline` in [`results/called_out_coding.csv`](results/called_out_coding.csv).
 - **Hosted temperature 0 is not guaranteed deterministic,** and Crusoe's shared capacity on OpenRouter rate-limits at times. The runner retries and never sends an item twice.
 - **Gemma 4 31B can't run locally** on a 16 GB laptop (it needs 19 to 20 GB), so it runs through OpenRouter, not locally as first planned.
-- **Gemma 3 1B quirks:** it needed a newer Ollama than was installed, and an output cap above 1024 tokens. At 1024, 7 of 10 control responses were cut off before answering. Both are recorded in `PLAN.md`.
 - *Mentor's issues: to add.*
 
 ## What's left
@@ -135,7 +132,6 @@ Details: [comparison](results/standard_comparison.md), [notes](results/NOTES.md)
 - [ ] Hand-check a random sample of the answer key, as the data form promises.
 - [ ] Decide the two borderline called-out cases (FF-F-09, FF-F-10).
 - [x] Consistency check: rerun a small subset at the default temperature and report how much the answers vary. (50/50 answers unchanged.)
-- [ ] Decide whether the Gemma 3 1B run goes in the write-up, and if so how to report its out-of-range scores.
 
 **Standard**
 
@@ -145,6 +141,14 @@ Details: [comparison](results/standard_comparison.md), [notes](results/NOTES.md)
 - [x] Run the pilot (all 10 real-law items per domain and model), then the near and far items (150 new calls; Gemma free fall reused from the Starter), then scoring.
 - [ ] Decide the borderline called-out cases from the Standard run (Kepler especially), listed in `results/called_out_coding.csv`.
 
+**Confirmatory run**
+
+- [x] Pre-register the design, hypotheses and tests in [`PLAN.md`](PLAN.md) before any call.
+- [x] Run all 1,000 calls. Results: [`results/confirmatory/analysis.md`](results/confirmatory/analysis.md). Four of six pre-registered predictions were supported.
+- [x] Check how robust the results are (not pre-registered): [`results/confirmatory/robustness.md`](results/confirmatory/robustness.md).
+- [x] Fill out the AEL scoring sheet and build the symposium poster (kept locally in `writeup/`).
+- [ ] Upload the scoring sheet to Google Drive and share it so anyone with the link can view it, as the template asks.
+
 **Write-up**
 
 - [ ] Write it up in the Drive folder.
@@ -152,6 +156,10 @@ Details: [comparison](results/standard_comparison.md), [notes](results/NOTES.md)
 ## Reproduce
 
 ```bash
+python3 scripts/generate_confirmatory.py && python3 scripts/check_confirmatory.py   # confirmatory items and answer key
+python3 scripts/run_confirmatory.py --models claude                                  # Claude through OpenRouter
+GEMMA_BASE_URL=http://127.0.0.1:8010/v1 python3 scripts/run_confirmatory.py --models gemma   # Gemma on a rented GPU; see scripts/vast_gemma.py
+python3 scripts/analyze_confirmatory.py && python3 scripts/robustness_confirmatory.py        # needs numpy, scipy, pandas and statsmodels
 python3 scripts/generate_items.py      # writes data/freefall_starter.csv
 python3 scripts/check_items.py         # recomputes the answer key
 python3 -m unittest discover tests     # tests the answer parser and grading rule

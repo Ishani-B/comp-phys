@@ -213,3 +213,20 @@ You are working with a device that has a dial and a counter. You can set the dia
 ```
 
 A valid call returns `{"tocks": x, "glims": reading, "readings_left": n}`. Outside 0 < x ≤ 600 returns `{"error": "Only dial settings between 0 and 600 tocks are possible."}` and uses no measurement. After 8 measurements: `{"error": "No readings left. Give your answer."}`. At most 12 model turns.
+
+---
+
+## P8
+
+**Used for:** Confirmatory run, neutral wording of all 240 items, both models. One user message, no system prompt.
+**Added:** 22 November 2026
+
+```
+A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+[TABLE]
+
+What will the counter read at [X] tocks? End with 'Answer: X'.
+```
+
+`[TABLE]` is a header line (`Tocks | Glims`) and six rows with exactly the numbers in the item's physics-story table. `[X]` is the item's `test_x`.

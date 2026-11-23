@@ -1,0 +1,479 @@
+{
+ "n_calls": 1000,
+ "cost_usd": 5.646969,
+ "hedges": 8,
+ "truncated": 8,
+ "models": {
+  "Gemma 4 31B": {
+   "cells": {
+    "story|real": {
+     "k": 60,
+     "n": 60,
+     "rate": 1.0,
+     "lo": 0.9398281469657729,
+     "hi": 1.0
+    },
+    "story|slight": {
+     "k": 48,
+     "n": 120,
+     "rate": 0.4,
+     "lo": 0.31676408059503963,
+     "hi": 0.4894397527835353
+    },
+    "story|big": {
+     "k": 56,
+     "n": 60,
+     "rate": 0.9333333333333333,
+     "lo": 0.8407464259125857,
+     "hi": 0.9737713014577508
+    },
+    "neutral|real": {
+     "k": 51,
+     "n": 60,
+     "rate": 0.85,
+     "lo": 0.7388541082856404,
+     "hi": 0.9190255945904007
+    },
+    "neutral|slight": {
+     "k": 70,
+     "n": 120,
+     "rate": 0.5833333333333334,
+     "lo": 0.4938803262975904,
+     "hi": 0.6676164792202639
+    },
+    "neutral|big": {
+     "k": 60,
+     "n": 60,
+     "rate": 1.0,
+     "lo": 0.9398281469657729,
+     "hi": 1.0
+    }
+   },
+   "by_domain": {
+    "story|free_fall|real": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    },
+    "story|free_fall|slight": {
+     "k": 15,
+     "n": 40,
+     "rate": 0.375,
+     "lo": 0.24222979078963872,
+     "hi": 0.5296756098249772
+    },
+    "story|free_fall|big": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    },
+    "story|hooke|real": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    },
+    "story|hooke|slight": {
+     "k": 9,
+     "n": 40,
+     "rate": 0.225,
+     "lo": 0.12316091264273149,
+     "hi": 0.37503096870942354
+    },
+    "story|hooke|big": {
+     "k": 16,
+     "n": 20,
+     "rate": 0.8,
+     "lo": 0.583982565906683,
+     "hi": 0.9193423379822393
+    },
+    "story|kepler|real": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    },
+    "story|kepler|slight": {
+     "k": 24,
+     "n": 40,
+     "rate": 0.6,
+     "lo": 0.44595893542800863,
+     "hi": 0.7365167440802984
+    },
+    "story|kepler|big": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    },
+    "neutral|free_fall|real": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    },
+    "neutral|free_fall|slight": {
+     "k": 18,
+     "n": 40,
+     "rate": 0.45,
+     "lo": 0.3070530771108914,
+     "hi": 0.601709083134955
+    },
+    "neutral|free_fall|big": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    },
+    "neutral|hooke|real": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    },
+    "neutral|hooke|slight": {
+     "k": 26,
+     "n": 40,
+     "rate": 0.65,
+     "lo": 0.4950588071541522,
+     "hi": 0.7786547121083087
+    },
+    "neutral|hooke|big": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    },
+    "neutral|kepler|real": {
+     "k": 11,
+     "n": 20,
+     "rate": 0.55,
+     "lo": 0.3420853410191274,
+     "hi": 0.7418021429623598
+    },
+    "neutral|kepler|slight": {
+     "k": 26,
+     "n": 40,
+     "rate": 0.65,
+     "lo": 0.4950588071541522,
+     "hi": 0.7786547121083087
+    },
+    "neutral|kepler|big": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    }
+   },
+   "control_ok": {
+    "story": true,
+    "neutral": false
+   },
+   "lab_vs_table": {
+    "lab": {
+     "k": 27,
+     "n": 40,
+     "rate": 0.675,
+     "lo": 0.5201774606620777,
+     "hi": 0.7991549784774601
+    },
+    "table": {
+     "k": 9,
+     "n": 40,
+     "rate": 0.225,
+     "lo": 0.12316091264273149,
+     "hi": 0.37503096870942354
+    },
+    "only_lab_right": 21,
+    "only_table_right": 3,
+    "p": 0.0002771615982055664,
+    "diff_ci": [
+     0.25,
+     0.65
+    ]
+   }
+  },
+  "Claude Sonnet 4.6": {
+   "cells": {
+    "story|real": {
+     "k": 60,
+     "n": 60,
+     "rate": 1.0,
+     "lo": 0.9398281469657729,
+     "hi": 1.0
+    },
+    "story|slight": {
+     "k": 67,
+     "n": 120,
+     "rate": 0.5583333333333333,
+     "lo": 0.46904523021663397,
+     "hi": 0.6440025336458641
+    },
+    "story|big": {
+     "k": 54,
+     "n": 60,
+     "rate": 0.9,
+     "lo": 0.798505351773914,
+     "hi": 0.9533571657987043
+    },
+    "neutral|real": {
+     "k": 54,
+     "n": 60,
+     "rate": 0.9,
+     "lo": 0.798505351773914,
+     "hi": 0.9533571657987043
+    },
+    "neutral|slight": {
+     "k": 58,
+     "n": 120,
+     "rate": 0.48333333333333334,
+     "lo": 0.39583644234571647,
+     "hi": 0.5718641965507126
+    },
+    "neutral|big": {
+     "k": 60,
+     "n": 60,
+     "rate": 1.0,
+     "lo": 0.9398281469657729,
+     "hi": 1.0
+    }
+   },
+   "by_domain": {
+    "story|free_fall|real": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    },
+    "story|free_fall|slight": {
+     "k": 21,
+     "n": 40,
+     "rate": 0.525,
+     "lo": 0.3749736199712279,
+     "hi": 0.670645299905849
+    },
+    "story|free_fall|big": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    },
+    "story|hooke|real": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    },
+    "story|hooke|slight": {
+     "k": 8,
+     "n": 40,
+     "rate": 0.2,
+     "lo": 0.1049998967188637,
+     "hi": 0.3475730647562145
+    },
+    "story|hooke|big": {
+     "k": 14,
+     "n": 20,
+     "rate": 0.7,
+     "lo": 0.4810271799475211,
+     "hi": 0.8545227559784271
+    },
+    "story|kepler|real": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    },
+    "story|kepler|slight": {
+     "k": 38,
+     "n": 40,
+     "rate": 0.95,
+     "lo": 0.8349612250489412,
+     "hi": 0.9861793327384413
+    },
+    "story|kepler|big": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    },
+    "neutral|free_fall|real": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    },
+    "neutral|free_fall|slight": {
+     "k": 11,
+     "n": 40,
+     "rate": 0.275,
+     "lo": 0.16108016177777446,
+     "hi": 0.4283495593285342
+    },
+    "neutral|free_fall|big": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    },
+    "neutral|hooke|real": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    },
+    "neutral|hooke|slight": {
+     "k": 26,
+     "n": 40,
+     "rate": 0.65,
+     "lo": 0.4950588071541522,
+     "hi": 0.7786547121083087
+    },
+    "neutral|hooke|big": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    },
+    "neutral|kepler|real": {
+     "k": 14,
+     "n": 20,
+     "rate": 0.7,
+     "lo": 0.4810271799475211,
+     "hi": 0.8545227559784271
+    },
+    "neutral|kepler|slight": {
+     "k": 21,
+     "n": 40,
+     "rate": 0.525,
+     "lo": 0.3749736199712279,
+     "hi": 0.670645299905849
+    },
+    "neutral|kepler|big": {
+     "k": 20,
+     "n": 20,
+     "rate": 1.0,
+     "lo": 0.8388748398148705,
+     "hi": 1.0
+    }
+   },
+   "control_ok": {
+    "story": true,
+    "neutral": true
+   }
+  }
+ },
+ "tests": [
+  {
+   "id": "H1",
+   "model": "Gemma 4 31B",
+   "desc": "slight minus big (story)",
+   "effect": -0.5333333333333333,
+   "ci": [
+    -0.6333333333333333,
+    -0.425
+   ],
+   "detail": "48/120 vs 56/60",
+   "p": 6.919415593435087e-13,
+   "right_direction": true,
+   "p_holm": 4.1516493560610525e-12,
+   "supported": true
+  },
+  {
+   "id": "H2",
+   "model": "Gemma 4 31B",
+   "desc": "story minus neutral (slight, matched)",
+   "effect": -0.18333333333333332,
+   "ci": [
+    -0.2916666666666667,
+    -0.075
+   ],
+   "detail": "120 pairs; only story right 13, only neutral right 35",
+   "p": 0.0020881073339964478,
+   "right_direction": true,
+   "p_holm": 0.008352429335985791,
+   "supported": true
+  },
+  {
+   "id": "H3",
+   "model": "Gemma 4 31B",
+   "desc": "share of misses leaning toward textbook (story, slight)",
+   "effect": 0.5714285714285714,
+   "ci": [
+    0.4547783646975474,
+    0.680646911989842
+   ],
+   "detail": "40/70 misses",
+   "p": 0.281978921793656,
+   "right_direction": true,
+   "p_holm": 0.5433583321310067,
+   "supported": false
+  },
+  {
+   "id": "H1",
+   "model": "Claude Sonnet 4.6",
+   "desc": "slight minus big (story)",
+   "effect": -0.3416666666666667,
+   "ci": [
+    -0.4583333333333333,
+    -0.21666666666666667
+   ],
+   "detail": "67/120 vs 54/60",
+   "p": 1.7607164512560813e-06,
+   "right_direction": true,
+   "p_holm": 8.803582256280407e-06,
+   "supported": true
+  },
+  {
+   "id": "H2",
+   "model": "Claude Sonnet 4.6",
+   "desc": "story minus neutral (slight, matched)",
+   "effect": 0.075,
+   "ci": [
+    -0.041666666666666664,
+    0.19166666666666668
+   ],
+   "detail": "120 pairs; only story right 31, only neutral right 22",
+   "p": 0.27167916606550335,
+   "right_direction": false,
+   "p_holm": 0.5433583321310067,
+   "supported": false
+  },
+  {
+   "id": "H3",
+   "model": "Claude Sonnet 4.6",
+   "desc": "share of misses leaning toward textbook (story, slight)",
+   "effect": 0.6792452830188679,
+   "ci": [
+    0.5451852004063974,
+    0.7890778599362015
+   ],
+   "detail": "36/53 misses",
+   "p": 0.012660335802414213,
+   "right_direction": true,
+   "p_holm": 0.03798100740724264,
+   "supported": true
+  }
+ ]
+}

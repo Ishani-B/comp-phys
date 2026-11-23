@@ -77,5 +77,22 @@ Columns are the Starter's, with these differences:
 
 Item IDs are `HK-…` and `KP-…`. Shown values are rounded to 2 decimals; `cf_answer` comes from the exact law.
 
+## Confirmatory run
+
+Generated 22 November 2026 by [`scripts/generate_confirmatory.py`](../scripts/generate_confirmatory.py) (fixed seed 20261122) and checked by [`scripts/check_confirmatory.py`](../scripts/check_confirmatory.py). Design: "Confirmatory run" in [`PLAN.md`](../PLAN.md).
+
+| File | Items | SHA-256 |
+|---|---|---|
+| [`confirmatory_items.csv`](confirmatory_items.csv) | 240 new items: 3 domains × (20 real, 40 slightly changed, 20 very different) | `7494e765668bf04b9a800e09417b61c6a9e54e4557e34fe92c9d22c81618d451` |
+
+| Column | Meaning |
+|---|---|
+| `item_id` | `C-<FF/HK/KP>-<R/S/B>-<nn>`: confirmatory, domain, real / slight / big, number |
+| `law_distance`, `law_variant` | `real`, `slight` or `big`; variants say whether the exponent is above or below the real one |
+| `data_answer` | Correct answer under the law in the table |
+| `textbook_answer` | The real law's shape, constant fitted to the 6 points shown |
+| `gap_pct` | How far apart those two answers are, as a % of the data's answer |
+| `story_prompt`, `neutral_prompt` | The same numbers in physics wording (`P1`, `P4`, `P5`) and neutral wording (`P8`) |
+
 [Declaring your data](https://github.com/Princeton-AI-Exploration-Lab/kits-catalog/blob/main/GITHUB.md#declaring-your-data)
 explains each field and how to compute the checksum.

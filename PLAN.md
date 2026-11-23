@@ -42,6 +42,8 @@ These were not spelled out in the plan above. I fixed them before any output was
 - Same data file, same prompt `P1`, same grading rule. The real-law condition runs first.
 - Temperature 0 on a hosted provider is not guaranteed to be deterministic the way it was locally, so a rerun may not match character for character.
 
+**22 November 2026, Gemma 3 1B dropped from all reported results.** The 1B runs came from misreading "Gemma 31B" and are not part of the study. They are left out of the README, notes, blog post, scoring sheet and poster. Their raw logs stay in `results/` and the entries above stay as written, so the project's history remains accurate.
+
 ## Pilot: harder evidence (locked 18 November 2026, before any pilot call)
 
 **Why.** In the Starter, Gemma 4 31B scored exactly 0 on every counterfactual item. Six exact points make any law easy to read off, so there was no gradient to see. This pilot weakens the evidence to find out whether the pull toward real physics appears once the data are less clear.
@@ -130,6 +132,48 @@ These were not spelled out in the plan above. I fixed them before any output was
 - *If the straight-line default came from being handed a table,* choosing its own measurements removes it in both framings.
 - *If it comes from the familiar Hooke form,* the spring story's near scores stay above the neutral framing's.
 - *Claude* tracks throughout.
+
+## Confirmatory run (pre-registered 22 November 2026, before any confirmatory call)
+
+**Why.** Everything so far used about 10 questions per condition, so it was exploratory: good for finding patterns, too small to trust them. This run tests those patterns on new data, at a larger size, with the hypotheses, measures and tests fixed first.
+
+**Design.**
+- *Items:* 240 new items in `data/confirmatory_items.csv` (SHA-256 `7494e765668bf04b9a800e09417b61c6a9e54e4557e34fe92c9d22c81618d451`), none used before. Each of 3 domains (falling objects, springs, orbits) has 20 real-law, 40 slightly changed and 20 very different items. Slight and big changes each go half above and half below the real exponent.
+
+| Domain | Real exponent | Slight change | Big change |
+|---|---|---|---|
+| Falling objects | 2 | 1.6 or 2.4 | 1 or 3 |
+| Springs | 1 | 0.7 or 1.4 | 0.5 or 2 |
+| Orbits | 1.5 | 1.2 or 1.8 | 1 or 3 |
+
+- *Textbook answer:* the real law's shape with its constant fitted to the six points shown, in all three domains. A changed constant is no longer a condition, which removes the "on a planet" problem. On every changed law the data's answer and the textbook answer differ by at least 15%.
+- *Wording, matched:* every item runs twice with identical numbers: the physics story (`P1`, `P4`, `P5`) and a neutral dial with made-up units (`P8`).
+- *Models:* Gemma 4 31B (OpenRouter, Crusoe, bf16, seed 0) and Claude Sonnet 4.6 (OpenRouter, Anthropic, no seed). Temperature 0, thinking off, at most 8192 output tokens, a new chat for every call. Calls run in shuffled order, so time of day can't line up with a condition.
+- *Calls:* 240 items × 2 wordings × 2 models = **960 table calls**, plus a lab replication: the 40 slightly changed spring laws in the virtual spring lab (`P6`) on Gemma 4 31B = **40 episodes** (see the amendment below).
+
+**Primary measure (one rule for every law).** An answer **followed the data** if it is within 5% of the data's answer. No number counts as not following. This replaces the 0-to-1 cutoffs for this run, because a cutoff set as a share of the gap gets stricter when the law is close to the real one and could create a "slight changes are harder" result on its own.
+
+**Direction of a miss.** A wrong answer **leaned toward the textbook** if it moved from the data's answer in the direction of the textbook answer.
+
+**Hypotheses and tests**, each run separately for each model. All 6 p-values get a Holm correction, and a hypothesis counts as supported only if its corrected p is below 0.05 and the effect is in the stated direction.
+
+| | Hypothesis (from the exploratory runs) | Data | Test |
+|---|---|---|---|
+| H1 | Slightly changed laws are followed less often than very different laws | Story wording, 120 slight vs 60 big items | Fisher's exact |
+| H2 | Slightly changed laws are followed less often with the physics story than with the neutral dial | 120 matched pairs | Exact McNemar |
+| H3 | When the model misses a slightly changed law in the story wording, it leans toward the textbook more than half the time | Wrong answers | Exact binomial vs 50% |
+
+**Control gate.** A model and wording count as able to do the task if at least 90% of real-law items are followed. If not, its results are reported as weak evidence.
+
+**Secondary, not part of the corrected family:** results by domain; 95% confidence intervals (Wilson for rates, resampling items for differences); whether the lab beats the table on the 40 slight spring laws (exact McNemar, per model).
+
+**Amendment, 22 November 2026, after the unscored mechanics check and before any study call.** The check showed Claude costing about $0.017 per slightly-changed-law call and $0.04 per lab episode, more than earlier runs suggested. With $7.54 of credit, the original 1,040-call plan could run out partway through and leave an unbalanced dataset. Claude's 40 lab episodes are dropped, because the lab claim being retested concerns Gemma's straight-line habit, which Claude never showed. The 960 main calls, the hypotheses and the tests are unchanged. Total: **1,000 calls**. The lab-versus-table comparison is therefore Gemma only.
+
+**Amendment 2, 22 November 2026, during the run and before any confirmatory answer was scored.** Crusoe's rate limits slowed the Gemma arm to about 0.7 calls per minute, roughly 12 more hours. At Ishani's decision, this study's Gemma calls move to **Novita**: the same model (`google/gemma-4-31b-it`), the same bf16 format, seed 0, and every other setting unchanged, with no fallback to another host. So that all Gemma results come from one host, all 520 Gemma calls are sent again on Novita. The 27 Gemma calls already finished on Crusoe are kept in `results/confirmatory/crusoe_partial/` and are not analyzed. Claude's 480 calls are unaffected. The items, prompts, hypotheses, scoring and tests are unchanged. Earlier exploratory Gemma runs used Crusoe, so comparisons between them and this run also compare two hosts.
+
+**Amendment 3, 22 November 2026, replacing Amendment 2's host, before any confirmatory answer was scored and before any study call went to Novita.** An unscored test finished only 4 of 7 calls on Novita in about 20 minutes, and in a short speed test both Novita and Crusoe rejected every call with rate-limit errors. At Ishani's decision, all 520 Gemma calls run on **one GPU rented from Vast.ai**, so the study keeps the 16-bit model without depending on a shared host's limits. Server: vLLM v0.32.0 (`vllm/vllm-openai:v0.32.0`). Model: `google/gemma-4-31B-it`, revision `842da3794eaa0b77d5f08bae87a17459d91ff475`, bf16. Temperature 0, seed 0, thinking off, at most 8192 output tokens, a new chat for every call. The machine's details are saved in `results/confirmatory/vast_machine.json`. The items, prompts, hypotheses, scoring and tests are unchanged. The 27 Crusoe answers stay out of the analysis, and their agreement with the same 27 calls on Vast is reported only as a description of how much the host matters.
+
+**What would change the conclusions.** If H2 fails, the slips cannot be blamed on memory of physics: a generic curve-fitting habit explains them as well. If H1 fails, the exploratory "almost familiar" pattern did not replicate. Either result gets reported as it stands.
 
 ## Consistency check (pre-registered 19 November 2026, before any call)
 
