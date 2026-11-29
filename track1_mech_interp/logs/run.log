@@ -1,0 +1,12 @@
+2026-11-29T19:50:56+00:00 phase0 start
+2026-11-29T19:50:59+00:00 phase0 end gate0=pass pairs=200 aligned=200 orbits=40 gpu_peak_bytes=0
+2026-11-29T19:51:30+00:00 phase0 start
+2026-11-29T19:51:32+00:00 phase0 end gate0=pass pairs=200 aligned=200 orbits=40 gpu_peak_bytes=0
+2026-11-29T20:33:29+00:00 phase0 start
+2026-11-29T20:33:31+00:00 phase0 end gate0=pass pairs=200 aligned=200 orbits=40 gpu_peak_bytes=0
+2026-11-29T20:35:49+00:00 preregistration amendments 1-6 recorded in PLAN.md before GPU rental: max_new_tokens=4096 x_target=1200 gate2_exclusions_logged final_token_ranking raw_steering_vector lambdas=0.5,1.0,1.5,2.0(+0.0 baseline) left_padded_batch=8
+2026-11-29T21:02:21+00:00 phase1 start
+2026-11-29T21:05:44+00:00 phase1 end layers=60 best={"r2_neutral_to_neutral": "0.9658@36", "auroc_neutral_to_neutral": "1.0000@27", "r2_physics_to_physics": "0.9859@41", "auroc_physics_to_physics": "1.0000@27", "r2_neutral_to_physics": "0.8178@44", "auroc_neutral_to_physics": "1.0000@27", "r2_physics_to_neutral": "0.6349@28", "auroc_physics_to_neutral": "1.0000@27"} gpu_peak_bytes=62616341504
+2026-11-29T21:06:40+00:00 phase2 start
+2026-11-29T21:17:54+00:00 phase2 gate2 {"n_items": 24, "n_followed_data": 0, "n_linear_collapse": 14, "n_both_labels": 0, "n_neither_label": 10, "n_parse_fail": 0, "n_hit_token_limit": 0, "n_in_correlation": 14, "n_excluded": 10, "percent_excluded": 41.666666666666664, "percent_excluded_both": 0.0, "percent_excluded_neither": 41.666666666666664, "point_biserial": null, "mean_ld_followed_data": null, "mean_ld_linear_collapse": -21.600446428571427, "gate_passed": false}
+2026-11-29T21:17:54+00:00 phase2 HALT Verification Gate 2: forced-prefix validation

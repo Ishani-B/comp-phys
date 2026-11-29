@@ -175,6 +175,39 @@ These were not spelled out in the plan above. I fixed them before any output was
 
 **What would change the conclusions.** If H2 fails, the slips cannot be blamed on memory of physics: a generic curve-fitting habit explains them as well. If H1 fails, the exploratory "almost familiar" pattern did not replicate. Either result gets reported as it stands.
 
+## Track 1: inside Gemma 4 31B (pre-registered 29 November 2026, before any GPU was rented and before any call to the real model)
+
+**What.** Where in Gemma does a physics story pull curved spring data toward a straight line, and does removing that pull fix the answers? Ishani's specification, "Track 1: Mechanistic Interpretability of Functional-Form Priors in Gemma 4 31B" (SHA-256 `308214098bf0535a987d0e44f7fac8f6897658fb549dfc27a8cb6e1cbb0f63d9`), is the design. It is followed as written except for the amendments below, all approved by Ishani. Code, data and results: [`track1_mech_interp/`](track1_mech_interp/).
+
+**Amendments, recorded 2026-11-29T20:35+00:00.**
+
+1. *Output limit:* `max_new_tokens` 512 → **4096** in Gate 2 and Phase 3. In the confirmatory run, 0 of 40 slightly changed spring answers and 0 of 20 real-orbit answers finished within 512 tokens, and all 60 finished within 4096.
+2. *Query value:* **450 → 1200** for springs and orbit controls. At 450 the 5% bands for "followed the data" and "straight line" overlapped on 17 of the 24 test items. At 1200 they overlap on none of the 160 changed spring laws.
+3. *Gate 2:* the count and percentage of answers left out of the correlation (fitting both labels, or neither) are logged beside it.
+4. *Phase 2:* layers are ranked by final-token scores and final-token patching only. Patching the whole residual stream scores 1.0 by construction, so it is saved separately as a sanity check.
+5. *Phase 3:* the steering vector is the **raw** difference in means, not unit length, with multipliers **0.5, 1.0, 1.5, 2.0**. No pause after Phase 1. The λ = 0.0 baseline is still run, because the success criterion is defined against it.
+6. *Generation:* left-padded batches of 8 in Gate 2 and Phase 3. Phase 1 and 2 results are written to disk and copied off the machine before Phase 3.
+
+**Phase 0 rerun:** 200 of 200 pairs aligned (token length, every number's position and the final token), confirmed by a separate check of both base and prefix prompts.
+
+**Padding words.** To match lengths, the confirmatory spring prompt gained only "Several", "the end of" and "hung". None is a physics term or names a shape, and neither prompt contains any term from a list that includes force, load, elastic, stiffness, constant, linear, proportional and Hooke.
+
+**Choices where the specification is silent.** Prompts use Gemma's chat format with thinking off, as in the main study, and the forced prefix starts the model's reply. The model is pinned to the same revision as the confirmatory run. Gemma's layers sit at `model.model.language_model.layers` in this library version. Steering is applied at all three selected layers at once. The spread of the exponents over 120 items is 17 or 18 each. Attribution scores per position are aligned from the end of the prompt before averaging.
+
+**Halting.** A failed gate stops the run and writes `logs/halt_report.md`. Nothing is loosened afterward.
+
+**Outcome, 29 November 2026: halted at Verification Gate 2.** Phase 1 finished (60 layers). In Gate 2, none of the 24 held-out slightly changed spring answers followed the data, 14 matched the straight line and 10 matched neither (10 of 24 = 41.7% left out of the correlation, all "neither"). With no answers in one group, the correlation can't be computed, so the gate fails. No answer was cut off or unreadable, and a second scorer agreed on all 24. Attribution patching, exact patching and steering did **not** run. The registered scripts and data were unchanged (fingerprints match). The query of 1200 is four times past the last table point, farther than the 1.5 to 2.7 times in the confirmatory run, where 9 of 40 such answers followed the data, so the longer reach may have helped empty the "followed" group. Separating those explanations needs a new registered run.
+
+
+**File fingerprints (SHA-256) at registration:**
+
+- `data/pairs_springs.jsonl`: `728e726eb72391c13f31d18286940ada6e6406b8f48fecf1ca29ff44146d4ffc`
+- `data/controls_orbits.jsonl`: `1fb54807ae738144a1a07c5c205b06f6d1d8325c3e095fc86f636fa92fdff024`
+- `scripts/00_build_dataset.py`: `5b33775bb0ae593f8d4f711c672ef4adff31231c01fc1415b3189c8f947f8ba1`
+- `scripts/01_linear_probing.py`: `0be7c917a5944c7c2be6eb3417abcb0d0c8d57f57a30f9efc8789e1753076d19`
+- `scripts/02_patching.py`: `fd410408b371247f85e558d81091f7177e37d351a1a973e77978c1bcfb9eda13`
+- `scripts/03_caa_steering.py`: `e93f26b87aacb2933d17d1bce8ff5d2e93ee5af468839d624ab6b22e44ab65fc`
+
 ## Consistency check (pre-registered 19 November 2026, before any call)
 
 From the plan's methods change of 4 October: "Once the Starter is done, I will rerun a small subset at the default temperature as a consistency check and report how much the answers vary."
