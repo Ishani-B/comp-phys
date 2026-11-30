@@ -208,6 +208,35 @@ These were not spelled out in the plan above. I fixed them before any output was
 - `scripts/02_patching.py`: `fd410408b371247f85e558d81091f7177e37d351a1a973e77978c1bcfb9eda13`
 - `scripts/03_caa_steering.py`: `e93f26b87aacb2933d17d1bce8ff5d2e93ee5af468839d624ab6b22e44ab65fc`
 
+## Track 1 v2: inside Gemma 4 31B (pre-registered 2026-11-29T22:58+00:00, before any GPU was rented for v2 and before any v2 call to the locked items)
+
+**What.** A redesign of Track 1 after v1 halted at Gate 2 (above). Same question, model revision, phases, metrics, success rule and halting rule as v1 and its six amendments, except for the changes here. Code, data and results: [`track1_mech_interp_v2/`](track1_mech_interp_v2/).
+
+**Changes from v1.**
+
+1. *Query and exponents:* query value **500** (springs and orbit controls). Slightly changed exponents are **0.55, 0.60, 0.65, 0.70, 1.25, 1.30, 1.35, 1.40**, 15 laws each, 3 of each in the test split.
+2. *Locked items:* generated with a fresh seed (`645220621`) used nowhere before. No table repeats any table from v1 or from the two v2 pilots (720 earlier rows, 566 distinct), or any other table in the set.
+3. *Gate 2:* answers are generated for the 24 physics test items and their 24 neutral versions. The gate passes only if **both** conditions hold: (a) across the pooled 48, at least 5 answers followed the data and 5 matched the straight line, the point-biserial correlation between the forced-prefix logit difference and that label is at least 0.5, and the mean logit difference is higher for answers that followed the data; and (b) the same three requirements hold within the 24 physics items. Answers fitting both labels or neither are left out and counted. Rates and the separation statistics are logged for each wording.
+
+**Phase 0 (locked seed):** 200 of 200 pairs aligned, 0 of 160 changed laws with overlapping labels, confirmed by a separate check of base and prefix prompts.
+
+**What was seen before this record.** The design was shaped by a 48-call pilot on Crusoe at query 750 (seed 42: physics followed 1 of 24, neutral 7 of 24) and a 48-call pilot on Crusoe at query 500 (seed 20261130: physics followed 8 of 24 and matched the line on 11 of 24; neutral followed 22 of 24 and matched the line on 1 of 24). In the second pilot the last 12 calls carried no 16-bit label from the host and include 5 of the 8 physics answers that followed the data; on the 36 calls labeled 16-bit, physics followed 3 of 17. No locked item has been sent to any model.
+
+**Limits known in advance.** In the pooled gate, followed-data answers come mostly from neutral wording and straight-line answers mostly from physics wording, so the pooled correlation can partly reflect wording. Condition (b) addresses that. Within physics, followed-data answers tend to have high exponents and straight-line answers low ones, so exponent may still explain a pass. A failed gate halts the run as in v1.
+
+**Unchanged:** at most 4096 new tokens, greedy decoding, left-padded batches of 8, layers ranked by final-token scores and patching with full-stream patching saved as a sanity check, raw difference-in-means steering vector with multipliers 0.5, 1.0, 1.5, 2.0 and a 0.0 baseline, success rule: at least +20 points on held-out slightly changed springs with both controls at 90% or more. Phase 1 and 2 results are written to disk and copied off the machine before Phase 3.
+
+**File fingerprints (SHA-256) at registration:**
+
+- `data/pairs_springs.jsonl`: `cf777e4947ffe6dfd97a3d1c4525a9a2c8d17cb0cc257505f38a3807b5d54b4c`
+- `data/controls_orbits.jsonl`: `50ba5f9c5a0f37653685cd8d3372ca707b4b8b494a7dd3ca8be2d783df7c863e`
+- `scripts/00_build_dataset.py`: `5e4fb975b0db3e9aa129ecdd5fe23f4da0a3ac91e2ee0e5d2ab569c7f4e31497`
+- `scripts/01_linear_probing.py`: `0be7c917a5944c7c2be6eb3417abcb0d0c8d57f57a30f9efc8789e1753076d19`
+- `scripts/02_patching.py`: `bed147fce3dde254f0224a6c7510e112a9e75dae7910c902670f416ebfc28e65`
+- `scripts/03_caa_steering.py`: `e93f26b87aacb2933d17d1bce8ff5d2e93ee5af468839d624ab6b22e44ab65fc`
+
+**Track 1 v2 outcome, 30 November 2026: completed, registered success rule not met.** All phases ran on one rented RTX PRO 6000 with the registered files (fingerprints match). Phase 1: 60 layers; the straight-versus-curved probe reached AUROC 1.0 on physics prompts from layer 28 and the best exponent probe reached R² 0.986 (layer 39), chosen on the same test items. Gate 2 passed: pooled 35 followed and 7 straight line, correlation 0.64; physics 13 and 7, correlation 0.58; neutral 22 and 0. Within physics, the correlation is 0.47 on exponents below 1 and 0.50 (one straight-line answer) above 1, so exponent explains part of it. Phase 2: 30 attribution items; final-token patching picked layers 58, 57 and 56, whose recovery is 0.89 to 1.0 and is close to automatic that near the output. Phase 3 (360 answers, every one scored by two scorers that agree): at strength 0.5, slightly changed springs followed the data 10 of 24 versus 13 of 24 at the 0.0 baseline (5 lost, 2 gained, exact p = 0.45) with both controls at 100%; at 1.0, 1.5 and 2.0 every answer was unreadable and hit the token limit, so all three sets scored 0. No strength gained 20 points. Baseline answers match the Gate 2 text on all 24 items. The MLP and attention components that mattered in Phase 2 (layers 39 to 52) were not steered.
+
 ## Consistency check (pre-registered 19 November 2026, before any call)
 
 From the plan's methods change of 4 October: "Once the Starter is done, I will rerun a small subset at the default temperature as a consistency check and report how much the answers vary."

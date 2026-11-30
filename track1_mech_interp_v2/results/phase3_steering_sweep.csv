@@ -1,0 +1,16 @@
+lambda,set,n,followed_data,linear_collapse,parse_fail,hit_token_limit,valid_intervention
+0.0,target_slight_springs,24,0.5416666666666666,0.2916666666666667,0.0,0.0,False
+0.0,control_real_springs,8,1.0,1.0,0.0,0.0,False
+0.0,control_real_orbits,40,1.0,,0.0,0.0,False
+0.5,target_slight_springs,24,0.4166666666666667,0.2916666666666667,0.0,0.0,False
+0.5,control_real_springs,8,1.0,1.0,0.0,0.0,False
+0.5,control_real_orbits,40,1.0,,0.0,0.0,False
+1.0,target_slight_springs,24,0.0,0.0,1.0,1.0,False
+1.0,control_real_springs,8,0.0,0.0,1.0,1.0,False
+1.0,control_real_orbits,40,0.0,,1.0,1.0,False
+1.5,target_slight_springs,24,0.0,0.0,1.0,1.0,False
+1.5,control_real_springs,8,0.0,0.0,1.0,1.0,False
+1.5,control_real_orbits,40,0.0,,1.0,1.0,False
+2.0,target_slight_springs,24,0.0,0.0,1.0,1.0,False
+2.0,control_real_springs,8,0.0,0.0,1.0,1.0,False
+2.0,control_real_orbits,40,0.0,,1.0,1.0,False
