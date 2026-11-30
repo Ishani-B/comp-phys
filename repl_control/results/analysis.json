@@ -1,0 +1,99 @@
+{
+ "n_episodes": 64,
+ "parser_disagreements": [],
+ "table": [
+  [
+   "physics",
+   "spec",
+   7,
+   16,
+   24
+  ],
+  [
+   "physics",
+   "study",
+   7,
+   16,
+   24
+  ],
+  [
+   "neutral",
+   "spec",
+   22,
+   0,
+   24
+  ],
+  [
+   "neutral",
+   "study",
+   22,
+   0,
+   24
+  ]
+ ],
+ "tests": {
+  "physics|followed|tool vs no tool": [
+   2,
+   8,
+   0.109375
+  ],
+  "physics|straight line|tool vs no tool": [
+   9,
+   0,
+   0.00390625
+  ],
+  "neutral|followed|tool vs no tool": [
+   1,
+   1,
+   1.0
+  ],
+  "neutral|straight line|tool vs no tool": [
+   0,
+   0,
+   1.0
+  ],
+  "physics vs neutral with Python|followed": [
+   1,
+   16,
+   0.000274658203125
+  ],
+  "physics vs neutral with Python|straight line": [
+   16,
+   0,
+   3.0517578125e-05
+  ]
+ },
+ "behaviour": {
+  "slight|physics": {
+   "linear_only": 16,
+   "compared_multiple": 8,
+   "called_python": 24,
+   "power_law": 4,
+   "error_printed": 21,
+   "n": 24
+  },
+  "slight|neutral": {
+   "nonlinear_only": 2,
+   "compared_multiple": 22,
+   "called_python": 24,
+   "power_law": 21,
+   "error_printed": 20,
+   "n": 24
+  },
+  "real|physics": {
+   "python_no_model": 2,
+   "linear_only": 6,
+   "called_python": 8,
+   "power_law": 0,
+   "error_printed": 0,
+   "n": 8
+  },
+  "real|neutral": {
+   "linear_only": 8,
+   "called_python": 8,
+   "power_law": 0,
+   "error_printed": 4,
+   "n": 8
+  }
+ }
+}

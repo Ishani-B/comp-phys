@@ -1,0 +1,4 @@
+{
+ "random_seed": 20261202,
+ "note": "Hand-read 16 random episodes plus the 2 python_no_model episodes. Model-family labels agreed on all 18. The automatic printed-error flag counted an R value of a straight line as a check, and missed one neutral episode (S-S-040) that printed predicted-versus-actual values."
+}
