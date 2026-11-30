@@ -1,0 +1,36 @@
+{
+ "n": 64,
+ "parser_disagreements": [],
+ "tests": {
+  "A vs baseline|followed": [
+   6,
+   2,
+   0.2890625
+  ],
+  "A vs baseline|straight line": [
+   0,
+   6,
+   0.03125
+  ],
+  "B vs baseline|followed": [
+   16,
+   2,
+   0.001312255859375
+  ],
+  "B vs baseline|straight line": [
+   0,
+   16,
+   3.0517578125e-05
+  ],
+  "B vs A|followed": [
+   10,
+   0,
+   0.001953125
+  ],
+  "B vs A|straight line": [
+   0,
+   10,
+   0.001953125
+  ]
+ }
+}
