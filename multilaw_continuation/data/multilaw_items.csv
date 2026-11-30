@@ -1,0 +1,1513 @@
+item_id,domain,law_distance,law_variant,formula,coefficient,exponent,table,test_x,test_t,data_answer,textbook_answer,gap_pct,story_prompt_id,story_prompt,neutral_prompt_id,neutral_prompt
+M-RD-R-01,decay,real,real,y = 615.34 * exp(-0.103 * x),615.34,1,1: 555.11; 2: 500.78; 3: 451.77; 4: 407.55; 5: 367.67; 6: 331.68,10,10,219.6807,219.6807,0.0,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 555.11
+2 | 500.78
+3 | 451.77
+4 | 407.55
+5 | 367.67
+6 | 331.68
+
+How much is left after 10 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 555.11
+2 | 500.78
+3 | 451.77
+4 | 407.55
+5 | 367.67
+6 | 331.68
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-RD-R-02,decay,real,real,y = 772.45 * exp(-0.18 * x),772.45,1,1: 645.2; 2: 538.92; 3: 450.14; 4: 375.99; 5: 314.05; 6: 262.32,10,10,127.6851,127.6851,0.0,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 645.2
+2 | 538.92
+3 | 450.14
+4 | 375.99
+5 | 314.05
+6 | 262.32
+
+How much is left after 10 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 645.2
+2 | 538.92
+3 | 450.14
+4 | 375.99
+5 | 314.05
+6 | 262.32
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-RD-R-03,decay,real,real,y = 576.65 * exp(-0.119 * x),576.65,1,1: 511.95; 2: 454.52; 3: 403.52; 4: 358.25; 5: 318.06; 6: 282.37,9,9,197.5982,197.5982,0.0,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 511.95
+2 | 454.52
+3 | 403.52
+4 | 358.25
+5 | 318.06
+6 | 282.37
+
+How much is left after 9 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 511.95
+2 | 454.52
+3 | 403.52
+4 | 358.25
+5 | 318.06
+6 | 282.37
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-RD-R-04,decay,real,real,y = 928.99 * exp(-0.2 * x),928.99,1,1: 760.59; 2: 622.72; 3: 509.84; 4: 417.42; 5: 341.76; 6: 279.81,9,9,153.561,153.561,0.0,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 760.59
+2 | 622.72
+3 | 509.84
+4 | 417.42
+5 | 341.76
+6 | 279.81
+
+How much is left after 9 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 760.59
+2 | 622.72
+3 | 509.84
+4 | 417.42
+5 | 341.76
+6 | 279.81
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-RD-S-01,decay,slight,slight_lower,y = 476.69 * exp(-0.387 * x^0.6),476.69,0.6,1: 323.72; 2: 265.15; 3: 225.59; 4: 195.93; 5: 172.5; 6: 153.38,10,10,102.1244,78.8827,22.8,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 323.72
+2 | 265.15
+3 | 225.59
+4 | 195.93
+5 | 172.5
+6 | 153.38
+
+How much is left after 10 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 323.72
+2 | 265.15
+3 | 225.59
+4 | 195.93
+5 | 172.5
+6 | 153.38
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-RD-S-02,decay,slight,slight_lower,y = 485.54 * exp(-0.526 * x^0.63),485.54,0.63,1: 286.94; 2: 215.13; 3: 169.75; 4: 137.76; 5: 113.91; 6: 95.48,10,10,51.4934,34.8402,32.3,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 286.94
+2 | 215.13
+3 | 169.75
+4 | 137.76
+5 | 113.91
+6 | 95.48
+
+How much is left after 10 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 286.94
+2 | 215.13
+3 | 169.75
+4 | 137.76
+5 | 113.91
+6 | 95.48
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-RD-S-03,decay,slight,slight_lower,y = 372.38 * exp(-0.348 * x^0.66),372.38,0.66,1: 262.94; 2: 214.87; 3: 181.51; 4: 156.19; 5: 136.08; 6: 119.64,9,9,84.4451,70.371,16.7,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 262.94
+2 | 214.87
+3 | 181.51
+4 | 156.19
+5 | 136.08
+6 | 119.64
+
+How much is left after 9 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 262.94
+2 | 214.87
+3 | 181.51
+4 | 156.19
+5 | 136.08
+6 | 119.64
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-RD-S-04,decay,slight,slight_lower,y = 436.61 * exp(-0.547 * x^0.69),436.61,0.69,1: 252.66; 2: 180.65; 3: 135.87; 4: 105.15; 5: 82.96; 6: 66.41,9,9,36.1547,25.8722,28.4,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 252.66
+2 | 180.65
+3 | 135.87
+4 | 105.15
+5 | 82.96
+6 | 66.41
+
+How much is left after 9 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 252.66
+2 | 180.65
+3 | 135.87
+4 | 105.15
+5 | 82.96
+6 | 66.41
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-RD-S-05,decay,slight,slight_lower,y = 581.07 * exp(-0.571 * x^0.72),581.07,0.72,1: 328.28; 2: 226.86; 3: 164.92; 4: 123.42; 5: 94.22; 6: 73,9,9,36.1305,25.2417,30.1,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 328.28
+2 | 226.86
+3 | 164.92
+4 | 123.42
+5 | 94.22
+6 | 73
+
+How much is left after 9 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 328.28
+2 | 226.86
+3 | 164.92
+4 | 123.42
+5 | 94.22
+6 | 73
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-RD-S-06,decay,slight,slight_lower,y = 541.12 * exp(-0.383 * x^0.75),541.12,0.75,1: 368.94; 2: 284.15; 3: 226.01; 4: 183.16; 5: 150.36; 6: 124.63,10,10,62.7949,48.119,23.4,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 368.94
+2 | 284.15
+3 | 226.01
+4 | 183.16
+5 | 150.36
+6 | 124.63
+
+How much is left after 10 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 368.94
+2 | 284.15
+3 | 226.01
+4 | 183.16
+5 | 150.36
+6 | 124.63
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-RD-S-07,decay,slight,slight_higher,y = 534.49 * exp(-0.063 * x^1.3),534.49,1.3,1: 501.86; 2: 457.69; 3: 410.97; 4: 364.8; 5: 320.8; 6: 279.85,10,10,152.0634,181.4292,19.3,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 501.86
+2 | 457.69
+3 | 410.97
+4 | 364.8
+5 | 320.8
+6 | 279.85
+
+How much is left after 10 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 501.86
+2 | 457.69
+3 | 410.97
+4 | 364.8
+5 | 320.8
+6 | 279.85
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-RD-S-08,decay,slight,slight_higher,y = 721.21 * exp(-0.082 * x^1.33),721.21,1.33,1: 664.43; 2: 586.86; 3: 506.45; 4: 429.52; 5: 359.1; 6: 296.55,9,9,157.1233,193.6748,23.3,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 664.43
+2 | 586.86
+3 | 506.45
+4 | 429.52
+5 | 359.1
+6 | 296.55
+
+How much is left after 9 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 664.43
+2 | 586.86
+3 | 506.45
+4 | 429.52
+5 | 359.1
+6 | 296.55
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-RD-S-09,decay,slight,slight_higher,y = 607.94 * exp(-0.094 * x^1.36),607.94,1.36,1: 553.4; 2: 477.61; 3: 399.92; 4: 327.25; 5: 262.73; 6: 207.49,10,10,70.5739,104.1501,47.6,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 553.4
+2 | 477.61
+3 | 399.92
+4 | 327.25
+5 | 262.73
+6 | 207.49
+
+How much is left after 10 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 553.4
+2 | 477.61
+3 | 399.92
+4 | 327.25
+5 | 262.73
+6 | 207.49
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-RD-S-10,decay,slight,slight_higher,y = 506.66 * exp(-0.045 * x^1.39),506.66,1.39,1: 484.37; 2: 450.3; 3: 411.84; 4: 371.95; 5: 332.41; 6: 294.35,9,9,195.1377,225.4862,15.6,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 484.37
+2 | 450.3
+3 | 411.84
+4 | 371.95
+5 | 332.41
+6 | 294.35
+
+How much is left after 9 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 484.37
+2 | 450.3
+3 | 411.84
+4 | 371.95
+5 | 332.41
+6 | 294.35
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-RD-S-11,decay,slight,slight_higher,y = 450.25 * exp(-0.069 * x^1.42),450.25,1.42,1: 420.23; 2: 374.34; 3: 324.22; 4: 274.72; 5: 228.51; 6: 187.01,10,10,73.3262,106.0279,44.6,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 420.23
+2 | 374.34
+3 | 324.22
+4 | 274.72
+5 | 228.51
+6 | 187.01
+
+How much is left after 10 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 420.23
+2 | 374.34
+3 | 324.22
+4 | 274.72
+5 | 228.51
+6 | 187.01
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-RD-S-12,decay,slight,slight_higher,y = 376.57 * exp(-0.048 * x^1.45),376.57,1.45,1: 358.92; 2: 330.29; 3: 297.38; 4: 263.18; 5: 229.51; 6: 197.57,9,9,117.9124,145.0156,23.0,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 358.92
+2 | 330.29
+3 | 297.38
+4 | 263.18
+5 | 229.51
+6 | 197.57
+
+How much is left after 9 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 358.92
+2 | 330.29
+3 | 297.38
+4 | 263.18
+5 | 229.51
+6 | 197.57
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-RD-B-01,decay,big,big_power,y = 717.03 * x^-0.8,717.03,-0.8,1: 717.03; 2: 411.83; 3: 297.74; 4: 236.53; 5: 197.86; 6: 171.01,9,9,123.6355,40.8584,67.0,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 717.03
+2 | 411.83
+3 | 297.74
+4 | 236.53
+5 | 197.86
+6 | 171.01
+
+How much is left after 9 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 717.03
+2 | 411.83
+3 | 297.74
+4 | 236.53
+5 | 197.86
+6 | 171.01
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-RD-B-02,decay,big,big_power,y = 847.57 * x^-1.2,847.57,-1.2,1: 847.57; 2: 368.93; 3: 226.79; 4: 160.58; 5: 122.86; 6: 98.72,10,10,53.4781,3.265,93.9,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 847.57
+2 | 368.93
+3 | 226.79
+4 | 160.58
+5 | 122.86
+6 | 98.72
+
+How much is left after 10 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 847.57
+2 | 368.93
+3 | 226.79
+4 | 160.58
+5 | 122.86
+6 | 98.72
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-RD-B-03,decay,big,big_linear,y = 810 - 62.21 * x,810,1,1: 747.79; 2: 685.58; 3: 623.37; 4: 561.16; 5: 498.95; 6: 436.74,9,9,250.11,328.1552,31.2,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 747.79
+2 | 685.58
+3 | 623.37
+4 | 561.16
+5 | 498.95
+6 | 436.74
+
+How much is left after 9 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 747.79
+2 | 685.58
+3 | 623.37
+4 | 561.16
+5 | 498.95
+6 | 436.74
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-RD-B-04,decay,big,big_linear,y = 380.67 - 28.07 * x,380.67,1,1: 352.6; 2: 324.53; 3: 296.46; 4: 268.39; 5: 240.32; 6: 212.25,10,10,99.97,146.3827,46.4,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 352.6
+2 | 324.53
+3 | 296.46
+4 | 268.39
+5 | 240.32
+6 | 212.25
+
+How much is left after 10 hours? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 352.6
+2 | 324.53
+3 | 296.46
+4 | 268.39
+5 | 240.32
+6 | 212.25
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-IS-R-01,inverse_square,real,real,y = 7472.42 * (x/1)^-2,7472.42,-2,1: 7472.42; 2: 1868.11; 3: 830.27; 4: 467.03; 5: 298.9; 6: 207.57,10,10,74.7242,74.7242,0.0,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 7472.42
+2 | 1868.11
+3 | 830.27
+4 | 467.03
+5 | 298.9
+6 | 207.57
+
+How bright is the light at 10 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 7472.42
+2 | 1868.11
+3 | 830.27
+4 | 467.03
+5 | 298.9
+6 | 207.57
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-IS-R-02,inverse_square,real,real,y = 2292.97 * (x/1)^-2,2292.97,-2,1: 2292.97; 2: 573.24; 3: 254.77; 4: 143.31; 5: 91.72; 6: 63.69,9,9,28.3083,28.3083,0.0,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 2292.97
+2 | 573.24
+3 | 254.77
+4 | 143.31
+5 | 91.72
+6 | 63.69
+
+How bright is the light at 9 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 2292.97
+2 | 573.24
+3 | 254.77
+4 | 143.31
+5 | 91.72
+6 | 63.69
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-IS-R-03,inverse_square,real,real,y = 3453.03 * (x/1)^-2,3453.03,-2,1: 3453.03; 2: 863.26; 3: 383.67; 4: 215.81; 5: 138.12; 6: 95.92,10,10,34.5303,34.5303,0.0,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 3453.03
+2 | 863.26
+3 | 383.67
+4 | 215.81
+5 | 138.12
+6 | 95.92
+
+How bright is the light at 10 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 3453.03
+2 | 863.26
+3 | 383.67
+4 | 215.81
+5 | 138.12
+6 | 95.92
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-IS-R-04,inverse_square,real,real,y = 1907.94 * (x/1)^-2,1907.94,-2,1: 1907.94; 2: 476.99; 3: 211.99; 4: 119.25; 5: 76.32; 6: 53,9,9,23.5548,23.5548,0.0,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 1907.94
+2 | 476.99
+3 | 211.99
+4 | 119.25
+5 | 76.32
+6 | 53
+
+How bright is the light at 9 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 1907.94
+2 | 476.99
+3 | 211.99
+4 | 119.25
+5 | 76.32
+6 | 53
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-IS-S-01,inverse_square,slight,slight_lower,y = 910.15 * (x/1)^-1.45,910.15,-1.45,1: 910.15; 2: 333.13; 3: 185.05; 4: 121.93; 5: 88.23; 6: 67.73,10,10,32.2933,9.4996,70.6,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 910.15
+2 | 333.13
+3 | 185.05
+4 | 121.93
+5 | 88.23
+6 | 67.73
+
+How bright is the light at 10 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 910.15
+2 | 333.13
+3 | 185.05
+4 | 121.93
+5 | 88.23
+6 | 67.73
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-IS-S-02,inverse_square,slight,slight_lower,y = 1133.6 * (x/1)^-1.48,1133.6,-1.48,1: 1133.6; 2: 406.38; 3: 223.01; 4: 145.68; 5: 104.71; 6: 79.95,9,9,43.8713,14.5652,66.8,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 1133.6
+2 | 406.38
+3 | 223.01
+4 | 145.68
+5 | 104.71
+6 | 79.95
+
+How bright is the light at 9 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 1133.6
+2 | 406.38
+3 | 223.01
+4 | 145.68
+5 | 104.71
+6 | 79.95
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-IS-S-03,inverse_square,slight,slight_lower,y = 886.12 * (x/1)^-1.51,886.12,-1.51,1: 886.12; 2: 311.13; 3: 168.67; 4: 109.24; 5: 77.99; 6: 59.22,9,9,32.106,11.3535,64.6,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 886.12
+2 | 311.13
+3 | 168.67
+4 | 109.24
+5 | 77.99
+6 | 59.22
+
+How bright is the light at 9 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 886.12
+2 | 311.13
+3 | 168.67
+4 | 109.24
+5 | 77.99
+6 | 59.22
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-IS-S-04,inverse_square,slight,slight_lower,y = 617.99 * (x/1)^-1.54,617.99,-1.54,1: 617.99; 2: 212.52; 3: 113.82; 4: 73.08; 5: 51.83; 6: 39.14,10,10,17.823,6.3961,64.1,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 617.99
+2 | 212.52
+3 | 113.82
+4 | 73.08
+5 | 51.83
+6 | 39.14
+
+How bright is the light at 10 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 617.99
+2 | 212.52
+3 | 113.82
+4 | 73.08
+5 | 51.83
+6 | 39.14
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-IS-S-05,inverse_square,slight,slight_lower,y = 602.6 * (x/1)^-1.57,602.6,-1.57,1: 602.6; 2: 202.96; 3: 107.39; 4: 68.36; 5: 48.16; 6: 36.17,10,10,16.2192,6.2202,61.6,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 602.6
+2 | 202.96
+3 | 107.39
+4 | 68.36
+5 | 48.16
+6 | 36.17
+
+How bright is the light at 10 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 602.6
+2 | 202.96
+3 | 107.39
+4 | 68.36
+5 | 48.16
+6 | 36.17
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-IS-S-06,inverse_square,slight,slight_lower,y = 2137.26 * (x/1)^-1.6,2137.26,-1.6,1: 2137.26; 2: 705.03; 3: 368.52; 4: 232.57; 5: 162.74; 6: 121.57,9,9,63.5432,27.1652,57.2,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 2137.26
+2 | 705.03
+3 | 368.52
+4 | 232.57
+5 | 162.74
+6 | 121.57
+
+How bright is the light at 9 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 2137.26
+2 | 705.03
+3 | 368.52
+4 | 232.57
+5 | 162.74
+6 | 121.57
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-IS-S-07,inverse_square,slight,slight_higher,y = 8274.04 * (x/1)^-2.4,8274.04,-2.4,1: 8274.04; 2: 1567.64; 3: 592.42; 4: 297.01; 5: 173.86; 6: 112.24,10,10,32.9395,81.0306,146.0,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 8274.04
+2 | 1567.64
+3 | 592.42
+4 | 297.01
+5 | 173.86
+6 | 112.24
+
+How bright is the light at 10 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 8274.04
+2 | 1567.64
+3 | 592.42
+4 | 297.01
+5 | 173.86
+6 | 112.24
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-IS-S-08,inverse_square,slight,slight_higher,y = 7009.04 * (x/1)^-2.43,7009.04,-2.43,1: 7009.04; 2: 1300.64; 3: 485.57; 4: 241.35; 5: 140.33; 6: 90.11,10,10,26.0411,68.5523,163.2,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 7009.04
+2 | 1300.64
+3 | 485.57
+4 | 241.35
+5 | 140.33
+6 | 90.11
+
+How bright is the light at 10 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 7009.04
+2 | 1300.64
+3 | 485.57
+4 | 241.35
+5 | 140.33
+6 | 90.11
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-IS-S-09,inverse_square,slight,slight_higher,y = 4411.99 * (x/1)^-2.46,4411.99,-2.46,1: 4411.99; 2: 801.86; 3: 295.74; 4: 145.74; 5: 84.17; 6: 53.75,9,9,19.8243,53.2058,168.4,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 4411.99
+2 | 801.86
+3 | 295.74
+4 | 145.74
+5 | 84.17
+6 | 53.75
+
+How bright is the light at 9 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 4411.99
+2 | 801.86
+3 | 295.74
+4 | 145.74
+5 | 84.17
+6 | 53.75
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-IS-S-10,inverse_square,slight,slight_higher,y = 9902.16 * (x/1)^-2.49,9902.16,-2.49,1: 9902.16; 2: 1762.65; 3: 642.24; 4: 313.76; 5: 180.01; 6: 114.32,9,9,41.6549,119.2651,186.3,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 9902.16
+2 | 1762.65
+3 | 642.24
+4 | 313.76
+5 | 180.01
+6 | 114.32
+
+How bright is the light at 9 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 9902.16
+2 | 1762.65
+3 | 642.24
+4 | 313.76
+5 | 180.01
+6 | 114.32
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-IS-S-11,inverse_square,slight,slight_higher,y = 7945.78 * (x/1)^-2.52,7945.78,-2.52,1: 7945.78; 2: 1385.29; 3: 498.64; 4: 241.52; 5: 137.64; 6: 86.94,10,10,23.9959,77.4243,222.7,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 7945.78
+2 | 1385.29
+3 | 498.64
+4 | 241.52
+5 | 137.64
+6 | 86.94
+
+How bright is the light at 10 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 7945.78
+2 | 1385.29
+3 | 498.64
+4 | 241.52
+5 | 137.64
+6 | 86.94
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-IS-S-12,inverse_square,slight,slight_higher,y = 7076.87 * (x/1)^-2.55,7076.87,-2.55,1: 7076.87; 2: 1208.41; 3: 429.72; 4: 206.34; 5: 116.81; 6: 73.38,9,9,26.0929,85.0319,225.9,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 7076.87
+2 | 1208.41
+3 | 429.72
+4 | 206.34
+5 | 116.81
+6 | 73.38
+
+How bright is the light at 9 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 7076.87
+2 | 1208.41
+3 | 429.72
+4 | 206.34
+5 | 116.81
+6 | 73.38
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-IS-B-01,inverse_square,big,big_lower,y = 358.9 * (x/1)^-0.5,358.9,-0.5,1: 358.9; 2: 253.78; 3: 207.21; 4: 179.45; 5: 160.5; 6: 146.52,9,9,119.6333,5.3337,95.5,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 358.9
+2 | 253.78
+3 | 207.21
+4 | 179.45
+5 | 160.5
+6 | 146.52
+
+How bright is the light at 9 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 358.9
+2 | 253.78
+3 | 207.21
+4 | 179.45
+5 | 160.5
+6 | 146.52
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-IS-B-02,inverse_square,big,big_lower,y = 359.44 * (x/1)^-0.5,359.44,-0.5,1: 359.44; 2: 254.16; 3: 207.52; 4: 179.72; 5: 160.75; 6: 146.74,10,10,113.6649,4.3268,96.2,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 359.44
+2 | 254.16
+3 | 207.52
+4 | 179.72
+5 | 160.75
+6 | 146.74
+
+How bright is the light at 10 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 359.44
+2 | 254.16
+3 | 207.52
+4 | 179.72
+5 | 160.75
+6 | 146.74
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-IS-B-03,inverse_square,big,big_higher,y = 31029.32 * (x/1)^-3.5,31029.32,-3.5,1: 31029.32; 2: 2742.63; 3: 663.51; 4: 242.42; 5: 111.01; 6: 58.65,9,9,14.1881,363.2472,2460.2,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 31029.32
+2 | 2742.63
+3 | 663.51
+4 | 242.42
+5 | 111.01
+6 | 58.65
+
+How bright is the light at 9 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 31029.32
+2 | 2742.63
+3 | 663.51
+4 | 242.42
+5 | 111.01
+6 | 58.65
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-IS-B-04,inverse_square,big,big_higher,y = 43427.17 * (x/1)^-3.5,43427.17,-3.5,1: 43427.17; 2: 3838.46; 3: 928.62; 4: 339.27; 5: 155.37; 6: 82.08,10,10,13.7329,411.7907,2898.6,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 43427.17
+2 | 3838.46
+3 | 928.62
+4 | 339.27
+5 | 155.37
+6 | 82.08
+
+How bright is the light at 10 meters? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 43427.17
+2 | 3838.46
+3 | 928.62
+4 | 339.27
+5 | 155.37
+6 | 82.08
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-FF-R-01,free_fall,real,real,y = 5.08 * (x/1)^2,5.08,2,1: 5.08; 2: 20.32; 3: 45.72; 4: 81.28; 5: 127; 6: 182.88,9,9,411.48,411.48,0.0,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 5.08
+2 | 20.32
+3 | 45.72
+4 | 81.28
+5 | 127
+6 | 182.88
+
+How far has it fallen at 9 seconds? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 5.08
+2 | 20.32
+3 | 45.72
+4 | 81.28
+5 | 127
+6 | 182.88
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-FF-R-02,free_fall,real,real,y = 3.43 * (x/1)^2,3.43,2,1: 3.43; 2: 13.72; 3: 30.87; 4: 54.88; 5: 85.75; 6: 123.48,10,10,343,343,0.0,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 3.43
+2 | 13.72
+3 | 30.87
+4 | 54.88
+5 | 85.75
+6 | 123.48
+
+How far has it fallen at 10 seconds? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 3.43
+2 | 13.72
+3 | 30.87
+4 | 54.88
+5 | 85.75
+6 | 123.48
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-FF-R-03,free_fall,real,real,y = 1.22 * (x/1)^2,1.22,2,1: 1.22; 2: 4.88; 3: 10.98; 4: 19.52; 5: 30.5; 6: 43.92,9,9,98.82,98.82,0.0,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 1.22
+2 | 4.88
+3 | 10.98
+4 | 19.52
+5 | 30.5
+6 | 43.92
+
+How far has it fallen at 9 seconds? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 1.22
+2 | 4.88
+3 | 10.98
+4 | 19.52
+5 | 30.5
+6 | 43.92
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-FF-R-04,free_fall,real,real,y = 8.69 * (x/1)^2,8.69,2,1: 8.69; 2: 34.76; 3: 78.21; 4: 139.04; 5: 217.25; 6: 312.84,10,10,869,869,0.0,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 8.69
+2 | 34.76
+3 | 78.21
+4 | 139.04
+5 | 217.25
+6 | 312.84
+
+How far has it fallen at 10 seconds? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 8.69
+2 | 34.76
+3 | 78.21
+4 | 139.04
+5 | 217.25
+6 | 312.84
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-FF-S-01,free_fall,slight,slight_lower,y = 2.07 * (x/1)^1.6,2.07,1.6,1: 2.07; 2: 6.28; 3: 12.01; 4: 19.02; 5: 27.18; 6: 36.39,10,10,82.4082,106.7754,29.6,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 2.07
+2 | 6.28
+3 | 12.01
+4 | 19.02
+5 | 27.18
+6 | 36.39
+
+How far has it fallen at 10 seconds? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 2.07
+2 | 6.28
+3 | 12.01
+4 | 19.02
+5 | 27.18
+6 | 36.39
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-FF-S-02,free_fall,slight,slight_lower,y = 2.8 * (x/1)^1.6,2.8,1.6,1: 2.8; 2: 8.49; 3: 16.24; 4: 25.73; 5: 36.77; 6: 49.23,9,9,94.1773,117.0007,24.2,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 2.8
+2 | 8.49
+3 | 16.24
+4 | 25.73
+5 | 36.77
+6 | 49.23
+
+How far has it fallen at 9 seconds? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 2.8
+2 | 8.49
+3 | 16.24
+4 | 25.73
+5 | 36.77
+6 | 49.23
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-FF-S-03,free_fall,slight,slight_lower,y = 6.09 * (x/1)^1.6,6.09,1.6,1: 6.09; 2: 18.46; 3: 35.32; 4: 55.96; 5: 79.98; 6: 107.07,9,9,204.8355,254.4714,24.2,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 6.09
+2 | 18.46
+3 | 35.32
+4 | 55.96
+5 | 79.98
+6 | 107.07
+
+How far has it fallen at 9 seconds? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 6.09
+2 | 18.46
+3 | 35.32
+4 | 55.96
+5 | 79.98
+6 | 107.07
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-FF-S-04,free_fall,slight,slight_lower,y = 7.25 * (x/1)^1.6,7.25,1.6,1: 7.25; 2: 21.98; 3: 42.05; 4: 66.62; 5: 95.21; 6: 127.46,9,9,243.8518,302.9347,24.2,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 7.25
+2 | 21.98
+3 | 42.05
+4 | 66.62
+5 | 95.21
+6 | 127.46
+
+How far has it fallen at 9 seconds? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 7.25
+2 | 21.98
+3 | 42.05
+4 | 66.62
+5 | 95.21
+6 | 127.46
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-FF-S-05,free_fall,slight,slight_lower,y = 2.26 * (x/1)^1.6,2.26,1.6,1: 2.26; 2: 6.85; 3: 13.11; 4: 20.77; 5: 29.68; 6: 39.73,10,10,89.9722,116.5824,29.6,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 2.26
+2 | 6.85
+3 | 13.11
+4 | 20.77
+5 | 29.68
+6 | 39.73
+
+How far has it fallen at 10 seconds? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 2.26
+2 | 6.85
+3 | 13.11
+4 | 20.77
+5 | 29.68
+6 | 39.73
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-FF-S-06,free_fall,slight,slight_lower,y = 1.43 * (x/1)^1.6,1.43,1.6,1: 1.43; 2: 4.33; 3: 8.29; 4: 13.14; 5: 18.78; 6: 25.14,10,10,56.9293,73.7644,29.6,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 1.43
+2 | 4.33
+3 | 8.29
+4 | 13.14
+5 | 18.78
+6 | 25.14
+
+How far has it fallen at 10 seconds? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 1.43
+2 | 4.33
+3 | 8.29
+4 | 13.14
+5 | 18.78
+6 | 25.14
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-FF-S-07,free_fall,slight,slight_higher,y = 1.92 * (x/1)^2.4,1.92,2.4,1: 1.92; 2: 10.13; 3: 26.82; 4: 53.49; 5: 91.38; 6: 141.54,10,10,482.2822,374.4879,22.4,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 1.92
+2 | 10.13
+3 | 26.82
+4 | 53.49
+5 | 91.38
+6 | 141.54
+
+How far has it fallen at 10 seconds? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 1.92
+2 | 10.13
+3 | 26.82
+4 | 53.49
+5 | 91.38
+6 | 141.54
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-FF-S-08,free_fall,slight,slight_higher,y = 6.33 * (x/1)^2.4,6.33,2.4,1: 6.33; 2: 33.41; 3: 88.41; 4: 176.34; 5: 301.25; 6: 466.62,9,9,1234.769,1000.0089,19.0,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 6.33
+2 | 33.41
+3 | 88.41
+4 | 176.34
+5 | 301.25
+6 | 466.62
+
+How far has it fallen at 9 seconds? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 6.33
+2 | 33.41
+3 | 88.41
+4 | 176.34
+5 | 301.25
+6 | 466.62
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-FF-S-09,free_fall,slight,slight_higher,y = 1.36 * (x/1)^2.4,1.36,2.4,1: 1.36; 2: 7.18; 3: 18.99; 4: 37.89; 5: 64.72; 6: 100.25,9,9,265.29,214.8451,19.0,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 1.36
+2 | 7.18
+3 | 18.99
+4 | 37.89
+5 | 64.72
+6 | 100.25
+
+How far has it fallen at 9 seconds? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 1.36
+2 | 7.18
+3 | 18.99
+4 | 37.89
+5 | 64.72
+6 | 100.25
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-FF-S-10,free_fall,slight,slight_higher,y = 3.58 * (x/1)^2.4,3.58,2.4,1: 3.58; 2: 18.9; 3: 50; 4: 99.73; 5: 170.38; 6: 263.9,10,10,899.2553,698.2312,22.4,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 3.58
+2 | 18.9
+3 | 50
+4 | 99.73
+5 | 170.38
+6 | 263.9
+
+How far has it fallen at 10 seconds? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 3.58
+2 | 18.9
+3 | 50
+4 | 99.73
+5 | 170.38
+6 | 263.9
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-FF-S-11,free_fall,slight,slight_higher,y = 7.96 * (x/1)^2.4,7.96,2.4,1: 7.96; 2: 42.01; 3: 111.17; 4: 221.75; 5: 378.83; 6: 586.78,10,10,1999.4616,1552.4993,22.4,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 7.96
+2 | 42.01
+3 | 111.17
+4 | 221.75
+5 | 378.83
+6 | 586.78
+
+How far has it fallen at 10 seconds? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 7.96
+2 | 42.01
+3 | 111.17
+4 | 221.75
+5 | 378.83
+6 | 586.78
+
+What will the counter read at 10 tocks? End with 'Answer: X'."
+M-FF-S-12,free_fall,slight,slight_higher,y = 3.25 * (x/1)^2.4,3.25,2.4,1: 3.25; 2: 17.15; 3: 45.39; 4: 90.54; 5: 154.67; 6: 239.58,9,9,633.9651,513.4378,19.0,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 3.25
+2 | 17.15
+3 | 45.39
+4 | 90.54
+5 | 154.67
+6 | 239.58
+
+How far has it fallen at 9 seconds? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+1 | 3.25
+2 | 17.15
+3 | 45.39
+4 | 90.54
+5 | 154.67
+6 | 239.58
+
+What will the counter read at 9 tocks? End with 'Answer: X'."
+M-KP-R-01,kepler,real,real,y = 1.46 * (x/10)^1.5,1.46,1.5,10: 1.46; 20: 4.13; 30: 7.59; 40: 11.68; 50: 16.32; 60: 21.46,90,9,39.42,39.42,0.0,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 1.46
+20 | 4.13
+30 | 7.59
+40 | 11.68
+50 | 16.32
+60 | 21.46
+
+How many days does one full circle take at 90 thousand kilometers? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+10 | 1.46
+20 | 4.13
+30 | 7.59
+40 | 11.68
+50 | 16.32
+60 | 21.46
+
+What will the counter read at 90 tocks? End with 'Answer: X'."
+M-KP-R-02,kepler,real,real,y = 6.87 * (x/10)^1.5,6.87,1.5,10: 6.87; 20: 19.43; 30: 35.7; 40: 54.96; 50: 76.81; 60: 100.97,90,9,185.49,185.49,0.0,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 6.87
+20 | 19.43
+30 | 35.7
+40 | 54.96
+50 | 76.81
+60 | 100.97
+
+How many days does one full circle take at 90 thousand kilometers? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+10 | 6.87
+20 | 19.43
+30 | 35.7
+40 | 54.96
+50 | 76.81
+60 | 100.97
+
+What will the counter read at 90 tocks? End with 'Answer: X'."
+M-KP-R-03,kepler,real,real,y = 5.99 * (x/10)^1.5,5.99,1.5,10: 5.99; 20: 16.94; 30: 31.12; 40: 47.92; 50: 66.97; 60: 88.03,100,10,189.4204,189.4204,0.0,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 5.99
+20 | 16.94
+30 | 31.12
+40 | 47.92
+50 | 66.97
+60 | 88.03
+
+How many days does one full circle take at 100 thousand kilometers? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+10 | 5.99
+20 | 16.94
+30 | 31.12
+40 | 47.92
+50 | 66.97
+60 | 88.03
+
+What will the counter read at 100 tocks? End with 'Answer: X'."
+M-KP-R-04,kepler,real,real,y = 2.4 * (x/10)^1.5,2.4,1.5,10: 2.4; 20: 6.79; 30: 12.47; 40: 19.2; 50: 26.83; 60: 35.27,100,10,75.8947,75.8947,0.0,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 2.4
+20 | 6.79
+30 | 12.47
+40 | 19.2
+50 | 26.83
+60 | 35.27
+
+How many days does one full circle take at 100 thousand kilometers? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+10 | 2.4
+20 | 6.79
+30 | 12.47
+40 | 19.2
+50 | 26.83
+60 | 35.27
+
+What will the counter read at 100 tocks? End with 'Answer: X'."
+M-KP-S-01,kepler,slight,slight_lower,y = 5.1 * (x/10)^1.2,5.1,1.2,10: 5.1; 20: 11.72; 30: 19.06; 40: 26.92; 50: 35.18; 60: 43.79,100,10,80.8296,99.6405,23.3,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 5.1
+20 | 11.72
+30 | 19.06
+40 | 26.92
+50 | 35.18
+60 | 43.79
+
+How many days does one full circle take at 100 thousand kilometers? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+10 | 5.1
+20 | 11.72
+30 | 19.06
+40 | 26.92
+50 | 35.18
+60 | 43.79
+
+What will the counter read at 100 tocks? End with 'Answer: X'."
+M-KP-S-02,kepler,slight,slight_lower,y = 4.86 * (x/10)^1.2,4.86,1.2,10: 4.86; 20: 11.17; 30: 18.16; 40: 25.65; 50: 33.53; 60: 41.73,100,10,77.0258,94.9541,23.3,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 4.86
+20 | 11.17
+30 | 18.16
+40 | 25.65
+50 | 33.53
+60 | 41.73
+
+How many days does one full circle take at 100 thousand kilometers? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+10 | 4.86
+20 | 11.17
+30 | 18.16
+40 | 25.65
+50 | 33.53
+60 | 41.73
+
+What will the counter read at 100 tocks? End with 'Answer: X'."
+M-KP-S-03,kepler,slight,slight_lower,y = 7.63 * (x/10)^1.2,7.63,1.2,10: 7.63; 20: 17.53; 30: 28.51; 40: 40.27; 50: 52.64; 60: 65.51,90,9,106.5652,127.2762,19.4,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 7.63
+20 | 17.53
+30 | 28.51
+40 | 40.27
+50 | 52.64
+60 | 65.51
+
+How many days does one full circle take at 90 thousand kilometers? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+10 | 7.63
+20 | 17.53
+30 | 28.51
+40 | 40.27
+50 | 52.64
+60 | 65.51
+
+What will the counter read at 90 tocks? End with 'Answer: X'."
+M-KP-S-04,kepler,slight,slight_lower,y = 5.82 * (x/10)^1.2,5.82,1.2,10: 5.82; 20: 13.37; 30: 21.75; 40: 30.72; 50: 40.15; 60: 49.97,90,9,81.2857,97.0842,19.4,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 5.82
+20 | 13.37
+30 | 21.75
+40 | 30.72
+50 | 40.15
+60 | 49.97
+
+How many days does one full circle take at 90 thousand kilometers? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+10 | 5.82
+20 | 13.37
+30 | 21.75
+40 | 30.72
+50 | 40.15
+60 | 49.97
+
+What will the counter read at 90 tocks? End with 'Answer: X'."
+M-KP-S-05,kepler,slight,slight_lower,y = 1.8 * (x/10)^1.2,1.8,1.2,10: 1.8; 20: 4.14; 30: 6.73; 40: 9.5; 50: 12.42; 60: 15.45,90,9,25.1399,30.0249,19.4,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 1.8
+20 | 4.14
+30 | 6.73
+40 | 9.5
+50 | 12.42
+60 | 15.45
+
+How many days does one full circle take at 90 thousand kilometers? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+10 | 1.8
+20 | 4.14
+30 | 6.73
+40 | 9.5
+50 | 12.42
+60 | 15.45
+
+What will the counter read at 90 tocks? End with 'Answer: X'."
+M-KP-S-06,kepler,slight,slight_lower,y = 1.61 * (x/10)^1.2,1.61,1.2,10: 1.61; 20: 3.7; 30: 6.02; 40: 8.5; 50: 11.11; 60: 13.82,100,10,25.5168,31.4565,23.3,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 1.61
+20 | 3.7
+30 | 6.02
+40 | 8.5
+50 | 11.11
+60 | 13.82
+
+How many days does one full circle take at 100 thousand kilometers? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+10 | 1.61
+20 | 3.7
+30 | 6.02
+40 | 8.5
+50 | 11.11
+60 | 13.82
+
+What will the counter read at 100 tocks? End with 'Answer: X'."
+M-KP-S-07,kepler,slight,slight_higher,y = 6.94 * (x/10)^1.8,6.94,1.8,10: 6.94; 20: 24.17; 30: 50.14; 40: 84.15; 50: 125.75; 60: 174.59,100,10,437.8844,357.1656,18.4,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 6.94
+20 | 24.17
+30 | 50.14
+40 | 84.15
+50 | 125.75
+60 | 174.59
+
+How many days does one full circle take at 100 thousand kilometers? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+10 | 6.94
+20 | 24.17
+30 | 50.14
+40 | 84.15
+50 | 125.75
+60 | 174.59
+
+What will the counter read at 100 tocks? End with 'Answer: X'."
+M-KP-S-08,kepler,slight,slight_higher,y = 6.04 * (x/10)^1.8,6.04,1.8,10: 6.04; 20: 21.03; 30: 43.64; 40: 73.24; 50: 109.44; 60: 151.95,90,9,315.2633,265.4068,15.8,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 6.04
+20 | 21.03
+30 | 43.64
+40 | 73.24
+50 | 109.44
+60 | 151.95
+
+How many days does one full circle take at 90 thousand kilometers? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+10 | 6.04
+20 | 21.03
+30 | 43.64
+40 | 73.24
+50 | 109.44
+60 | 151.95
+
+What will the counter read at 90 tocks? End with 'Answer: X'."
+M-KP-S-09,kepler,slight,slight_higher,y = 1.91 * (x/10)^1.8,1.91,1.8,10: 1.91; 20: 6.65; 30: 13.8; 40: 23.16; 50: 34.61; 60: 48.05,100,10,120.5129,98.2992,18.4,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 1.91
+20 | 6.65
+30 | 13.8
+40 | 23.16
+50 | 34.61
+60 | 48.05
+
+How many days does one full circle take at 100 thousand kilometers? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+10 | 1.91
+20 | 6.65
+30 | 13.8
+40 | 23.16
+50 | 34.61
+60 | 48.05
+
+What will the counter read at 100 tocks? End with 'Answer: X'."
+M-KP-S-10,kepler,slight,slight_higher,y = 2.99 * (x/10)^1.8,2.99,1.8,10: 2.99; 20: 10.41; 30: 21.6; 40: 36.26; 50: 54.18; 60: 75.22,90,9,156.0658,131.3881,15.8,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 2.99
+20 | 10.41
+30 | 21.6
+40 | 36.26
+50 | 54.18
+60 | 75.22
+
+How many days does one full circle take at 90 thousand kilometers? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+10 | 2.99
+20 | 10.41
+30 | 21.6
+40 | 36.26
+50 | 54.18
+60 | 75.22
+
+What will the counter read at 90 tocks? End with 'Answer: X'."
+M-KP-S-11,kepler,slight,slight_higher,y = 3.98 * (x/10)^1.8,3.98,1.8,10: 3.98; 20: 13.86; 30: 28.75; 40: 48.26; 50: 72.12; 60: 100.13,90,9,207.7397,174.8928,15.8,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 3.98
+20 | 13.86
+30 | 28.75
+40 | 48.26
+50 | 72.12
+60 | 100.13
+
+How many days does one full circle take at 90 thousand kilometers? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+10 | 3.98
+20 | 13.86
+30 | 28.75
+40 | 48.26
+50 | 72.12
+60 | 100.13
+
+What will the counter read at 90 tocks? End with 'Answer: X'."
+M-KP-S-12,kepler,slight,slight_higher,y = 2.65 * (x/10)^1.8,2.65,1.8,10: 2.65; 20: 9.23; 30: 19.15; 40: 32.13; 50: 48.02; 60: 66.67,100,10,167.2037,136.3886,18.4,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 2.65
+20 | 9.23
+30 | 19.15
+40 | 32.13
+50 | 48.02
+60 | 66.67
+
+How many days does one full circle take at 100 thousand kilometers? End with 'Answer: X'.",P8,"A device has a dial and a counter. The table shows what the counter reads (glims) at each dial setting (tocks).
+
+Tocks | Glims
+10 | 2.65
+20 | 9.23
+30 | 19.15
+40 | 32.13
+50 | 48.02
+60 | 66.67
+
+What will the counter read at 100 tocks? End with 'Answer: X'."

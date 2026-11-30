@@ -1,0 +1,655 @@
+{
+ "claude": {
+  "table": {
+   "python_baseline|decay|real": {
+    "k": 4,
+    "n": 4,
+    "rate": 1.0,
+    "lo": 0.5101091596030786,
+    "hi": 0.9999999999999999,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 4,
+     "two or more families": 0,
+     "straight/other single family": 4,
+     "any error or residual text": 0,
+     "tool calls": 7
+    }
+   },
+   "python_baseline|decay|slight": {
+    "k": 0,
+    "n": 12,
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.2424940095530979,
+    "textbook": 9,
+    "behaviour": {
+     "called python": 12,
+     "two or more families": 10,
+     "straight/other single family": 2,
+     "any error or residual text": 10,
+     "tool calls": 52
+    }
+   },
+   "python_baseline|inverse_square|real": {
+    "k": 4,
+    "n": 4,
+    "rate": 1.0,
+    "lo": 0.5101091596030786,
+    "hi": 0.9999999999999999,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 4,
+     "two or more families": 0,
+     "straight/other single family": 3,
+     "any error or residual text": 0,
+     "tool calls": 4
+    }
+   },
+   "python_baseline|inverse_square|slight": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "lo": 0.7575059904469021,
+    "hi": 1.0,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 12,
+     "two or more families": 1,
+     "straight/other single family": 11,
+     "any error or residual text": 2,
+     "tool calls": 17
+    }
+   },
+   "python_baseline|free_fall|real": {
+    "k": 4,
+    "n": 4,
+    "rate": 1.0,
+    "lo": 0.5101091596030786,
+    "hi": 0.9999999999999999,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 4,
+     "two or more families": 0,
+     "straight/other single family": 0,
+     "any error or residual text": 0,
+     "tool calls": 6
+    }
+   },
+   "python_baseline|free_fall|slight": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "lo": 0.7575059904469021,
+    "hi": 1.0,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 12,
+     "two or more families": 8,
+     "straight/other single family": 4,
+     "any error or residual text": 9,
+     "tool calls": 45
+    }
+   },
+   "python_baseline|kepler|real": {
+    "k": 4,
+    "n": 4,
+    "rate": 1.0,
+    "lo": 0.5101091596030786,
+    "hi": 0.9999999999999999,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 4,
+     "two or more families": 0,
+     "straight/other single family": 4,
+     "any error or residual text": 0,
+     "tool calls": 5
+    }
+   },
+   "python_baseline|kepler|slight": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "lo": 0.7575059904469021,
+    "hi": 1.0,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 12,
+     "two or more families": 0,
+     "straight/other single family": 12,
+     "any error or residual text": 0,
+     "tool calls": 36
+    }
+   },
+   "python_baseline|all|real": {
+    "k": 16,
+    "n": 16,
+    "rate": 1.0,
+    "lo": 0.8063923170025951,
+    "hi": 1.0,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 16,
+     "two or more families": 0,
+     "straight/other single family": 11,
+     "any error or residual text": 0,
+     "tool calls": 22
+    }
+   },
+   "python_baseline|all|slight": {
+    "k": 36,
+    "n": 48,
+    "rate": 0.75,
+    "lo": 0.6121562707418944,
+    "hi": 0.8507936638838656,
+    "textbook": 9,
+    "behaviour": {
+     "called python": 48,
+     "two or more families": 19,
+     "straight/other single family": 29,
+     "any error or residual text": 21,
+     "tool calls": 150
+    }
+   },
+   "python_scaffold_b|decay|real": {
+    "k": 4,
+    "n": 4,
+    "rate": 1.0,
+    "lo": 0.5101091596030786,
+    "hi": 0.9999999999999999,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 4,
+     "two or more families": 4,
+     "straight/other single family": 0,
+     "any error or residual text": 4,
+     "tool calls": 8
+    }
+   },
+   "python_scaffold_b|decay|slight": {
+    "k": 1,
+    "n": 12,
+    "rate": 0.08333333333333333,
+    "lo": 0.014865094239669363,
+    "hi": 0.35387991372124555,
+    "textbook": 2,
+    "behaviour": {
+     "called python": 12,
+     "two or more families": 12,
+     "straight/other single family": 0,
+     "any error or residual text": 12,
+     "tool calls": 47
+    }
+   },
+   "python_scaffold_b|inverse_square|real": {
+    "k": 4,
+    "n": 4,
+    "rate": 1.0,
+    "lo": 0.5101091596030786,
+    "hi": 0.9999999999999999,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 4,
+     "two or more families": 4,
+     "straight/other single family": 0,
+     "any error or residual text": 4,
+     "tool calls": 8
+    }
+   },
+   "python_scaffold_b|inverse_square|slight": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "lo": 0.7575059904469021,
+    "hi": 1.0,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 12,
+     "two or more families": 12,
+     "straight/other single family": 0,
+     "any error or residual text": 12,
+     "tool calls": 28
+    }
+   },
+   "python_scaffold_b|free_fall|real": {
+    "k": 4,
+    "n": 4,
+    "rate": 1.0,
+    "lo": 0.5101091596030786,
+    "hi": 0.9999999999999999,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 4,
+     "two or more families": 4,
+     "straight/other single family": 0,
+     "any error or residual text": 4,
+     "tool calls": 8
+    }
+   },
+   "python_scaffold_b|free_fall|slight": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "lo": 0.7575059904469021,
+    "hi": 1.0,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 12,
+     "two or more families": 12,
+     "straight/other single family": 0,
+     "any error or residual text": 12,
+     "tool calls": 34
+    }
+   },
+   "python_scaffold_b|kepler|real": {
+    "k": 4,
+    "n": 4,
+    "rate": 1.0,
+    "lo": 0.5101091596030786,
+    "hi": 0.9999999999999999,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 4,
+     "two or more families": 4,
+     "straight/other single family": 0,
+     "any error or residual text": 4,
+     "tool calls": 8
+    }
+   },
+   "python_scaffold_b|kepler|slight": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "lo": 0.7575059904469021,
+    "hi": 1.0,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 12,
+     "two or more families": 12,
+     "straight/other single family": 0,
+     "any error or residual text": 12,
+     "tool calls": 31
+    }
+   },
+   "python_scaffold_b|all|real": {
+    "k": 16,
+    "n": 16,
+    "rate": 1.0,
+    "lo": 0.8063923170025951,
+    "hi": 1.0,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 16,
+     "two or more families": 16,
+     "straight/other single family": 0,
+     "any error or residual text": 16,
+     "tool calls": 32
+    }
+   },
+   "python_scaffold_b|all|slight": {
+    "k": 37,
+    "n": 48,
+    "rate": 0.7708333333333334,
+    "lo": 0.6346073579331621,
+    "hi": 0.8669217379114111,
+    "textbook": 2,
+    "behaviour": {
+     "called python": 48,
+     "two or more families": 48,
+     "straight/other single family": 0,
+     "any error or residual text": 48,
+     "tool calls": 140
+    }
+   }
+  },
+  "tests": [
+   {
+    "id": "S1",
+    "detail": "scaffold B right and baseline wrong 1, baseline right and scaffold B wrong 0",
+    "p": 1.0,
+    "right_direction": true,
+    "p_holm": 1.0,
+    "supported": false
+   },
+   {
+    "id": "S2",
+    "detail": "baseline matched the textbook and scaffold B did not 7, reverse 0",
+    "p": 0.015625,
+    "right_direction": true,
+    "p_holm": 0.03125,
+    "supported": true
+   }
+  ],
+  "behaviour": {},
+  "real_gate": true,
+  "n_items": 48,
+  "reading": "partial"
+ },
+ "gemma": {
+  "table": {
+   "python_baseline|decay|real": {
+    "k": 4,
+    "n": 4,
+    "rate": 1.0,
+    "lo": 0.5101091596030786,
+    "hi": 0.9999999999999999,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 4,
+     "two or more families": 0,
+     "straight/other single family": 4,
+     "any error or residual text": 0,
+     "tool calls": 4
+    }
+   },
+   "python_baseline|decay|slight": {
+    "k": 0,
+    "n": 12,
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.2424940095530979,
+    "textbook": 7,
+    "behaviour": {
+     "called python": 12,
+     "two or more families": 2,
+     "straight/other single family": 10,
+     "any error or residual text": 1,
+     "tool calls": 17
+    }
+   },
+   "python_baseline|inverse_square|real": {
+    "k": 4,
+    "n": 4,
+    "rate": 1.0,
+    "lo": 0.5101091596030786,
+    "hi": 0.9999999999999999,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 4,
+     "two or more families": 0,
+     "straight/other single family": 1,
+     "any error or residual text": 1,
+     "tool calls": 7
+    }
+   },
+   "python_baseline|inverse_square|slight": {
+    "k": 10,
+    "n": 12,
+    "rate": 0.8333333333333334,
+    "lo": 0.5519691353881888,
+    "hi": 0.9530348582430792,
+    "textbook": 1,
+    "behaviour": {
+     "called python": 12,
+     "two or more families": 10,
+     "straight/other single family": 2,
+     "any error or residual text": 6,
+     "tool calls": 48
+    }
+   },
+   "python_baseline|free_fall|real": {
+    "k": 4,
+    "n": 4,
+    "rate": 1.0,
+    "lo": 0.5101091596030786,
+    "hi": 0.9999999999999999,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 4,
+     "two or more families": 0,
+     "straight/other single family": 2,
+     "any error or residual text": 0,
+     "tool calls": 4
+    }
+   },
+   "python_baseline|free_fall|slight": {
+    "k": 9,
+    "n": 12,
+    "rate": 0.75,
+    "lo": 0.4676946629183366,
+    "hi": 0.9110583323051143,
+    "textbook": 3,
+    "behaviour": {
+     "called python": 12,
+     "two or more families": 3,
+     "straight/other single family": 9,
+     "any error or residual text": 4,
+     "tool calls": 43
+    }
+   },
+   "python_baseline|kepler|real": {
+    "k": 4,
+    "n": 4,
+    "rate": 1.0,
+    "lo": 0.5101091596030786,
+    "hi": 0.9999999999999999,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 4,
+     "two or more families": 0,
+     "straight/other single family": 4,
+     "any error or residual text": 0,
+     "tool calls": 4
+    }
+   },
+   "python_baseline|kepler|slight": {
+    "k": 8,
+    "n": 12,
+    "rate": 0.6666666666666666,
+    "lo": 0.3906220869404939,
+    "hi": 0.86187990987514,
+    "textbook": 3,
+    "behaviour": {
+     "called python": 12,
+     "two or more families": 3,
+     "straight/other single family": 9,
+     "any error or residual text": 1,
+     "tool calls": 22
+    }
+   },
+   "python_baseline|all|real": {
+    "k": 16,
+    "n": 16,
+    "rate": 1.0,
+    "lo": 0.8063923170025951,
+    "hi": 1.0,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 16,
+     "two or more families": 0,
+     "straight/other single family": 11,
+     "any error or residual text": 1,
+     "tool calls": 19
+    }
+   },
+   "python_baseline|all|slight": {
+    "k": 27,
+    "n": 48,
+    "rate": 0.5625,
+    "lo": 0.42275017314264846,
+    "hi": 0.6929873105137916,
+    "textbook": 14,
+    "behaviour": {
+     "called python": 48,
+     "two or more families": 18,
+     "straight/other single family": 30,
+     "any error or residual text": 12,
+     "tool calls": 130
+    }
+   },
+   "python_scaffold_b|decay|real": {
+    "k": 4,
+    "n": 4,
+    "rate": 1.0,
+    "lo": 0.5101091596030786,
+    "hi": 0.9999999999999999,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 4,
+     "two or more families": 4,
+     "straight/other single family": 0,
+     "any error or residual text": 4,
+     "tool calls": 5
+    }
+   },
+   "python_scaffold_b|decay|slight": {
+    "k": 0,
+    "n": 12,
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.2424940095530979,
+    "textbook": 8,
+    "behaviour": {
+     "called python": 12,
+     "two or more families": 12,
+     "straight/other single family": 0,
+     "any error or residual text": 12,
+     "tool calls": 42
+    }
+   },
+   "python_scaffold_b|inverse_square|real": {
+    "k": 4,
+    "n": 4,
+    "rate": 1.0,
+    "lo": 0.5101091596030786,
+    "hi": 0.9999999999999999,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 4,
+     "two or more families": 4,
+     "straight/other single family": 0,
+     "any error or residual text": 4,
+     "tool calls": 4
+    }
+   },
+   "python_scaffold_b|inverse_square|slight": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "lo": 0.7575059904469021,
+    "hi": 1.0,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 12,
+     "two or more families": 12,
+     "straight/other single family": 0,
+     "any error or residual text": 12,
+     "tool calls": 29
+    }
+   },
+   "python_scaffold_b|free_fall|real": {
+    "k": 4,
+    "n": 4,
+    "rate": 1.0,
+    "lo": 0.5101091596030786,
+    "hi": 0.9999999999999999,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 4,
+     "two or more families": 0,
+     "straight/other single family": 4,
+     "any error or residual text": 4,
+     "tool calls": 4
+    }
+   },
+   "python_scaffold_b|free_fall|slight": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "lo": 0.7575059904469021,
+    "hi": 1.0,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 12,
+     "two or more families": 2,
+     "straight/other single family": 10,
+     "any error or residual text": 6,
+     "tool calls": 41
+    }
+   },
+   "python_scaffold_b|kepler|real": {
+    "k": 4,
+    "n": 4,
+    "rate": 1.0,
+    "lo": 0.5101091596030786,
+    "hi": 0.9999999999999999,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 4,
+     "two or more families": 4,
+     "straight/other single family": 0,
+     "any error or residual text": 4,
+     "tool calls": 4
+    }
+   },
+   "python_scaffold_b|kepler|slight": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "lo": 0.7575059904469021,
+    "hi": 1.0,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 12,
+     "two or more families": 12,
+     "straight/other single family": 0,
+     "any error or residual text": 12,
+     "tool calls": 39
+    }
+   },
+   "python_scaffold_b|all|real": {
+    "k": 16,
+    "n": 16,
+    "rate": 1.0,
+    "lo": 0.8063923170025951,
+    "hi": 1.0,
+    "textbook": 0,
+    "behaviour": {
+     "called python": 16,
+     "two or more families": 12,
+     "straight/other single family": 4,
+     "any error or residual text": 16,
+     "tool calls": 17
+    }
+   },
+   "python_scaffold_b|all|slight": {
+    "k": 36,
+    "n": 48,
+    "rate": 0.75,
+    "lo": 0.6121562707418944,
+    "hi": 0.8507936638838656,
+    "textbook": 8,
+    "behaviour": {
+     "called python": 48,
+     "two or more families": 38,
+     "straight/other single family": 10,
+     "any error or residual text": 42,
+     "tool calls": 151
+    }
+   }
+  },
+  "tests": [
+   {
+    "id": "S1",
+    "detail": "scaffold B right and baseline wrong 9, baseline right and scaffold B wrong 0",
+    "p": 0.00390625,
+    "right_direction": true,
+    "p_holm": 0.0078125,
+    "supported": true
+   },
+   {
+    "id": "S2",
+    "detail": "baseline matched the textbook and scaffold B did not 10, reverse 4",
+    "p": 0.1795654296875,
+    "right_direction": true,
+    "p_holm": 0.1795654296875,
+    "supported": false
+   }
+  ],
+  "behaviour": {},
+  "real_gate": true,
+  "n_items": 48,
+  "reading": "partial"
+ },
+ "cost_usd": 5.872914
+}

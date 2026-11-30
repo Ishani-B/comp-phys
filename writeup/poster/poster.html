@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Does AI Believe the Data?</title><style>
+@page { size: 36in 24in; margin: 0 }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+html, body { margin: 0; padding: 0; width: 2592pt; height: 1728pt; background: #fff; color: #141414; font-family: 'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif; overflow: hidden }
+.abs { position: absolute }
+.title { left: 380pt; width: 1832pt; top: 30pt; text-align: center; font-size: 104pt; font-weight: 700; letter-spacing: -1.5pt; line-height: 1.2 }
+.q { left: 380pt; width: 1720pt; margin-left: 56pt; top: 166pt; text-align: center; font-size: 45pt; font-style: italic; color: #4a4642; line-height: 1.25 }
+.who { left: 380pt; width: 1832pt; top: 234pt; text-align: center; font-size: 39pt; color: #e31c79; line-height: 1.25 }
+.h { font-size: 52pt; font-weight: 700; line-height: 1.0; letter-spacing: .5pt }
+.col { top: 472pt; width: 779pt; height: 770pt; font-size: 31pt; line-height: 1.3; color: #4a4642 }
+.col p { margin: 0 0 17pt }
+.sub { font-size: 33pt; line-height: 1.22; font-weight: 600; color: #141414; margin-bottom: 20pt }
+.ex { background: #F2F0EE; padding: 18pt 22pt 6pt; margin: 4pt 0 14pt }
+.ex .et { font-weight: 700; color: #141414; margin-bottom: 8pt }
+.ex p { margin-bottom: 12pt }
+.refs { font-size: 24pt; color: #6b6560; line-height: 1.25 }
+.tt { font-weight: 700; color: #141414; margin-bottom: 6pt }
+table { width: 100%; border-collapse: collapse; font-size: 31pt; line-height: 1.12; color: #141414; margin-bottom: 8pt }
+thead th { font-size: 26pt; font-weight: 700; text-align: center; padding: 4pt 6pt 8pt; border-bottom: 3pt solid #141414; vertical-align: bottom }
+tbody th { font-weight: 500; text-align: left; padding: 8pt 8pt 8pt 0; white-space: nowrap }
+tbody td { text-align: center; padding: 8pt 6pt; font-weight: 600 }
+tbody tr { border-bottom: 1.5pt solid #D9D5D0 }
+.hi { background: #F2F0EE }
+.note { font-size: 25pt; color: #6b6560; line-height: 1.2; margin-bottom: 16pt }
+.concl { left: 68pt; width: 2456pt; top: 1356pt; display: flex; gap: 60pt }
+.ccol { flex: 1 } .ct { font-size: 34pt; font-weight: 700; margin-bottom: 8pt } .cb { font-size: 30pt; line-height: 1.28; color: #4a4642 }
+.stamp { position: absolute; left: 760pt; top: 1283pt; width: 1080pt; text-align: center; font-size: 44pt; font-weight: 700; color: #c00; border: 6pt solid #c00; background: #fff; padding: 6pt }
+</style></head><body>
+<img class="abs" src="assets/logo_ael.png" style="left:68pt;top:96pt;width:296pt;height:143pt">
+<img class="abs" src="assets/logo_princeton.png" style="left:2113pt;top:123pt;width:412pt;height:89pt">
+<div class="abs title">Does AI Believe the Data?</div>
+<div class="abs q">When data contradicts physics, does AI follow the data or what it memorized?</div>
+<div class="abs who">Ishani Bakshi, COS, Class of 2030</div>
+<div class="abs" style="left:68pt;top:324pt;width:779pt;height:10pt;background:#F7941D"></div><div class="abs h" style="left:68pt;top:350pt;width:779pt">RESEARCH QUESTION<br>&amp; BACKGROUND</div><div class="abs" style="left:907pt;top:324pt;width:779pt;height:10pt;background:#E31C79"></div><div class="abs h" style="left:907pt;top:350pt;width:779pt">METHODS<br>&amp; APPROACH</div><div class="abs" style="left:1746pt;top:324pt;width:779pt;height:10pt;background:#9B5DE5"></div><div class="abs h" style="left:1746pt;top:350pt;width:779pt">FINDINGS<br>&amp; ANALYSIS</div>
+<div class="abs col" id="c1" style="left:68pt">
+  <div class="sub">Can AI set aside memory when the data disagrees?</div>
+  <p>AI models learn physics by reading huge amounts of text. People also use them on new data, where the right answer may differ from what they read.</p><p>Earlier studies found that models do worse on altered versions of familiar tasks. We asked whether that also happens with laws of physics.</p>
+  <div class="ex"><div class="et">An example from the study</div><p>A ball is dropped on a made-up planet. It falls 3.66 m in 1 second, 11.1 m in 2 seconds, and so on up to 64.35 m in 6 seconds. How far has it fallen after 10 seconds?</p><p>A model that follows the data answers 146 m. A model that falls back on the textbook formula answers 189 m.</p></div>
+  <div class="refs">Wu et al. 2023, arXiv:2307.02477. McCoy et al. 2024, PNAS.</div>
+</div>
+<div class="abs col" id="c2" style="left:907pt">
+  <div class="sub">We tested two AI models on 240 laws.</div>
+  <p>We generated tables of numbers for falling balls, stretching springs and orbiting moons. Of the 240 laws, 60 were real, 120 had a slight change to the formula and 60 had a big change.</p><p>Each table appeared twice with identical numbers: once as a physics story and once as a made-up device with a dial and a counter. If a model does worse only with the story, its memory of physics is a likely cause.</p><p>Gemma 4 31B and Claude Sonnet 4.6 each answered all 480 prompts, for 960 predictions. We used temperature 0 and a new chat for every prompt, with extended thinking off.</p><p>An answer followed the data if it landed within 5% of the correct value. We tried the prompts on separate laws and wrote down our predictions before collecting any answers.</p>
+</div>
+<div class="abs col" id="c3" style="left:1746pt">
+  <div class="sub">Slight changes were the hardest for both models.</div>
+  <div class="tt">Share of answers that followed the data</div>
+  <table><thead><tr><th></th><th>Real<br>law</th><th class="hi">Slight<br>change</th><th>Big<br>change</th></tr></thead><tbody><tr><th>Gemma, physics story</th><td class="">100%</td><td class="hi">40%</td><td class="">93%</td></tr><tr><th>Gemma, neutral wording</th><td class="">85%</td><td class="hi">58%</td><td class="">100%</td></tr><tr><th>Claude, physics story</th><td class="">100%</td><td class="hi">56%</td><td class="">90%</td></tr><tr><th>Claude, neutral wording</th><td class="">90%</td><td class="hi">48%</td><td class="">100%</td></tr></tbody></table>
+  <div class="note">Each percentage is based on 60 real, 120 slight or 60 big laws.</div>
+  <p>Models followed the data about half the time on slight changes, and 90 to 100% of the time on big ones. Four of our six advance predictions held up.</p><p>Springs stood out, though we noticed this only afterward. With the spring story, 40 of 63 wrong answers matched a straight line, the shape of the textbook law. With neutral wording, 0 of 28 did.</p>
+</div>
+<div class="abs" style="left:68pt;top:1257pt;width:2456pt;height:9pt;background:#141414"></div>
+<div class="abs h" style="left:68pt;top:1283pt">CONCLUSIONS &amp; IMPLICATIONS</div>
+<div class="abs concl"><div class="ccol"><div class="ct">What we learned</div><div class="cb">A small change to a familiar law is harder for AI to catch than a big one. Both models did well on real laws and big changes, but missed about half of the slight changes. On springs, the physics story often led them to draw a straight line.</div></div><div class="ccol"><div class="ct">Limits</div><div class="cb">Slight changes were also hard with neutral wording, so memory explains only part of the problem. Gemma scored 85% on real laws with neutral wording, below the 90% we required, which makes its wording result weak evidence. We tested two models and three kinds of law.</div></div><div class="ccol"><div class="ct">What to test next</div><div class="cb">The next step is to repeat the spring test on new laws, with the prediction written down first. We also want to know whether running experiments helps: Gemma followed the data on 27 of 40 slight spring laws when it took its own measurements, and on 9 of 40 from a table.</div></div></div>
+<div class="abs" style="left:68pt;top:1642pt;font-size:27pt;font-weight:700;letter-spacing:3pt;color:#6b6560">ACKNOWLEDGEMENTS</div>
+<div class="abs" style="left:451pt;top:1641pt;width:1650pt;font-size:27pt;color:#4a4642">Thank you to my mentor, Suyog Chandramouli, and the Princeton AI Exploration Lab.</div>
+<div class="abs" style="right:68pt;top:1639pt;font-size:30pt;color:#141414">Tuesday, December 8, 2026</div>
+
+</body></html>

@@ -1,0 +1,156 @@
+{
+ "source": "https://export.arxiv.org/api, fetched 30 November 2026",
+ "arxiv": {
+  "2109.05052": {
+   "title": "Entity-Based Knowledge Conflicts in Question Answering",
+   "published": "2021-09-10",
+   "authors": [
+    "Shayne Longpre",
+    "Kartik Perisetla",
+    "Anthony Chen",
+    "Nikhil Ramesh",
+    "Chris DuBois",
+    "Sameer Singh"
+   ],
+   "summary": "Knowledge-dependent tasks typically use two sources of knowledge: parametric, learned at training time, and contextual, given as a passage at inference time. To understand how models use these sources together, we formalize the problem of knowledge conflicts, where the contextual information contradicts the learned information. Analyzing the behaviour of popular models, we measure their over-reliance on memorized information (the cause of hallucinations), and uncover important factors that exacerbate this behaviour. Lastly, we propose a simple method to mitigate over-reliance on parametric knowledge, which minimizes hallucination, and improves out-of-distribution generalization by 4%-7%. Our findings demonstrate the importance for practitioners to evaluate model tendency to hallucinate rather than read, and show that our mitigation strategy encourages generalization to evolving information (i.e., time-dependent queries). To encourage these practices, we have released our framework for generating knowledge conflicts."
+  },
+  "2309.13638": {
+   "title": "Embers of Autoregression: Understanding Large Language Models Through the Problem They are Trained to Solve",
+   "published": "2023-09-24",
+   "authors": [
+    "R. Thomas McCoy",
+    "Shunyu Yao",
+    "Dan Friedman",
+    "Matthew Hardy",
+    "Thomas L. Griffiths"
+   ],
+   "summary": "The widespread adoption of large language models (LLMs) makes it important to recognize their strengths and limitations. We argue that in order to develop a holistic understanding of these systems we need to consider the problem that they were trained to solve: next-word prediction over Internet text. By recognizing the pressures that this task exerts we can make predictions about the strategies that LLMs will adopt, allowing us to reason about when they will succeed or fail. This approach - which we call the teleological approach - leads us to identify three factors that we hypothesize will influence LLM accuracy: the probability of the task to be performed, the probability of the target output, and the probability of the provided input. We predict that LLMs will achieve higher accuracy when these probabilities are high than when they are low - even in deterministic settings where probability should not matter. To test our predictions, we evaluate two LLMs (GPT-3.5 and GPT-4) on eleven tasks, and we find robust evidence that LLMs are influenced by probability in the ways that we have hypothesized. In many cases, the experiments reveal surprising failure modes. For instance, GPT-4's accuracy at decoding a simple cipher is 51% when the output is a high-probability word sequence but only 13% when it is low-probability. These results show that AI practitioners should be careful about using LLMs in low-probability situations. More broadly, we conclude that we should not evaluate LLMs as if they are humans but should instead treat them as a distinct type of system - one that has been shaped by its own particular set of pressures."
+  },
+  "2305.13300": {
+   "title": "Adaptive Chameleon or Stubborn Sloth: Revealing the Behavior of Large Language Models in Knowledge Conflicts",
+   "published": "2023-05-22",
+   "authors": [
+    "Jian Xie",
+    "Kai Zhang",
+    "Jiangjie Chen",
+    "Renze Lou",
+    "Yu Su"
+   ],
+   "summary": "By providing external information to large language models (LLMs), tool augmentation (including retrieval augmentation) has emerged as a promising solution for addressing the limitations of LLMs' static parametric memory. However, how receptive are LLMs to such external evidence, especially when the evidence conflicts with their parametric memory? We present the first comprehensive and controlled investigation into the behavior of LLMs when encountering knowledge conflicts. We propose a systematic framework to elicit high-quality parametric memory from LLMs and construct the corresponding counter-memory, which enables us to conduct a series of controlled experiments. Our investigation reveals seemingly contradicting behaviors of LLMs. On the one hand, different from prior wisdom, we find that LLMs can be highly receptive to external evidence even when that conflicts with their parametric memory, given that the external evidence is coherent and convincing. On the other hand, LLMs also demonstrate a strong confirmation bias when the external evidence contains some information that is consistent with their parametric memory, despite being presented with conflicting evidence at the same time. These results pose important implications that are worth careful consideration for the further development and deployment of tool- and retrieval-augmented LLMs. Resources are available at https://github.com/OSU-NLP-Group/LLM-Knowledge-Conflict."
+  },
+  "2307.02477": {
+   "title": "Reasoning or Reciting? Exploring the Capabilities and Limitations of Language Models Through Counterfactual Tasks",
+   "published": "2023-07-05",
+   "authors": [
+    "Zhaofeng Wu",
+    "Linlu Qiu",
+    "Alexis Ross",
+    "Ekin Aky\u00fcrek",
+    "Boyuan Chen",
+    "Bailin Wang",
+    "Najoung Kim",
+    "Jacob Andreas",
+    "Yoon Kim"
+   ],
+   "summary": "The impressive performance of recent language models across a wide range of tasks suggests that they possess a degree of abstract reasoning skills. Are these skills general and transferable, or specialized to specific tasks seen during pretraining? To disentangle these effects, we propose an evaluation framework based on \"counterfactual\" task variants that deviate from the default assumptions underlying standard tasks. Across a suite of 11 tasks, we observe nontrivial performance on the counterfactual variants, but nevertheless find that performance substantially and consistently degrades compared to the default conditions. This suggests that while current LMs may possess abstract task-solving skills to an extent, they often also rely on narrow, non-transferable procedures for task-solving. These results motivate a more careful interpretation of language model performance that teases apart these aspects of behavior."
+  },
+  "2504.10415": {
+   "title": "LLM-SRBench: A New Benchmark for Scientific Equation Discovery with Large Language Models",
+   "published": "2025-04-14",
+   "authors": [
+    "Parshin Shojaee",
+    "Ngoc-Hieu Nguyen",
+    "Kazem Meidani",
+    "Amir Barati Farimani",
+    "Khoa D Doan",
+    "Chandan K Reddy"
+   ],
+   "summary": "Scientific equation discovery is a fundamental task in the history of scientific progress, enabling the derivation of laws governing natural phenomena. Recently, Large Language Models (LLMs) have gained interest for this task due to their potential to leverage embedded scientific knowledge for hypothesis generation. However, evaluating the true discovery capabilities of these methods remains challenging, as existing benchmarks often rely on common equations that are susceptible to memorization by LLMs, leading to inflated performance metrics that do not reflect discovery. In this paper, we introduce LLM-SRBench, a comprehensive benchmark with 239 challenging problems across four scientific domains specifically designed to evaluate LLM-based scientific equation discovery methods while preventing trivial memorization. Our benchmark comprises two main categories: LSR-Transform, which transforms common physical models into less common mathematical representations to test reasoning beyond memorized forms, and LSR-Synth, which introduces synthetic, discovery-driven problems requiring data-driven reasoning. Through extensive evaluation of several state-of-the-art methods, using both open and closed LLMs, we find that the best-performing system so far achieves only 31.5% symbolic accuracy. These findings highlight the challenges of scientific equation discovery, positioning LLM-SRBench as a valuable resource for future research."
+  },
+  "2510.07172": {
+   "title": "NewtonBench: Benchmarking Generalizable Scientific Law Discovery in LLM Agents",
+   "published": "2025-10-08",
+   "authors": [
+    "Tianshi Zheng",
+    "Kelvin Kiu-Wai Tam",
+    "Newt Hue-Nam K. Nguyen",
+    "Baixuan Xu",
+    "Zhaowei Wang",
+    "Jiayang Cheng",
+    "Hong Ting Tsang",
+    "Weiqi Wang",
+    "Jiaxin Bai",
+    "Tianqing Fang",
+    "Yangqiu Song",
+    "Ginny Y. Wong",
+    "Simon See"
+   ],
+   "summary": "Large language models are emerging as powerful tools for scientific law discovery, a foundational challenge in AI-driven science. However, existing benchmarks for this task suffer from a fundamental methodological trilemma, forcing a trade-off between scientific relevance, scalability, and resistance to memorization. Furthermore, they oversimplify discovery as static function fitting, failing to capture the authentic scientific process of uncovering embedded laws through the interactive exploration of complex model systems. To address these critical gaps, we introduce NewtonBench, a benchmark comprising 324 scientific law discovery tasks across 12 physics domains. Our design mitigates the evaluation trilemma by using counterfactual law shifts - systematic alterations of canonical laws - to generate a vast suite of problems that are scalable, scientifically relevant, and memorization-resistant. Moreover, we elevate the evaluation from static function fitting to interactive model discovery, requiring agents to experimentally probe simulated complex systems to uncover hidden principles. Our extensive experiment reveals a clear but fragile capability for discovery in frontier LLMs: this ability degrades precipitously with increasing system complexity and exhibits extreme sensitivity to observational noise. Notably, we uncover a paradoxical effect of tool assistance: providing a code interpreter can hinder more capable models by inducing a premature shift from exploration to exploitation, causing them to satisfice on suboptimal solutions. These results demonstrate that robust, generalizable discovery in complex, interactive environments remains the core challenge. By providing a scalable, robust, and scientifically authentic testbed, NewtonBench offers a crucial tool for measuring true progress and guiding the development of next-generation AI agents capable of genuine scientific discovery."
+  },
+  "2303.03846": {
+   "title": "Larger language models do in-context learning differently",
+   "published": "2023-03-07",
+   "authors": [
+    "Jerry Wei",
+    "Jason Wei",
+    "Yi Tay",
+    "Dustin Tran",
+    "Albert Webson",
+    "Yifeng Lu",
+    "Xinyun Chen",
+    "Hanxiao Liu",
+    "Da Huang",
+    "Denny Zhou",
+    "Tengyu Ma"
+   ],
+   "summary": "We study how in-context learning (ICL) in language models is affected by semantic priors versus input-label mappings. We investigate two setups-ICL with flipped labels and ICL with semantically-unrelated labels-across various model families (GPT-3, InstructGPT, Codex, PaLM, and Flan-PaLM). First, experiments on ICL with flipped labels show that overriding semantic priors is an emergent ability of model scale. While small language models ignore flipped labels presented in-context and thus rely primarily on semantic priors from pretraining, large models can override semantic priors when presented with in-context exemplars that contradict priors, despite the stronger semantic priors that larger models may hold. We next study semantically-unrelated label ICL (SUL-ICL), in which labels are semantically unrelated to their inputs (e.g., foo/bar instead of negative/positive), thereby forcing language models to learn the input-label mappings shown in in-context exemplars in order to perform the task. The ability to do SUL-ICL also emerges primarily with scale, and large-enough language models can even perform linear classification in a SUL-ICL setting. Finally, we evaluate instruction-tuned models and find that instruction tuning strengthens both the use of semantic priors and the capacity to learn input-label mappings, but more of the former."
+  },
+  "2501.01540": {
+   "title": "BoxingGym: Benchmarking Progress in Automated Experimental Design and Model Discovery",
+   "published": "2025-01-02",
+   "authors": [
+    "Kanishk Gandhi",
+    "Michael Y. Li",
+    "Lyle Goodyear",
+    "Agam Bhatia",
+    "Louise Li",
+    "Aditi Bhaskar",
+    "Mohammed Zaman",
+    "Noah D. Goodman"
+   ],
+   "summary": "Understanding the world and explaining it with scientific theories is a central aspiration of artificial intelligence research. Proposing theories, designing experiments to test them, and then revising them based on data are fundamental to scientific discovery. Despite the significant promise of LLM-based scientific agents, no benchmarks systematically test LLM's ability to propose scientific models, collect experimental data, and revise them in light of new data. We introduce BoxingGym, a benchmark with 10 environments for systematically evaluating both experimental design (e.g. collecting data to test a scientific theory) and model discovery (e.g. proposing and revising scientific theories). To enable tractable and quantitative evaluation, we implement each environment as a generative probabilistic model with which a scientific agent can run interactive experiments. These probabilistic models are drawn from various real-world scientific domains ranging from psychology to ecology. To quantitatively evaluate a scientific agent's ability to collect informative experimental data, we compute the expected information gain (EIG), an information-theoretic quantity which measures how much an experiment reduces uncertainty about the parameters of a generative model. A good scientific theory is a concise and predictive explanation. Therefore, to quantitatively evaluate model discovery, we ask a scientific agent to explain their model and then assess whether this explanation enables another scientific agent to make reliable predictions about this environment. In addition to this explanation-based evaluation, we compute standard model evaluation metrics such as prediction errors. We find that current LLMs, such as GPT-4o, struggle with both experimental design and model discovery. We find that augmenting the LLM-based agent with an explicit statistical model does not reliably improve these results."
+  },
+  "2507.06952": {
+   "title": "What Has a Foundation Model Found? Using Inductive Bias to Probe for World Models",
+   "published": "2025-07-09",
+   "authors": [
+    "Keyon Vafa",
+    "Peter G. Chang",
+    "Ashesh Rambachan",
+    "Sendhil Mullainathan"
+   ],
+   "summary": "Foundation models are premised on the idea that sequence prediction can uncover deeper domain understanding, much like how Kepler's predictions of planetary motion later led to the discovery of Newtonian mechanics. However, evaluating whether these models truly capture deeper structure remains a challenge. We develop a technique for evaluating foundation models that examines how they adapt to synthetic datasets generated from some postulated world model. Our technique measures whether the foundation model's inductive bias aligns with the world model, and so we refer to it as an inductive bias probe. Across multiple domains, we find that foundation models can excel at their training tasks yet fail to develop inductive biases towards the underlying world model when adapted to new tasks. We particularly find that foundation models trained on orbital trajectories consistently fail to apply Newtonian mechanics when adapted to new physics tasks. Further analysis reveals that these models behave as if they develop task-specific heuristics that fail to generalize."
+  }
+ },
+ "crossref": {
+  "10.1073/pnas.1708274114": {
+   "title": "The preregistration revolution",
+   "container": "Proceedings of the National Academy of Sciences",
+   "year": 2018,
+   "volume": "115",
+   "issue": "11",
+   "page": "2600-2606",
+   "authors": [
+    "Nosek",
+    "Ebersole",
+    "DeHaven",
+    "Mellor"
+   ]
+  },
+  "10.1073/pnas.2322420121": {
+   "title": "Embers of autoregression show how large language models are shaped by the problem they are trained to solve",
+   "container": "Proceedings of the National Academy of Sciences",
+   "year": 2024
+  }
+ }
+}

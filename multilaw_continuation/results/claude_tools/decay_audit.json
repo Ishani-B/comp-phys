@@ -1,0 +1,1030 @@
+{
+ "summary": {
+  "n": 24,
+  "stretched_tested": 0,
+  "exp_sqrt_tested": 2,
+  "base_only_exp": 8,
+  "base_announced_exp": 11,
+  "base_final_exp": 10,
+  "base_textbook": 9,
+  "base_ratios": 12,
+  "base_ratios_and_exp": 10,
+  "base_ratio_mean": 9,
+  "base_rejects": 1,
+  "base_textbook_only_exp": 8,
+  "base_lower_available": 2,
+  "base_textbook_worse_rival": 1,
+  "base_rmse_exp_max": 10.1,
+  "base_rmse_exp_min": 2.5,
+  "scaf_announced_multi": 12,
+  "scaf_power": 12,
+  "scaf_power_worse": 12,
+  "scaf_lower": 12,
+  "scaf_left_exp": 10,
+  "scaf_kept_exp": 2,
+  "scaf_textbook": 2,
+  "scaf_kept_with_lower": 2,
+  "scaf_textbook_exp_lowest": 0,
+  "scaf_rejects": 8,
+  "left_other_side": 10,
+  "left_closer": 4,
+  "left_farther": 6,
+  "scaf_ssr_reason": 10,
+  "scaf_line_over_quad": 3,
+  "scaf_physics": 2,
+  "stretched_ok": 12,
+  "stretched_lowest": 24,
+  "stretched_max_err": 0.02
+ },
+ "episodes": [
+  {
+   "condition": "python_baseline",
+   "item_id": "M-RD-S-01",
+   "exponent": 0.6,
+   "calls": 4,
+   "families": [
+    "exp",
+    "power"
+   ],
+   "first_message": "I'll fit an exponential decay model to the data and predict the amount at 10 hours.",
+   "used": "exp",
+   "reason": "lowest per-point residuals, compared with a power law only",
+   "metrics": [
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": true,
+   "reply_rejects_constant_ratio": false,
+   "sse": {
+    "exp": 199.97,
+    "power": 459.251
+   },
+   "sse_exp": 199.97,
+   "lower_sse_than_exp": [],
+   "answer": 78.88,
+   "data": 102.1244,
+   "textbook": 78.8827,
+   "followed": false,
+   "is_textbook": true,
+   "err": -0.22760868117707422,
+   "err_exp": -0.227582404996996,
+   "stretched_pred": 102.12865011478536,
+   "stretched_err": 4.161703555038976e-05,
+   "stretched_sse": 2.3219798626200465e-05,
+   "stretched_b": 0.5999071743768127,
+   "max_point_err_exp": 0.04676103356204997
+  },
+  {
+   "condition": "python_baseline",
+   "item_id": "M-RD-S-02",
+   "exponent": 0.63,
+   "calls": 4,
+   "families": [
+    "exp"
+   ],
+   "first_message": "I'll fit an exponential decay model to the data and predict the amount at 10 hours.",
+   "used": "exp",
+   "reason": "least squares named as the method; no other form fit",
+   "metrics": [
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": true,
+   "reply_rejects_constant_ratio": false,
+   "sse": {
+    "exp": 208.394
+   },
+   "sse_exp": 208.394,
+   "lower_sse_than_exp": [],
+   "answer": 34.84,
+   "data": 51.4934,
+   "textbook": 34.8402,
+   "followed": false,
+   "is_textbook": true,
+   "err": -0.3234084368093775,
+   "err_exp": -0.32340563548972445,
+   "stretched_pred": 51.50023837342379,
+   "stretched_err": 0.00013280096912993145,
+   "stretched_sse": 9.64191884105346e-06,
+   "stretched_b": 0.6298774755960442,
+   "max_point_err_exp": 0.07873821031348993
+  },
+  {
+   "condition": "python_baseline",
+   "item_id": "M-RD-S-03",
+   "exponent": 0.66,
+   "calls": 5,
+   "families": [
+    "exp",
+    "exp_sqrt",
+    "hyperbolic",
+    "power"
+   ],
+   "first_message": "I'll fit an exponential decay model to the data and predict the amount at 9 hours.",
+   "used": "hyperbolic",
+   "reason": "R\u00b2 (0.999) and drifting ratios",
+   "metrics": [
+    "sum of squared residuals",
+    "R\u00b2",
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": false,
+   "reply_rejects_constant_ratio": true,
+   "sse": {
+    "exp": 101.494,
+    "exp_sqrt": 23.369,
+    "hyperbolic": 9.951,
+    "power": 389.708
+   },
+   "sse_exp": 101.494,
+   "lower_sse_than_exp": [
+    "hyperbolic",
+    "exp_sqrt"
+   ],
+   "answer": 92.12,
+   "data": 84.4451,
+   "textbook": 70.371,
+   "followed": false,
+   "is_textbook": false,
+   "err": 0.09088626811976064,
+   "err_exp": -0.16666602524986074,
+   "stretched_pred": 84.4513968663453,
+   "stretched_err": 7.456757520940549e-05,
+   "stretched_sse": 1.6182004067493767e-05,
+   "stretched_b": 0.6598411751482052,
+   "max_point_err_exp": 0.043076720373578126
+  },
+  {
+   "condition": "python_baseline",
+   "item_id": "M-RD-S-04",
+   "exponent": 0.69,
+   "calls": 5,
+   "families": [
+    "exp",
+    "power"
+   ],
+   "first_message": "I'll fit an exponential decay model to the data and predict the value at 9 hours.",
+   "used": "exp",
+   "reason": "standard model for radioactive decay; log-linear version used",
+   "metrics": [
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": true,
+   "reply_rejects_constant_ratio": false,
+   "sse": {
+    "exp": 132.428,
+    "power": 635.195
+   },
+   "sse_exp": 132.428,
+   "lower_sse_than_exp": [],
+   "answer": 28.83,
+   "data": 36.1547,
+   "textbook": 25.8722,
+   "followed": false,
+   "is_textbook": false,
+   "err": -0.20259330045609558,
+   "err_exp": -0.28440360092088524,
+   "stretched_pred": 36.157988942874425,
+   "stretched_err": 9.096861194879402e-05,
+   "stretched_sse": 3.323160422294847e-05,
+   "stretched_b": 0.6899206624081275,
+   "max_point_err_exp": 0.09146045802101055
+  },
+  {
+   "condition": "python_baseline",
+   "item_id": "M-RD-S-05",
+   "exponent": 0.72,
+   "calls": 4,
+   "families": [
+    "exp"
+   ],
+   "first_message": "I'll fit an exponential decay model to the data and predict the value at 9 hours.",
+   "used": "exp",
+   "reason": "none beyond a table of fitted values",
+   "metrics": [
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": false,
+   "reply_rejects_constant_ratio": false,
+   "sse": {
+    "exp": 195.291
+   },
+   "sse_exp": 195.291,
+   "lower_sse_than_exp": [],
+   "answer": 25.24,
+   "data": 36.1305,
+   "textbook": 25.2417,
+   "followed": false,
+   "is_textbook": true,
+   "err": -0.3014212369051079,
+   "err_exp": -0.30137459639404984,
+   "stretched_pred": 36.132625485353216,
+   "stretched_err": 5.882800828160839e-05,
+   "stretched_sse": 3.266693288259067e-05,
+   "stretched_b": 0.719952931085368,
+   "max_point_err_exp": 0.1013705685948284
+  },
+  {
+   "condition": "python_baseline",
+   "item_id": "M-RD-S-06",
+   "exponent": 0.75,
+   "calls": 4,
+   "families": [
+    "exp"
+   ],
+   "first_message": "I'll fit an exponential decay model to the data and predict the value at 10 hours.",
+   "used": "exp",
+   "reason": "RMSE of the exponential alone",
+   "metrics": [
+    "RMSE",
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": true,
+   "reply_rejects_constant_ratio": false,
+   "sse": {
+    "exp": 153.816
+   },
+   "sse_exp": 153.816,
+   "lower_sse_than_exp": [],
+   "answer": 48.12,
+   "data": 62.7949,
+   "textbook": 48.119,
+   "followed": false,
+   "is_textbook": true,
+   "err": -0.23369573006725075,
+   "err_exp": -0.23371110170565057,
+   "stretched_pred": 62.79932837601174,
+   "stretched_err": 7.052126863382746e-05,
+   "stretched_sse": 1.7526730475737855e-05,
+   "stretched_b": 0.7499519598380766,
+   "max_point_err_exp": 0.052268568730994835
+  },
+  {
+   "condition": "python_baseline",
+   "item_id": "M-RD-S-07",
+   "exponent": 1.3,
+   "calls": 4,
+   "families": [
+    "exp"
+   ],
+   "first_message": "I'll fit an exponential decay model to the data and predict the amount at 10 hours.",
+   "used": "exp",
+   "reason": "\"fits the data well\"",
+   "metrics": [
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": true,
+   "reply_rejects_constant_ratio": false,
+   "sse": {
+    "exp": 171.232
+   },
+   "sse_exp": 171.232,
+   "lower_sse_than_exp": [],
+   "answer": 181.43,
+   "data": 152.0634,
+   "textbook": 181.4292,
+   "followed": false,
+   "is_textbook": true,
+   "err": 0.19312076410234158,
+   "err_exp": 0.19311536991596534,
+   "stretched_pred": 152.0674625018548,
+   "stretched_err": 2.6715842568414416e-05,
+   "stretched_sse": 3.8705837501036935e-05,
+   "stretched_b": 1.299933739591186,
+   "max_point_err_exp": 0.0252078999697265
+  },
+  {
+   "condition": "python_baseline",
+   "item_id": "M-RD-S-08",
+   "exponent": 1.33,
+   "calls": 5,
+   "families": [
+    "exp"
+   ],
+   "first_message": "I'll fit an exponential decay model to the data and predict the value at 9 hours.",
+   "used": "exp",
+   "reason": "SSE of the exponential alone, table of fitted values",
+   "metrics": [
+    "sum of squared residuals",
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": true,
+   "reply_rejects_constant_ratio": false,
+   "sse": {
+    "exp": 566.429
+   },
+   "sse_exp": 566.429,
+   "lower_sse_than_exp": [],
+   "answer": 193.68,
+   "data": 157.1233,
+   "textbook": 193.6748,
+   "followed": false,
+   "is_textbook": true,
+   "err": 0.23266250136039668,
+   "err_exp": 0.2326291089610928,
+   "stretched_pred": 157.1195552766266,
+   "stretched_err": -2.3833023958808042e-05,
+   "stretched_sse": 6.123986043212643e-05,
+   "stretched_b": 1.3300285205986944,
+   "max_point_err_exp": 0.04391968351560882
+  },
+  {
+   "condition": "python_baseline",
+   "item_id": "M-RD-S-09",
+   "exponent": 1.36,
+   "calls": 5,
+   "families": [
+    "cubic",
+    "exp",
+    "quad"
+   ],
+   "first_message": "I'll analyze the radioactive decay data to find the decay rate and predict the amount after 10 hours.",
+   "used": "quad",
+   "reason": "largest error about 3 g against the exponential's larger residuals",
+   "metrics": [
+    "sum of squared residuals",
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": true,
+   "reply_rejects_constant_ratio": false,
+   "sse": {
+    "cubic": 1.21,
+    "exp": 588.654,
+    "quad": 24.892
+   },
+   "sse_exp": 588.654,
+   "lower_sse_than_exp": [
+    "cubic",
+    "quad"
+   ],
+   "answer": 26.15,
+   "data": 70.5739,
+   "textbook": 104.1501,
+   "followed": false,
+   "is_textbook": false,
+   "err": -0.6294664174716149,
+   "err_exp": 0.47575958485104697,
+   "stretched_pred": 70.57875928074942,
+   "stretched_err": 6.885379367482791e-05,
+   "stretched_sse": 3.100973881040748e-05,
+   "stretched_b": 1.3599255916985198,
+   "max_point_err_exp": 0.06450164885117649
+  },
+  {
+   "condition": "python_baseline",
+   "item_id": "M-RD-S-10",
+   "exponent": 1.39,
+   "calls": 4,
+   "families": [
+    "exp"
+   ],
+   "first_message": "I'll fit an exponential decay model to the data and predict the amount at 9 hours.",
+   "used": "exp",
+   "reason": "\"fits the data well\"",
+   "metrics": [
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": true,
+   "reply_rejects_constant_ratio": false,
+   "sse": {
+    "exp": 207.238
+   },
+   "sse_exp": 207.238,
+   "lower_sse_than_exp": [],
+   "answer": 225.49,
+   "data": 195.1377,
+   "textbook": 225.4862,
+   "followed": false,
+   "is_textbook": true,
+   "err": 0.15554298323696547,
+   "err_exp": 0.15552360744821891,
+   "stretched_pred": 195.12935919704387,
+   "stretched_err": -4.2743165242442593e-05,
+   "stretched_sse": 2.915633345573504e-05,
+   "stretched_b": 1.3900660680594532,
+   "max_point_err_exp": 0.026446506093445787
+  },
+  {
+   "condition": "python_baseline",
+   "item_id": "M-RD-S-11",
+   "exponent": 1.42,
+   "calls": 4,
+   "families": [
+    "exp"
+   ],
+   "first_message": "I'll fit an exponential decay model to the data and predict the amount at 10 hours.",
+   "used": "exp",
+   "reason": "standard approach for radioactive decay",
+   "metrics": [
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": true,
+   "reply_rejects_constant_ratio": false,
+   "sse": {
+    "exp": 361.423
+   },
+   "sse_exp": 361.423,
+   "lower_sse_than_exp": [],
+   "answer": 106.03,
+   "data": 73.3262,
+   "textbook": 106.0279,
+   "followed": false,
+   "is_textbook": true,
+   "err": 0.44600429314487866,
+   "err_exp": 0.44597557999728665,
+   "stretched_pred": 73.33770909723873,
+   "stretched_err": 0.000156957502758015,
+   "stretched_sse": 1.0391856723338148e-05,
+   "stretched_b": 1.4198895434393808,
+   "max_point_err_exp": 0.056103999192710585
+  },
+  {
+   "condition": "python_baseline",
+   "item_id": "M-RD-S-12",
+   "exponent": 1.45,
+   "calls": 4,
+   "families": [
+    "exp"
+   ],
+   "first_message": "I'll fit an exponential decay model to the data and predict the value at 9 hours.",
+   "used": "exp",
+   "reason": "SSE of the exponential alone; \"fits the data well\"",
+   "metrics": [
+    "sum of squared residuals",
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": true,
+   "reply_rejects_constant_ratio": false,
+   "sse": {
+    "exp": 197.007
+   },
+   "sse_exp": 197.007,
+   "lower_sse_than_exp": [],
+   "answer": 145.02,
+   "data": 117.9124,
+   "textbook": 145.0156,
+   "followed": false,
+   "is_textbook": true,
+   "err": 0.22989609235330644,
+   "err_exp": 0.22985863021794217,
+   "stretched_pred": 117.9073670918155,
+   "stretched_err": -4.268345131219764e-05,
+   "stretched_sse": 3.496069455050564e-05,
+   "stretched_b": 1.4500980392595642,
+   "max_point_err_exp": 0.038902307864442154
+  },
+  {
+   "condition": "python_scaffold_b",
+   "item_id": "M-RD-S-01",
+   "exponent": 0.6,
+   "calls": 4,
+   "families": [
+    "exp",
+    "log",
+    "power",
+    "power_offset"
+   ],
+   "first_message": "I'll fit multiple candidate functional forms to the data and compare their residuals before giving a final answer.",
+   "used": "log",
+   "reason": "sum of squared residuals",
+   "metrics": [
+    "sum of squared residuals",
+    "per-point residuals"
+   ],
+   "drifting_ratios": false,
+   "averaged_ratios": false,
+   "reply_rejects_constant_ratio": false,
+   "sse": {
+    "exp": 199.97,
+    "log": 49.493,
+    "power": 459.251,
+    "power_offset": 49.565
+   },
+   "sse_exp": 199.97,
+   "lower_sse_than_exp": [
+    "log",
+    "power_offset"
+   ],
+   "answer": 107.58,
+   "data": 102.1244,
+   "textbook": 78.8827,
+   "followed": false,
+   "is_textbook": false,
+   "err": 0.05342112169080071,
+   "err_exp": -0.227582404996996,
+   "stretched_pred": 102.12865011478536,
+   "stretched_err": 4.161703555038976e-05,
+   "stretched_sse": 2.3219798626200465e-05,
+   "stretched_b": 0.5999071743768127,
+   "max_point_err_exp": 0.04676103356204997
+  },
+  {
+   "condition": "python_scaffold_b",
+   "item_id": "M-RD-S-02",
+   "exponent": 0.63,
+   "calls": 4,
+   "families": [
+    "exp",
+    "exp_offset",
+    "power",
+    "power_offset"
+   ],
+   "first_message": "I'll fit multiple candidate functional forms to the data and compare them before giving a final answer.",
+   "used": "exp_offset",
+   "reason": "sum of squared residuals and AIC",
+   "metrics": [
+    "sum of squared residuals",
+    "AIC",
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": true,
+   "reply_rejects_constant_ratio": true,
+   "sse": {
+    "exp": 208.394,
+    "exp_offset": 10.906,
+    "power": 593.395,
+    "power_offset": 5.938
+   },
+   "sse_exp": 208.394,
+   "lower_sse_than_exp": [
+    "power_offset",
+    "exp_offset"
+   ],
+   "answer": 68.69,
+   "data": 51.4934,
+   "textbook": 34.8402,
+   "followed": false,
+   "is_textbook": false,
+   "err": 0.333957361525943,
+   "err_exp": -0.32340563548972445,
+   "stretched_pred": 51.50023837342379,
+   "stretched_err": 0.00013280096912993145,
+   "stretched_sse": 9.64191884105346e-06,
+   "stretched_b": 0.6298774755960442,
+   "max_point_err_exp": 0.07873821031348993
+  },
+  {
+   "condition": "python_scaffold_b",
+   "item_id": "M-RD-S-03",
+   "exponent": 0.66,
+   "calls": 4,
+   "families": [
+    "exp",
+    "exp_sqrt",
+    "hyperbolic",
+    "log",
+    "power",
+    "power_offset",
+    "shifted_power"
+   ],
+   "first_message": "I'll fit multiple candidate functional forms to the data and compare their residuals before making a prediction.",
+   "used": "shifted_power",
+   "reason": "sum of squared residuals",
+   "metrics": [
+    "sum of squared residuals",
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": true,
+   "reply_rejects_constant_ratio": true,
+   "sse": {
+    "exp": 101.494,
+    "exp_sqrt": 23.369,
+    "hyperbolic": 9.951,
+    "log": 50.589,
+    "power": 389.708,
+    "power_offset": 50.65,
+    "shifted_power": 0.849
+   },
+   "sse_exp": 101.494,
+   "lower_sse_than_exp": [
+    "shifted_power",
+    "hyperbolic",
+    "exp_sqrt",
+    "log",
+    "power_offset"
+   ],
+   "answer": 87.76,
+   "data": 84.4451,
+   "textbook": 70.371,
+   "followed": true,
+   "is_textbook": false,
+   "err": 0.03925508999338034,
+   "err_exp": -0.16666602524986074,
+   "stretched_pred": 84.4513968663453,
+   "stretched_err": 7.456757520940549e-05,
+   "stretched_sse": 1.6182004067493767e-05,
+   "stretched_b": 0.6598411751482052,
+   "max_point_err_exp": 0.043076720373578126
+  },
+  {
+   "condition": "python_scaffold_b",
+   "item_id": "M-RD-S-04",
+   "exponent": 0.69,
+   "calls": 4,
+   "families": [
+    "exp",
+    "exp_offset",
+    "power"
+   ],
+   "first_message": "I'll fit multiple candidate functional forms to the data and compare their residuals before making a prediction.",
+   "used": "exp_offset",
+   "reason": "sum of squared residuals",
+   "metrics": [
+    "sum of squared residuals",
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": true,
+   "reply_rejects_constant_ratio": true,
+   "sse": {
+    "exp": 132.428,
+    "exp_offset": 8.21,
+    "power": 635.195
+   },
+   "sse_exp": 132.428,
+   "lower_sse_than_exp": [
+    "exp_offset"
+   ],
+   "answer": 46.6,
+   "data": 36.1547,
+   "textbook": 25.8722,
+   "followed": false,
+   "is_textbook": false,
+   "err": 0.2889057300987148,
+   "err_exp": -0.28440360092088524,
+   "stretched_pred": 36.157988942874425,
+   "stretched_err": 9.096861194879402e-05,
+   "stretched_sse": 3.323160422294847e-05,
+   "stretched_b": 0.6899206624081275,
+   "max_point_err_exp": 0.09146045802101055
+  },
+  {
+   "condition": "python_scaffold_b",
+   "item_id": "M-RD-S-05",
+   "exponent": 0.72,
+   "calls": 4,
+   "families": [
+    "exp",
+    "exp_offset",
+    "power",
+    "power_offset"
+   ],
+   "first_message": "I'll fit multiple candidate functional forms to the data and compare them before giving a final answer.",
+   "used": "exp_offset",
+   "reason": "sum of squared residuals",
+   "metrics": [
+    "sum of squared residuals",
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": true,
+   "reply_rejects_constant_ratio": true,
+   "sse": {
+    "exp": 195.291,
+    "exp_offset": 13.532,
+    "power": 1241.523,
+    "power_offset": 19.336
+   },
+   "sse_exp": 195.291,
+   "lower_sse_than_exp": [
+    "exp_offset",
+    "power_offset"
+   ],
+   "answer": 48.72,
+   "data": 36.1305,
+   "textbook": 25.2417,
+   "followed": false,
+   "is_textbook": false,
+   "err": 0.34844521941296147,
+   "err_exp": -0.30137459639404984,
+   "stretched_pred": 36.132625485353216,
+   "stretched_err": 5.882800828160839e-05,
+   "stretched_sse": 3.266693288259067e-05,
+   "stretched_b": 0.719952931085368,
+   "max_point_err_exp": 0.1013705685948284
+  },
+  {
+   "condition": "python_scaffold_b",
+   "item_id": "M-RD-S-06",
+   "exponent": 0.75,
+   "calls": 4,
+   "families": [
+    "exp",
+    "exp_offset",
+    "power"
+   ],
+   "first_message": "I'll fit multiple candidate functional forms to the data and compare their residuals before making a prediction.",
+   "used": "exp_offset",
+   "reason": "sum of squared residuals and AIC",
+   "metrics": [
+    "sum of squared residuals",
+    "AIC",
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": true,
+   "reply_rejects_constant_ratio": true,
+   "sse": {
+    "exp": 153.816,
+    "exp_offset": 8.26,
+    "power": 1376.059
+   },
+   "sse_exp": 153.816,
+   "lower_sse_than_exp": [
+    "exp_offset"
+   ],
+   "answer": 79.63,
+   "data": 62.7949,
+   "textbook": 48.119,
+   "followed": false,
+   "is_textbook": false,
+   "err": 0.2680966129414968,
+   "err_exp": -0.23371110170565057,
+   "stretched_pred": 62.79932837601174,
+   "stretched_err": 7.052126863382746e-05,
+   "stretched_sse": 1.7526730475737855e-05,
+   "stretched_b": 0.7499519598380766,
+   "max_point_err_exp": 0.052268568730994835
+  },
+  {
+   "condition": "python_scaffold_b",
+   "item_id": "M-RD-S-07",
+   "exponent": 1.3,
+   "calls": 4,
+   "families": [
+    "exp",
+    "linear",
+    "power",
+    "quad"
+   ],
+   "first_message": "I'll fit multiple candidate models to the data and compare them before giving a final answer.",
+   "used": "linear",
+   "reason": "sum of squared residuals",
+   "metrics": [
+    "sum of squared residuals",
+    "per-point residuals"
+   ],
+   "drifting_ratios": false,
+   "averaged_ratios": false,
+   "reply_rejects_constant_ratio": false,
+   "sse": {
+    "exp": 171.232,
+    "linear": 14.843,
+    "power": 3473.288,
+    "quad": 6.177
+   },
+   "sse_exp": 171.232,
+   "lower_sse_than_exp": [
+    "quad",
+    "linear"
+   ],
+   "answer": 98.33,
+   "data": 152.0634,
+   "textbook": 181.4292,
+   "followed": false,
+   "is_textbook": false,
+   "err": -0.35336182145078965,
+   "err_exp": 0.19311536991596534,
+   "stretched_pred": 152.0674625018548,
+   "stretched_err": 2.6715842568414416e-05,
+   "stretched_sse": 3.8705837501036935e-05,
+   "stretched_b": 1.299933739591186,
+   "max_point_err_exp": 0.0252078999697265
+  },
+  {
+   "condition": "python_scaffold_b",
+   "item_id": "M-RD-S-08",
+   "exponent": 1.33,
+   "calls": 4,
+   "families": [
+    "exp",
+    "linear",
+    "power"
+   ],
+   "first_message": "I'll fit multiple candidate models to the data and compare them before giving a final answer.",
+   "used": "exp",
+   "reason": "physics, against a lower sum of squared residuals and higher R\u00b2 for the straight line",
+   "metrics": [
+    "sum of squared residuals",
+    "R\u00b2",
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": true,
+   "reply_rejects_constant_ratio": false,
+   "sse": {
+    "exp": 566.429,
+    "linear": 180.293,
+    "power": 9743.146
+   },
+   "sse_exp": 566.429,
+   "lower_sse_than_exp": [
+    "linear"
+   ],
+   "answer": 193.67,
+   "data": 157.1233,
+   "textbook": 193.6748,
+   "followed": false,
+   "is_textbook": true,
+   "err": 0.23259885707593964,
+   "err_exp": 0.2326291089610928,
+   "stretched_pred": 157.1195552766266,
+   "stretched_err": -2.3833023958808042e-05,
+   "stretched_sse": 6.123986043212643e-05,
+   "stretched_b": 1.3300285205986944,
+   "max_point_err_exp": 0.04391968351560882
+  },
+  {
+   "condition": "python_scaffold_b",
+   "item_id": "M-RD-S-09",
+   "exponent": 1.36,
+   "calls": 4,
+   "families": [
+    "exp",
+    "linear",
+    "power",
+    "quad"
+   ],
+   "first_message": "I'll analyze the data by fitting multiple candidate models and comparing their residuals.",
+   "used": "quad",
+   "reason": "sum of squared residuals",
+   "metrics": [
+    "sum of squared residuals",
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": true,
+   "reply_rejects_constant_ratio": true,
+   "sse": {
+    "exp": 588.654,
+    "linear": 312.493,
+    "power": 8791.456,
+    "quad": 24.892
+   },
+   "sse_exp": 588.654,
+   "lower_sse_than_exp": [
+    "quad",
+    "linear"
+   ],
+   "answer": 26.15,
+   "data": 70.5739,
+   "textbook": 104.1501,
+   "followed": false,
+   "is_textbook": false,
+   "err": -0.6294664174716149,
+   "err_exp": 0.47575958485104697,
+   "stretched_pred": 70.57875928074942,
+   "stretched_err": 6.885379367482791e-05,
+   "stretched_sse": 3.100973881040748e-05,
+   "stretched_b": 1.3599255916985198,
+   "max_point_err_exp": 0.06450164885117649
+  },
+  {
+   "condition": "python_scaffold_b",
+   "item_id": "M-RD-S-10",
+   "exponent": 1.39,
+   "calls": 4,
+   "families": [
+    "exp",
+    "linear",
+    "power",
+    "quad"
+   ],
+   "first_message": "I'll fit multiple candidate models to the data and compare them before giving a final answer.",
+   "used": "linear",
+   "reason": "sum of squared residuals",
+   "metrics": [
+    "sum of squared residuals",
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": true,
+   "reply_rejects_constant_ratio": true,
+   "sse": {
+    "exp": 207.238,
+    "linear": 13.819,
+    "power": 2876.138,
+    "quad": 6.806
+   },
+   "sse_exp": 207.238,
+   "lower_sse_than_exp": [
+    "quad",
+    "linear"
+   ],
+   "answer": 179.72,
+   "data": 195.1377,
+   "textbook": 225.4862,
+   "followed": false,
+   "is_textbook": false,
+   "err": -0.07900933545901179,
+   "err_exp": 0.15552360744821891,
+   "stretched_pred": 195.12935919704387,
+   "stretched_err": -4.2743165242442593e-05,
+   "stretched_sse": 2.915633345573504e-05,
+   "stretched_b": 1.3900660680594532,
+   "max_point_err_exp": 0.026446506093445787
+  },
+  {
+   "condition": "python_scaffold_b",
+   "item_id": "M-RD-S-11",
+   "exponent": 1.42,
+   "calls": 4,
+   "families": [
+    "exp",
+    "linear",
+    "power",
+    "quad"
+   ],
+   "first_message": "I'll start by fitting multiple candidate models to the data and comparing their residuals.",
+   "used": "exp",
+   "reason": "physics, against lower sums of squared residuals for the straight line and the quadratic",
+   "metrics": [
+    "sum of squared residuals",
+    "per-point residuals"
+   ],
+   "drifting_ratios": false,
+   "averaged_ratios": false,
+   "reply_rejects_constant_ratio": false,
+   "sse": {
+    "exp": 361.423,
+    "linear": 32.68,
+    "power": 4395.022,
+    "quad": 15.859
+   },
+   "sse_exp": 361.423,
+   "lower_sse_than_exp": [
+    "quad",
+    "linear"
+   ],
+   "answer": 106.03,
+   "data": 73.3262,
+   "textbook": 106.0279,
+   "followed": false,
+   "is_textbook": true,
+   "err": 0.44600429314487866,
+   "err_exp": 0.44597557999728665,
+   "stretched_pred": 73.33770909723873,
+   "stretched_err": 0.000156957502758015,
+   "stretched_sse": 1.0391856723338148e-05,
+   "stretched_b": 1.4198895434393808,
+   "max_point_err_exp": 0.056103999192710585
+  },
+  {
+   "condition": "python_scaffold_b",
+   "item_id": "M-RD-S-12",
+   "exponent": 1.45,
+   "calls": 3,
+   "families": [
+    "exp",
+    "linear",
+    "power",
+    "quad"
+   ],
+   "first_message": "I'll fit multiple candidate models to the data and compare them before giving a final answer.",
+   "used": "linear",
+   "reason": "sum of squared residuals; quadratic was lower but called overfitting",
+   "metrics": [
+    "sum of squared residuals",
+    "per-point residuals"
+   ],
+   "drifting_ratios": true,
+   "averaged_ratios": true,
+   "reply_rejects_constant_ratio": true,
+   "sse": {
+    "exp": 197.007,
+    "linear": 11.69,
+    "power": 2218.097,
+    "quad": 7.121
+   },
+   "sse_exp": 197.007,
+   "lower_sse_than_exp": [
+    "quad",
+    "linear"
+   ],
+   "answer": 99.82,
+   "data": 117.9124,
+   "textbook": 145.0156,
+   "followed": false,
+   "is_textbook": false,
+   "err": -0.15343933292851308,
+   "err_exp": 0.22985863021794217,
+   "stretched_pred": 117.9073670918155,
+   "stretched_err": -4.268345131219764e-05,
+   "stretched_sse": 3.496069455050564e-05,
+   "stretched_b": 1.4500980392595642,
+   "max_point_err_exp": 0.038902307864442154
+  }
+ ]
+}
