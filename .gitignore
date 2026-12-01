@@ -1,10 +1,14 @@
 # Local junk
 __pycache__/
 *.pyc
+.pytest_cache/
 .venv/
+*.bak
+*_tmp/
 
 # Never commit secrets. No key, token or password belongs in a repo.
 .env
+.env.*
 *.key
 secrets*
 
@@ -12,3 +16,10 @@ secrets*
 .DS_Store
 .vscode/
 .idea/
+
+# Kept locally, not part of the public repository
+writeup/poster/
+poster_figures/
+AEL_Poster_*.pdf
+*Scoring_Sheet*.xlsx
+writeup/blog_post*.md
