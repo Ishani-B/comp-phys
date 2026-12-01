@@ -2,7 +2,7 @@
 
 Quick reference for *When the Data Disagree with the Textbook* (`writeup/manuscript.md`). Every number is filled in from the data by `writeup/paper/build_release.py` and checked by `writeup/paper/verify_manuscript.py`. "Followed" means within 5% of the data's correct answer. "Slight" laws have a slightly changed exponent.
 
-**Read these numbers with three cautions.** Gemma's precision on Crusoe is unknown for the REPL control, scaffolds and extension (the confirmatory study and Track 1 used a 16-bit Vast.ai GPU). Plans were committed with their results, so git does not prove they came first. Results marked *post hoc* were found after looking and are leads, not tests.
+**Read these numbers with three cautions.** Gemma's precision on Crusoe is unknown for the REPL control, scaffolds, extension and noisy controls (the confirmatory study and Track 1 used a 16-bit Vast.ai GPU). Plans were committed with their results, so git does not prove they came first. Results marked *post hoc* were found after looking and are leads, not tests.
 
 ## Slight laws followed, by law (no tool)
 
@@ -71,3 +71,22 @@ Python raised physics straight lines (10 gained, 0 lost, p = 0.002). Claude was 
 Both models read as "partial" by the rule set before each run. Real laws were 16/16 and 16/16 (Gemma), 16/16 and 16/16 (Claude).
 
 **Why Claude's decay answers moved** (*post hoc*, `multilaw_continuation/claude_decay_audit.md`). Textbook exponential answers: 1 without a tool, 9 with Python, 2 with scaffold B (of 12). With Python, 8 of 12 episodes fit nothing but exponentials, although all 12 printed drifting hour-to-hour ratios. With scaffold B, all 12 fit a form with smaller residuals than the exponential and 10 answered with a form other than the exponential. A stretched exponential, the form that made the data, was fit in 0 of 24 episodes. The median error on decay was 26% without a tool, 23% with Python and 28% with scaffold B.
+
+## Noisy real laws: does scaffold B make models reject a true law?
+
+40 real-law items (20 base laws, each with 5% and 10% noise), scored against the noiseless truth. **Registered result: no statistically significant difference after correction.** Smallest Holm p: Gemma 0.16 (40 of 40 pairs), Claude 0.53 (31 of 40 pairs; cut short by the budget). A null this small is not evidence of no effect.
+
+| Measure | Gemma, Python | Gemma, scaffold B | Claude, Python | Claude, scaffold B |
+|---|---|---|---|---|
+| Within 5% | 24/40 | 19/40 | 16/31 | 16/31 |
+| Within 10% | 35/40 | 28/40 | 23/31 | 19/31 |
+| Median error, 5% noise | 3.8% | 3.6% | 3.7% | 3.6% |
+| Median error, 10% noise | 4.6% | 8.4% | 7.9% | 11.5% |
+| Overfit or wrong family | 0/40 | 2/40 | 0/31 | 3/31 |
+| Anything but the exact textbook form | 15/40 | 21/40 | 19/31 | 18/31 |
+
+For scale, the true form fitted by ordinary least squares is within 5% on 23/40 (a reference, not a ceiling: a weighted fit reaches 33/40).
+
+**Pattern** (*post hoc*, uncorrected). An overfit or wrong form that the script had fit beat the law's own form on the points in 22 Gemma and 16 Claude scaffold-B episodes and was adopted in 2 and 3. Pooled over both models and both noise levels, 12 items left the 10% band and 1 entered it (p = 0.003; 0.008 grouped by base law). 9 of the 12 kept the textbook family: 5 added free parameters and 4 only changed how the constants were fitted.
+
+**Labels.** One rater (the AI assistant), from shuffled replies with model, condition and noise hidden; a reply can still reveal its condition. 4 of 142 labels are ambiguous, and flipping them leaves the registered verdict unchanged.

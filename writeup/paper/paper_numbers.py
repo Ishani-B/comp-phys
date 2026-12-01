@@ -747,6 +747,122 @@ def scaffold():
     put("s_B_poly_f", sum(cond["B"][e["item_id"]][0] for e in b_ids if e not in pw))
 
 
+def noisy_controls():
+    """Noisy real-law controls, recounted here from the run logs, the items and the form labels (not from analyze_noisy.py)."""
+    from scipy.optimize import curve_fit
+    from scipy.stats import wilcoxon
+    D = ("track2_noisy_controls",)
+    items = {r["item_id"]: r for r in csvrows(*D, "data", "noisy_items.csv")}
+    key = json.load(open(J(*D, "results", "reading", "packet_key.json")))
+    lab = csvrows(*D, "results", "reading", "forms_read.csv")
+    form = {key[r["blind_id"]]: r["form"] for r in lab}
+    ph = json.load(open(J(*D, "results", "posthoc.json")))
+    book = {"hooke": "power_fixed:1", "free_fall": "power_fixed:2", "kepler": "power_fixed:1.5", "decay": "exp", "inverse_square": "power_fixed:-2"}
+    plus = {"hooke": ("linear", "power"), "free_fall": ("poly2", "power"), "kepler": ("power",), "decay": ("exp_offset", "stretched"), "inverse_square": ("power", "shifted_power")}
+
+    def klass(d, f):
+        if f == "unclear":
+            return f
+        return "exact" if f == book[d] else "extended" if f in plus[d] else "overfit" if f in ("poly3", "poly4") or (d == "hooke" and f == "poly2") else "wrong"
+
+    put("nz_items", len(items))
+    put("nz_bases", len({r["base_id"] for r in items.values()}))
+    put("nz_labels", len(lab))
+    put("nz_ambiguous", sum(r["note"].startswith("AMBIGUOUS") for r in lab))
+    ref = csvrows(*D, "data", "reference_fits.csv")
+    for k, col in (("ref", "exact_ls"), ("refw", "exact_relative_ls"), ("low", "lowest_residual_of_menu")):
+        e = [abs(float(r[col]) / float(r["y_true"]) - 1) for r in ref]
+        put(f"nz_{k}_5", f"{sum(v <= .05 for v in e)}/{len(e)}")
+        put(f"nz_{k}_10", f"{sum(v <= .10 for v in e)}/{len(e)}")
+    med = lambda v: f"{100 * float(np.median(v)):.1f}%"
+    crossed, every = [], []
+    for m in ("gemma", "claude"):
+        rows = csvrows(*D, "results", m, "run_log.csv")
+        for r in rows:
+            it = items[r["item_id"]]
+            r["v"], r["it"] = extract_answer(r["response"] or "")[0], it
+            r["e"] = abs(r["v"] / float(it["y_true"]) - 1)
+            r["k"] = klass(it["domain"], form[r["call_id"]])
+        cond = {s: {r["item_id"]: r for r in rows if r["setting"] == s} for s in ("python_baseline", "python_scaffold_b")}
+        B, S = cond["python_baseline"], cond["python_scaffold_b"]
+        ids = sorted(set(B) & set(S))
+        put(f"nz_{m}_episodes", len(rows))
+        put(f"nz_{m}_pairs", len(ids))
+        put(f"nz_{m}_cost", f"${sum(x['cost'] for x in jl(*D, 'results', m, 'spend.jsonl')):.2f}")
+        put(f"nz_{m}_cut", sum(r["done_reason"] == "length" for r in rows))
+        measures = {"A5": lambda r: r["e"] <= .05, "A10": lambda r: r["e"] <= .10, "narrow": lambda r: r["k"] in ("overfit", "wrong"), "broad": lambda r: r["k"] in ("extended", "overfit", "wrong")}
+        ps = {}
+        for k, f in measures.items():
+            b, s = [f(B[i]) for i in ids], [f(S[i]) for i in ids]
+            for nm, v in (("base", b), ("scaf", s)):
+                put(f"nz_{m}_{nm}_{k}", f"{sum(v)}/{len(v)}")
+            so, bo, ps[k] = mcn(s, b)
+            put(f"nz_{m}_{k}_gain", so)
+            put(f"nz_{m}_{k}_loss", bo)
+        d = [S[i]["e"] - B[i]["e"] for i in ids]
+        ps["E"] = float(wilcoxon([x for x in d if abs(x) > 1e-9]).pvalue)
+        for nm, c in (("base", B), ("scaf", S)):
+            put(f"nz_{m}_{nm}_med", med([c[i]["e"] for i in ids]))
+            for lv in ("5", "10"):
+                put(f"nz_{m}_{nm}_med{lv}", med([c[i]["e"] for i in ids if items[i]["noise_pct"] == lv]))
+            for k in ("exact", "extended", "unclear"):
+                put(f"nz_{m}_{nm}_{k}", sum(c[i]["k"] == k for i in ids))
+        for lv in ("5", "10"):
+            z = [S[i]["e"] - B[i]["e"] for i in ids if items[i]["noise_pct"] == lv]
+            put(f"nz_{m}_med{lv}_p", pf(float(wilcoxon([x for x in z if abs(x) > 1e-9]).pvalue)))
+        order = ("A5", "A10", "E", "narrow", "broad")
+        for k, a in zip(order, holm([ps[k] for k in order])):
+            put(f"nz_{m}_{k}_holm", pf(a))
+            put(f"nz_{m}_{k}_p", pf(ps[k]))
+        put(f"nz_{m}_minholm", pf(min(holm([ps[k] for k in order]))))
+        put(f"nz_{m}_supported", sum(a < 0.05 for a in holm([ps[k] for k in order])))
+        comp = ph["models"][m]["competition"]["python_scaffold_b"]
+        put(f"nz_{m}_rival", comp["rival_lower"])
+        put(f"nz_{m}_adopted", comp["adopted"])
+        every += [(B[i], S[i]) for i in ids]
+        crossed += [(m, B[i], S[i]) for i in ids if (B[i]["e"] <= .10) != (S[i]["e"] <= .10)]
+    kind = lambda b, s: "narrow" if s["k"] in ("overfit", "wrong") else "same" if form[b["call_id"]] == form[s["call_id"]] else "ext" if (b["k"], s["k"]) == ("exact", "extended") else "rest"
+    for tag, sel in (("all", every), ("hi", [p for p in every if p[0]["it"]["noise_pct"] == "10"])):
+        net = sum(s["e"] - b["e"] for b, s in sel)
+        for k in ("ext", "same", "narrow"):
+            put(f"nz_share_{tag}_{k}", pc(sum(s["e"] - b["e"] for b, s in sel if kind(b, s) == k) / net))
+    for k in ("ext", "narrow"):
+        d = [100 * (s["e"] - b["e"]) for b, s in every if kind(b, s) == k]
+        put(f"nz_avg_{k}", f"{sum(d) / len(d):.0f}")
+    put("nz_narrow_total", sum(kind(b, s) == "narrow" for b, s in every))
+    lost = [c for c in crossed if c[1]["e"] <= .10]
+    put("nz_lost", len(lost))
+    put("nz_gained", len(crossed) - len(lost))
+    put("nz_pool_pairs", int(N["nz_gemma_pairs"]) + int(N["nz_claude_pairs"]))
+    put("nz_pool_p", pf(float(binomtest(len(lost), len(crossed), 0.5).pvalue)))
+    put("nz_pool_p_group", pf(ph["pooled"]["A10"]["p_by_base_law"]))
+    put("nz_lost_hi", sum(c[1]["it"]["noise_pct"] == "10" for c in lost))
+    put("nz_lost_lo", sum(c[1]["it"]["noise_pct"] == "5" for c in lost))
+    same = [c for c in lost if form[c[1]["call_id"]] == form[c[2]["call_id"]]]
+    ext = [c for c in lost if c not in same and c[2]["k"] == "extended"]
+    put("nz_lost_ext", len(ext))
+    put("nz_lost_same", len(same))
+    put("nz_lost_kept", len(ext) + len(same))
+    put("nz_lost_over", sum(c[2]["k"] in ("overfit", "wrong") for c in lost))
+    shifts = 0
+    for _, b, s in same:    # did the baseline fit the form on a log scale and scaffold B fit it by plain least squares?
+        x, y = np.array([[float(t) for t in q.split(": ")] for q in b["it"]["table"].split("; ")]).T
+        q, ex = float(b["it"]["test_x"]), form[b["call_id"]] == "exp"
+        u, w = (x, q) if ex else (np.log(x), np.log(q))
+        logfit = float(np.exp(np.polyval(np.polyfit(u, np.log(y), 1), w)))
+        f = (lambda t, a, k: a * np.exp(k * t)) if ex else (lambda t, a, k: a * t ** k)
+        p, _ = curve_fit(f, x, y / y[0], p0=(1, -.2 if ex else -2), maxfev=20000)
+        shifts += abs(b["v"] / logfit - 1) < .005 and abs(s["v"] / (f(q, *p) * y[0]) - 1) < .005
+    put("nz_lost_shift", shifts)
+    an = json.load(open(J(*D, "results", "analysis.json")))
+    ok = [an["models"][m]["label_check"] for m in ("gemma", "claude")]
+    put("nz_label_ok", sum(o["matched"] for o in ok))
+    est = json.load(open(J(*D, "results", "claude_estimate.json")))
+    put("nz_estimate", f"${est['estimate_usd']:.2f}")
+    put("nz_cap", f"${est['cap_usd']:.2f}")
+    put("nz_flip_narrow", ph["ambiguous_labels_flipped"]["claude"]["R_narrow"][1])
+
+
 def design():
     gc = open(J("scripts", "generate_confirmatory.py"), encoding="utf-8").read()
     an = open(J("scripts", "analyze_confirmatory.py"), encoding="utf-8").read()
@@ -779,6 +895,7 @@ def build():
     track1()
     repl()
     scaffold()
+    noisy_controls()
     return N
 
 

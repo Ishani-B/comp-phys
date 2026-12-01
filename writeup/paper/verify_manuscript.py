@@ -59,11 +59,11 @@ main = body[:refs_at]
 STRUCT = {t: r for t, r in (("2030", "class year"), ("2026", "date"), ("30", "date"), ("2018", "citation year"), ("2021", "citation year"), ("2023", "citation year"), ("2024", "citation year"), ("2025", "citation year"),
     ("31", "model name Gemma 4 31B"), ("4.6", "model name Claude Sonnet 4.6"), ("1", "section, label or ordinal"), ("2", "section, label or ordinal"), ("3", "section, label or ordinal"), ("4", "section, label, model name or ordinal"),
     ("5", "section or label"), ("6", "section or ordinal"), ("7", "section"), ("8", "section"), ("10", "a quoted prompt"), ("2.1", "section"), ("2.2", "section"), ("2.3", "section"), ("2.4", "section"), ("3.1", "section"), ("3.2", "section"), ("3.3", "section"), ("3.4", "section"), ("4.1", "section"), ("4.2", "section"),
-    ("5.1", "section"), ("5.2", "section"), ("5.3", "section"), ("5.4", "section"), ("5.5", "section"), ("0", "ruler endpoint, phase number or strength 0"))}
+    ("5.1", "section"), ("5.2", "section"), ("5.3", "section"), ("5.4", "section"), ("5.5", "section"), ("5.6", "section"), ("0", "ruler endpoint, phase number or strength 0"))}
 LINKED = {"11": "11 counterfactual tasks and 31.5%", "31.5%": "11 counterfactual tasks and 31.5%", "16": "16-bit is the recorded format", "4096": "Track 1 allowed 4096", "4,096": "allow 4096 tokens", "13": "13 of 80 Gemma", "80": "13 of 80 Gemma",
           "6": "Holm families are 6 and 2", "95%": "95% Wilson interval", "2%": "sensitivity cutoffs of 2% and 10%", "10%": "sensitivity cutoffs of 2% and 10%", "12": "extension and scaffold item counts", "24": "v2 test split has 24 slight and 8 real", "8": "v2 test split has 24 slight and 8 real",
           "40": "lab comparison is on 40 springs", "520": "520 Gemma confirmatory calls", "200": "v1 and v2 pairs aligned 200 of 200", "0.5": "gate requires 0.5 and 5 per group", "5": "gate requires 0.5 and 5 per group", "60": "2 to 4 from the output", "20": "success rule is +20",
-          "1.0": "steering strengths are 0, 0.5, 1.0, 1.5, 2.0", "1.5": "steering strengths are 0, 0.5, 1.0, 1.5, 2.0", "2.0": "steering strengths are 0, 0.5, 1.0, 1.5, 2.0", "3": "cutoffs 3 and 9", "9": "cutoffs 3 and 9", "128": "128 Python episodes", "3.5": "very different inverse-square laws are r^-0.5 and r^-3.5", "2": "Holm families are 6 and 2"}
+          "1.0": "steering strengths are 0, 0.5, 1.0, 1.5, 2.0", "1.5": "steering strengths are 0, 0.5, 1.0, 1.5, 2.0", "2.0": "steering strengths are 0, 0.5, 1.0, 1.5, 2.0", "3": "cutoffs 3 and 9", "9": "cutoffs 3 and 9", "128": "128 Python episodes", "3.5": "very different inverse-square laws are r^-0.5 and r^-3.5", "0.2%": "noisy-control label check uses 0.2%", "5%": "noisy controls: noise levels are 5% and 10%", "2": "Holm families are 6 and 2"}
 tokens = re.findall(r"(?<![\w.])\d+(?:[.,]\d+)*%?", main)
 clean = [t.rstrip(",.") for t in tokens]
 unlisted = sorted({t for t in clean if t not in STRUCT and t not in LINKED and t.rstrip("%") not in STRUCT})
@@ -160,6 +160,39 @@ check("extension log has the confirmatory columns", rl == csv.DictReader(open(os
 for name, ok, detail in recount_raw.recount(N):
     check(name, ok, detail)
 
+# 3b. Noisy real-law controls (track2_noisy_controls)
+nza = load("track2_noisy_controls/results/analysis.json")
+for m in ("gemma", "claude"):
+    A = nza["models"][m]
+    for s, t in (("python_baseline", "base"), ("python_scaffold_b", "scaf")):
+        for lv, suf in (("all", ""), ("5", "5"), ("10", "10")):
+            check(f"noisy controls {m} {t} median error ({lv} noise) matches analysis.json", N[f"nz_{m}_{t}_med{suf}"] == f"{A['cells'][f'{s}|{lv}|all']['median_err_pct']}%")
+        c = A["cells"][f"{s}|all|all"]
+        check(f"noisy controls {m} {t} counts match analysis.json", (N[f"nz_{m}_{t}_A5"], N[f"nz_{m}_{t}_A10"], N[f"nz_{m}_{t}_narrow"], N[f"nz_{m}_{t}_broad"]) == tuple(f"{c[k]}/{c['n']}" for k in ("within5", "within10", "narrow", "broad")) and (N[f"nz_{m}_{t}_exact"], N[f"nz_{m}_{t}_extended"], N[f"nz_{m}_{t}_unclear"]) == tuple(str(c["classes"][k]) for k in ("exact", "extended", "unclear")))
+    P = A["paired"]["all"]
+    check(f"noisy controls {m}: p and Holm p of all five tests match analysis.json", all(N[f"nz_{m}_{a}_p"] == pn.pf(P[b]["p"]) and N[f"nz_{m}_{a}_holm"] == pn.pf(P[b]["p_holm"]) for a, b in (("A5", "A5"), ("A10", "A10"), ("E", "E"), ("narrow", "R_narrow"), ("broad", "R_broad"))))
+    check(f"noisy controls {m}: no test is supported and the registered reading is no detected difference", N[f"nz_{m}_supported"] == "0" and A["reading"] == "no detected difference")
+    check(f"noisy controls {m}: by-noise p values match analysis.json", N[f"nz_{m}_med10_p"] == pn.pf(A["paired"]["10"]["E"]["p"]) and N[f"nz_{m}_med5_p"] == pn.pf(A["paired"]["5"]["E"]["p"]))
+check("noisy controls: 80 Gemma and 62 Claude episodes, 40 and 31 pairs, none cut off", (N["nz_gemma_episodes"], N["nz_claude_episodes"], N["nz_gemma_pairs"], N["nz_claude_pairs"], N["nz_gemma_cut"], N["nz_claude_cut"]) == ("80", "62", "40", "31", "0", "0"))
+check("noisy controls: the 12 items that left the 10% band split 5 extended, 4 same form, 3 overfit or wrong, and all 4 are log-scale to plain least squares", (N["nz_lost"], N["nz_gained"], N["nz_lost_ext"], N["nz_lost_same"], N["nz_lost_over"], N["nz_lost_shift"], N["nz_lost_kept"]) == ("12", "1", "5", "4", "3", "4", "9"))
+pz = load("track2_noisy_controls/results/posthoc.json")
+check("noisy controls: pooled 10% band counts and p match posthoc.json", (str(pz["pooled"]["A10"]["baseline_only"]), str(pz["pooled"]["A10"]["scaffold_only"]), pn.pf(pz["pooled"]["A10"]["p"])) == (N["nz_lost"], N["nz_gained"], N["nz_pool_p"]))
+check("noisy controls: relabeling the ambiguous answers leaves both readings unchanged", all(pz["ambiguous_labels_flipped"][m]["reading"] == nza["models"][m]["reading"] for m in ("gemma", "claude")) and N["nz_ambiguous"] == "4")
+nzi = pn.csvrows("track2_noisy_controls", "data", "noisy_items.csv")
+check("noisy controls: noise levels are 5% and 10%, 20 items each, and the bands are 5% and 10%", Counter(r["noise_pct"] for r in nzi) == Counter({"5": 20, "10": 20}) and "<= .05" in read("track2_noisy_controls/scripts/analyze_noisy.py") and "<= .10" in read("track2_noisy_controls/scripts/analyze_noisy.py"))
+check("noisy-control label check uses 0.2%", "<= .002" in read("track2_noisy_controls/scripts/posthoc_noisy.py") and "tol=0.002" in read("track2_noisy_controls/scripts/forms.py"))
+vz = subprocess.run([sys.executable, os.path.join(ROOT, "track2_noisy_controls", "scripts", "verify_noisy.py")], capture_output=True, text=True)
+check("the noisy controls' own verifier passes in full", vz.returncode == 0, vz.stdout.strip().splitlines()[-1] if vz.stdout else vz.stderr[-120:])
+before = read("track2_noisy_controls/results/posthoc.json")
+rz = subprocess.run([sys.executable, os.path.join(ROOT, "track2_noisy_controls", "scripts", "posthoc_noisy.py")], capture_output=True, text=True)
+check("the noisy controls' post hoc numbers reproduce from the raw logs", rz.returncode == 0 and read("track2_noisy_controls/results/posthoc.json") == before)
+sec = text.split("### 5.6")[1].split("## 6. Discussion")[0]
+check("Section 5.6 states the registered null before any pattern", sec.index("Registered result: no statistically significant difference") < sec.index("Outright false rejection was rare") < sec.index("The possible cost is accuracy"))
+check("Section 5.6 states the truncation, the reference (not a ceiling), the single rater and the ambiguous labels", all(x in sec for x in ("cut short by its budget", "not evidence of no effect", "a reference, not a ceiling", "a single rater, the AI assistant that ran the study", "there was no second rater", "leaves the registered verdict unchanged")))
+check("Section 5.6 says the band counts cover both noise levels and labels the pattern post hoc", "Across both models and both noise levels" in sec and "(descriptive and post hoc)" in sec and "not independent" in sec)
+nrow = pn.csvrows("track2_noisy_controls", "results", "gemma", "run_log.csv") + pn.csvrows("track2_noisy_controls", "results", "claude", "run_log.csv")
+check("noisy controls: temperature 0, 4096 tokens, Gemma via Crusoe with an unknown format, Claude via Anthropic", all(r["temperature"] == "0.0" and r["max_tokens"] == "4096" and (r["provider"], r["quantization"]) == (("Crusoe", "unknown") if r["model"] == pn.G else ("Anthropic", "n/a")) for r in nrow))
+
 # 4. Track 1
 v2 = load("track1_mech_interp_v2/results/phase2_prefix_validation.json")
 check("v2 Gate 2 counts match its summary", N["t1_g_pooled"] == f"{v2['pooled']['n_followed_data']} followed, {v2['pooled']['n_straight_line']} straight line, {v2['pooled_rates']['n_excluded']} neither" and f"{v2['pooled']['point_biserial']:.2f}" == N["t1_corr_pooled"] and f"{v2['physics']['separation']['point_biserial']:.2f}" == N["t1_corr_physics"])
@@ -224,7 +257,7 @@ pub = git("rev-parse", "--verify", "--quiet", "origin/main")
 check("the confirmatory commit changed PLAN.md and the results together (so git does not prove the order)", all(f in git("show", "--name-only", "--format=", "85b8932").splitlines() for f in ("PLAN.md", "results/confirmatory/run_log.csv")))
 check("origin/main is 85b8932, so the later commits were not pushed when checked", pub.startswith("85b8932"))
 check("the commits named in Section 8 exist", all(git("cat-file", "-t", c) == "commit" for c in ("85b8932", "1e30ac3", "51dba4a", "cf20697", "cc42e47", "8c91ce8")))
-check("the multi-law continuation, the manuscript and the summary are not on origin/main", all(git("ls-tree", "-r", "origin/main", "--name-only", x) == "" for x in ("multilaw_continuation", "writeup/manuscript.md", "RESULTS_SUMMARY.md")))
+check("the multi-law continuation, the noisy controls, the manuscript and the summary are not on origin/main", all(git("ls-tree", "-r", "origin/main", "--name-only", x) == "" for x in ("multilaw_continuation", "track2_noisy_controls", "writeup/manuscript.md", "RESULTS_SUMMARY.md")))
 check("the follow-up commits are ahead of origin/main", all(git("merge-base", "--is-ancestor", c, "origin/main") != "x" and subprocess.run(["git", "merge-base", "--is-ancestor", c, "origin/main"], cwd=ROOT).returncode != 0 for c in ("1e30ac3", "51dba4a", "cf20697", "cc42e47", "8c91ce8")))
 check("confirmatory plan lists three amendments and Track 1 v1 lists six", len(re.findall(r"\*\*Amendment", read("PLAN.md"))) >= 3 and len(re.findall(r"^\d\. \*", read("PLAN.md").split("## Track 1: inside")[1].split("## Track 1 v2")[0].split("**Amendments")[1].split("**Phase 0")[0], re.M)) == 6)
 
@@ -233,7 +266,7 @@ ml_rows, cf_rows = pn.csvrows("multilaw_continuation", "results", "run_log.csv")
 check("hosts: confirmatory Gemma on Vast in bf16, extension Gemma on Crusoe with an unknown format", {(r["provider"], r["quantization"]) for r in cf_rows if r["model"] == pn.G} == {("Vast (self-hosted vLLM)", "bf16")} and {(r["provider"], r["quantization"]) for r in ml_rows if r["model"] == pn.G} == {("Crusoe", "unknown")})
 check("hosts: every REPL, no-tool and scaffold episode ran on Crusoe", all({str(e["providers"]) for e in pn.jl(*f)} == {"['Crusoe']"} for f in (("repl_control", "results", "episodes.jsonl"), ("repl_control", "results", "no_tool_crusoe", "episodes.jsonl"), ("track2_scaffold", "results", "episodes.jsonl"))))
 check("hosts: the REPL and scaffold plans record the format label as unknown", all('label "unknown"' in read(f) or 'label was "unknown"' in read(f) for f in ("repl_control/PLAN.md", "track2_scaffold/PLAN.md")))
-check("the host and format caveat is stated plainly", "the precision Gemma was served at in those three is not known" in text and "rented through Vast.ai" in text)
+check("the host and format caveat is stated plainly", "the precision Gemma was served at in those four is not known" in text and "rented through Vast.ai" in text)
 check("the Vafa comparison is stated as the other direction, not as the same finding", "The result here is the other direction" in text and "The two findings are compatible, and the second does not follow from the first." in text)
 check("the change from the 0-to-1 ruler to the 5% rule is stated", "The pilot work used a 0-to-1 ruler" in text and "From the confirmatory study onward I use a scale-invariant rule instead" in text)
 check("the change from gravity strength to exponent is stated", "changed the strength of gravity" in text and "the slight changes move the exponent instead" in text)

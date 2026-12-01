@@ -171,6 +171,37 @@ def recount(N):
         t, tt = ("t", "tt") if pre is None else ("cl", "clt")
         bad = [(k, v) for k, v in py.items() if N[f"{t}_{k[0]}_{k[1]}"] != f"{v[0]}/{v[2]}" or (k[1] != "real" and N[f"{tt}_{k[0]}_{k[1]}"] != str(v[1]))]
         add(f"raw recount: Python cells of the {label} match the manuscript", not bad and len(py) == 10, bad or "10 cells")
+
+    # Noisy real-law controls: both models, from the raw replies and the laws' own formulas
+    nz = {r["item_id"]: r for r in rows("track2_noisy_controls", "data", "noisy_items.csv")}
+
+    def truth(it):
+        b, x = it["formula"][4:], float(it["test_x"])
+        m = re.fullmatch(r"([\d.]+) \* exp\(-([\d.]+) \* x\)", b)
+        if m:
+            return float(m.group(1)) * 2.718281828459045 ** (-float(m.group(2)) * x)
+        c, sc, p = re.fullmatch(r"([\d.]+) \* \(x/(\d+)\)\^(-?[\d.]+)", b).groups()
+        return float(c) * (x / float(sc)) ** float(p)
+
+    for m in ("gemma", "claude"):
+        raw = {r["call_id"]: r for r in jl("track2_noisy_controls", "results", m, "raw.jsonl")}
+        log = {r["call_id"]: r for r in rows("track2_noisy_controls", "results", m, "run_log.csv")}
+        diff = [k for k in log if k not in raw or content(raw[k]).strip() != (log[k]["response"] or "").strip()]
+        add(f"raw recount: every noisy-control reply in {m}'s log equals the raw reply", not diff and set(raw) == set(log), f"{len(raw)} records, {len(diff)} differ")
+        err = {}
+        for k, r in raw.items():
+            _, s, _, i = k.split("|")
+            err[(s, i)] = abs(num(content(r)) / truth(nz[i]) - 1)
+        ids = [i for i in nz if ("python_baseline", i) in err and ("python_scaffold_b", i) in err]
+        med = lambda v: (lambda w: (w[len(w) // 2] + w[(len(w) - 1) // 2]) / 2)(sorted(v))
+        bad = []
+        for s, t in (("python_baseline", "base"), ("python_scaffold_b", "scaf")):
+            e = [err[(s, i)] for i in ids]
+            got = {"A5": f"{sum(v <= .05 for v in e)}/{len(e)}", "A10": f"{sum(v <= .10 for v in e)}/{len(e)}", "med": f"{100 * med(e):.1f}%"}
+            for lv in ("5", "10"):
+                got[f"med{lv}"] = f"{100 * med([err[(s, i)] for i in ids if nz[i]['noise_pct'] == lv]):.1f}%"
+            bad += [(m, t, k, v, N[f"nz_{m}_{t}_{k}"]) for k, v in got.items() if N[f"nz_{m}_{t}_{k}"] != v]
+        add(f"raw recount: noisy-control accuracy and median errors for {m} match the manuscript", not bad and str(len(ids)) == N[f"nz_{m}_pairs"], bad or "10 values")
     return out
 
 

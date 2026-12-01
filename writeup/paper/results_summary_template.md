@@ -2,7 +2,7 @@
 
 Quick reference for *When the Data Disagree with the Textbook* (`writeup/manuscript.md`). Every number is filled in from the data by `writeup/paper/build_release.py` and checked by `writeup/paper/verify_manuscript.py`. "Followed" means within {{tol_pct}} of the data's correct answer. "Slight" laws have a slightly changed exponent.
 
-**Read these numbers with three cautions.** Gemma's precision on Crusoe is unknown for the REPL control, scaffolds and extension (the confirmatory study and Track 1 used a 16-bit Vast.ai GPU). Plans were committed with their results, so git does not prove they came first. Results marked *post hoc* were found after looking and are leads, not tests.
+**Read these numbers with three cautions.** Gemma's precision on Crusoe is unknown for the REPL control, scaffolds, extension and noisy controls (the confirmatory study and Track 1 used a 16-bit Vast.ai GPU). Plans were committed with their results, so git does not prove they came first. Results marked *post hoc* were found after looking and are leads, not tests.
 
 ## Slight laws followed, by law (no tool)
 
@@ -71,3 +71,22 @@ Python raised physics straight lines ({{r_line_gain}} gained, {{r_line_loss}} lo
 Both models read as "partial" by the rule set before each run. Real laws were {{t_base_real}} and {{t_scafb_real}} (Gemma), {{cl_base_real}} and {{cl_scafb_real}} (Claude).
 
 **Why Claude's decay answers moved** (*post hoc*, `multilaw_continuation/claude_decay_audit.md`). Textbook exponential answers: {{cl_nt_decay_t}} without a tool, {{clt_base_decay}} with Python, {{clt_scafb_decay}} with scaffold B (of 12). With Python, {{da_base_only_exp}} of 12 episodes fit nothing but exponentials, although all {{da_base_ratios}} printed drifting hour-to-hour ratios. With scaffold B, all {{da_scaf_lower}} fit a form with smaller residuals than the exponential and {{da_scaf_left_exp}} answered with a form other than the exponential. A stretched exponential, the form that made the data, was fit in {{da_stretched_tested}} of {{da_n}} episodes. The median error on decay was {{cl_err_nt}} without a tool, {{cl_err_base}} with Python and {{cl_err_scafb}} with scaffold B.
+
+## Noisy real laws: does scaffold B make models reject a true law?
+
+{{nz_items}} real-law items ({{nz_bases}} base laws, each with 5% and 10% noise), scored against the noiseless truth. **Registered result: no statistically significant difference after correction.** Smallest Holm p: Gemma {{nz_gemma_minholm}} ({{nz_gemma_pairs}} of {{nz_items}} pairs), Claude {{nz_claude_minholm}} ({{nz_claude_pairs}} of {{nz_items}} pairs; cut short by the budget). A null this small is not evidence of no effect.
+
+| Measure | Gemma, Python | Gemma, scaffold B | Claude, Python | Claude, scaffold B |
+|---|---|---|---|---|
+| Within 5% | {{nz_gemma_base_A5}} | {{nz_gemma_scaf_A5}} | {{nz_claude_base_A5}} | {{nz_claude_scaf_A5}} |
+| Within 10% | {{nz_gemma_base_A10}} | {{nz_gemma_scaf_A10}} | {{nz_claude_base_A10}} | {{nz_claude_scaf_A10}} |
+| Median error, 5% noise | {{nz_gemma_base_med5}} | {{nz_gemma_scaf_med5}} | {{nz_claude_base_med5}} | {{nz_claude_scaf_med5}} |
+| Median error, 10% noise | {{nz_gemma_base_med10}} | {{nz_gemma_scaf_med10}} | {{nz_claude_base_med10}} | {{nz_claude_scaf_med10}} |
+| Overfit or wrong family | {{nz_gemma_base_narrow}} | {{nz_gemma_scaf_narrow}} | {{nz_claude_base_narrow}} | {{nz_claude_scaf_narrow}} |
+| Anything but the exact textbook form | {{nz_gemma_base_broad}} | {{nz_gemma_scaf_broad}} | {{nz_claude_base_broad}} | {{nz_claude_scaf_broad}} |
+
+For scale, the true form fitted by ordinary least squares is within 5% on {{nz_ref_5}} (a reference, not a ceiling: a weighted fit reaches {{nz_refw_5}}).
+
+**Pattern** (*post hoc*, uncorrected). An overfit or wrong form that the script had fit beat the law's own form on the points in {{nz_gemma_rival}} Gemma and {{nz_claude_rival}} Claude scaffold-B episodes and was adopted in {{nz_gemma_adopted}} and {{nz_claude_adopted}}. Pooled over both models and both noise levels, {{nz_lost}} items left the 10% band and {{nz_gained}} entered it (p = {{nz_pool_p}}; {{nz_pool_p_group}} grouped by base law). {{nz_lost_kept}} of the {{nz_lost}} kept the textbook family: {{nz_lost_ext}} added free parameters and {{nz_lost_same}} only changed how the constants were fitted.
+
+**Labels.** One rater (the AI assistant), from shuffled replies with model, condition and noise hidden; a reply can still reveal its condition. {{nz_ambiguous}} of {{nz_labels}} labels are ambiguous, and flipping them leaves the registered verdict unchanged.
