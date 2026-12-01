@@ -1,0 +1,36 @@
+{
+ "parts": {
+  "python_baseline": {
+   "gemma_mean_tokens": [
+    1837,
+    860
+   ],
+   "gemma_episodes": 40,
+   "claude_over_gemma": [
+    2.25,
+    0.91
+   ],
+   "usd_per_episode": 0.0241,
+   "usd_40": 0.96
+  },
+  "python_scaffold_b": {
+   "gemma_mean_tokens": [
+    3122,
+    1301
+   ],
+   "gemma_episodes": 40,
+   "claude_over_gemma": [
+    2.09,
+    1.56
+   ],
+   "usd_per_episode": 0.05,
+   "usd_40": 2.0
+  }
+ },
+ "estimate_usd": 2.97,
+ "with_margin_usd": 3.71,
+ "cap_usd": 4.0,
+ "fits": true,
+ "balance_usd": 4.42,
+ "run_claude": true
+}

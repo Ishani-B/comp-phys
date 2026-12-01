@@ -1,0 +1,441 @@
+item_id,domain,law_distance,law_variant,formula,coefficient,exponent,table,test_x,test_t,data_answer,textbook_answer,gap_pct,story_prompt_id,story_prompt,neutral_prompt_id,neutral_prompt,base_id,noise_pct,y_true,clean_table,noise_z
+N-HK-01-05,hooke,real,noise_05,y = 1.6 * (x/100)^1,1.6,1,100: 1.48; 200: 3.18; 300: 4.45; 400: 6.29; 500: 7.78; 600: 10.21,1000,10,16,16,0.0,P4,"Weights are hung from a spring. The table shows how far the spring stretches (centimeters) for each weight (grams).
+
+Grams | Centimeters
+100 | 1.48
+200 | 3.18
+300 | 4.45
+400 | 6.29
+500 | 7.78
+600 | 10.21
+
+How far will it stretch with 1000 grams? End with 'Answer: X'.",,,N-HK-01,5,16.0,100: 1.6; 200: 3.2; 300: 4.8; 400: 6.4; 500: 8; 600: 9.6,-1.4917983455327317 -0.1035779034614819 -1.4622685690822357 -0.33362107257397655 -0.5614828702570485 1.2666507882485194
+N-HK-01-10,hooke,real,noise_10,y = 1.6 * (x/100)^1,1.6,1,100: 1.62; 200: 3.58; 300: 4.24; 400: 5.86; 500: 7.24; 600: 8.75,1000,10,16,16,0.0,P4,"Weights are hung from a spring. The table shows how far the spring stretches (centimeters) for each weight (grams).
+
+Grams | Centimeters
+100 | 1.62
+200 | 3.58
+300 | 4.24
+400 | 5.86
+500 | 7.24
+600 | 8.75
+
+How far will it stretch with 1000 grams? End with 'Answer: X'.",,,N-HK-01,10,16.0,100: 1.6; 200: 3.2; 300: 4.8; 400: 6.4; 500: 8; 600: 9.6,0.12179462872769527 1.2022164785454614 -1.1665081079435478 -0.8418148021917593 -0.9496383774977889 -0.8883788779420074
+N-HK-02-05,hooke,real,noise_05,y = 2.19 * (x/100)^1,2.19,1,100: 2.05; 200: 4.49; 300: 6.36; 400: 8.45; 500: 11.3; 600: 13.3,900,9,19.71,19.71,0.0,P4,"Weights are hung from a spring. The table shows how far the spring stretches (centimeters) for each weight (grams).
+
+Grams | Centimeters
+100 | 2.05
+200 | 4.49
+300 | 6.36
+400 | 8.45
+500 | 11.3
+600 | 13.3
+
+How far will it stretch with 900 grams? End with 'Answer: X'.",,,N-HK-02,5,19.71,100: 2.19; 200: 4.38; 300: 6.57; 400: 8.76; 500: 10.95; 600: 13.14,-1.2400962970406122 0.5128787199238998 -0.649132463805638 -0.708584352191507 0.6359757880190815 0.24013529811844855
+N-HK-02-10,hooke,real,noise_10,y = 2.19 * (x/100)^1,2.19,1,100: 2.33; 200: 4.66; 300: 6.72; 400: 8.49; 500: 11.2; 600: 11.4,900,9,19.71,19.71,0.0,P4,"Weights are hung from a spring. The table shows how far the spring stretches (centimeters) for each weight (grams).
+
+Grams | Centimeters
+100 | 2.33
+200 | 4.66
+300 | 6.72
+400 | 8.49
+500 | 11.2
+600 | 11.4
+
+How far will it stretch with 900 grams? End with 'Answer: X'.",,,N-HK-02,10,19.71,100: 2.19; 200: 4.38; 300: 6.57; 400: 8.76; 500: 10.95; 600: 13.14,0.6169972548679052 0.6479815764769291 0.22318222170108343 -0.3095291131237419 0.22921297875917537 -1.322187275248133
+N-HK-03-05,hooke,real,noise_05,y = 4.08 * (x/100)^1,4.08,1,100: 4.04; 200: 8.04; 300: 12.79; 400: 16.45; 500: 20.17; 600: 22.2,900,9,36.72,36.72,0.0,P4,"Weights are hung from a spring. The table shows how far the spring stretches (centimeters) for each weight (grams).
+
+Grams | Centimeters
+100 | 4.04
+200 | 8.04
+300 | 12.79
+400 | 16.45
+500 | 20.17
+600 | 22.2
+
+How far will it stretch with 900 grams? End with 'Answer: X'.",,,N-HK-03,5,36.72,100: 4.08; 200: 8.16; 300: 12.24; 400: 16.32; 500: 20.4; 600: 24.48,-0.18588218449430172 -0.28368440714321286 0.8948548053649624 0.16504188766523495 -0.2291337417433225 -1.8587901926567416
+N-HK-03-10,hooke,real,noise_10,y = 4.08 * (x/100)^1,4.08,1,100: 4.29; 200: 8.42; 300: 11.46; 400: 16.97; 500: 23.16; 600: 23.21,900,9,36.72,36.72,0.0,P4,"Weights are hung from a spring. The table shows how far the spring stretches (centimeters) for each weight (grams).
+
+Grams | Centimeters
+100 | 4.29
+200 | 8.42
+300 | 11.46
+400 | 16.97
+500 | 23.16
+600 | 23.21
+
+How far will it stretch with 900 grams? End with 'Answer: X'.",,,N-HK-03,10,36.72,100: 4.08; 200: 8.16; 300: 12.24; 400: 16.32; 500: 20.4; 600: 24.48,0.5244207559601567 0.3155473783689884 -0.6384163374544924 0.3978615689978769 1.352671605140877 -0.5190342200406124
+N-HK-04-05,hooke,real,noise_05,y = 6.11 * (x/100)^1,6.11,1,100: 6.35; 200: 11.97; 300: 18.83; 400: 24.32; 500: 30.1; 600: 39.59,1000,10,61.1,61.1,0.0,P4,"Weights are hung from a spring. The table shows how far the spring stretches (centimeters) for each weight (grams).
+
+Grams | Centimeters
+100 | 6.35
+200 | 11.97
+300 | 18.83
+400 | 24.32
+500 | 30.1
+600 | 39.59
+
+How far will it stretch with 1000 grams? End with 'Answer: X'.",,,N-HK-04,5,61.1,100: 6.11; 200: 12.22; 300: 18.33; 400: 24.44; 500: 30.55; 600: 36.66,0.7874815215171667 -0.4168221329361847 0.5508376000993647 -0.10138025481393768 -0.2965782561965354 1.5964648270957418
+N-HK-04-10,hooke,real,noise_10,y = 6.11 * (x/100)^1,6.11,1,100: 6.22; 200: 12.31; 300: 17.85; 400: 25.96; 500: 31.52; 600: 34.79,1000,10,61.1,61.1,0.0,P4,"Weights are hung from a spring. The table shows how far the spring stretches (centimeters) for each weight (grams).
+
+Grams | Centimeters
+100 | 6.22
+200 | 12.31
+300 | 17.85
+400 | 25.96
+500 | 31.52
+600 | 34.79
+
+How far will it stretch with 1000 grams? End with 'Answer: X'.",,,N-HK-04,10,61.1,100: 6.11; 200: 12.22; 300: 18.33; 400: 24.44; 500: 30.55; 600: 36.66,0.17839753346292342 0.07119491886258975 -0.26196702120936716 0.6221613360406246 0.31914395602589324 -0.5114314327585439
+N-FF-01-05,free_fall,real,noise_05,y = 1.23 * (x/1)^2,1.23,2,1: 1.27; 2: 4.8; 3: 10.19; 4: 20.56; 5: 31.09; 6: 47.16,10,10,123,123,0.0,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 1.27
+2 | 4.8
+3 | 10.19
+4 | 20.56
+5 | 31.09
+6 | 47.16
+
+How far has it fallen at 10 seconds? End with 'Answer: X'.",,,N-FF-01,5,123.0,1: 1.23; 2: 4.92; 3: 11.07; 4: 19.68; 5: 30.75; 6: 44.28,0.6152927232229639 -0.5016618719834732 -1.5897153793308223 0.8946247996772421 0.21803457635181905 1.299640338812492
+N-FF-01-10,free_fall,real,noise_10,y = 1.23 * (x/1)^2,1.23,2,1: 1.19; 2: 5.15; 3: 9.65; 4: 20.37; 5: 30.32; 6: 37,10,10,123,123,0.0,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 1.19
+2 | 5.15
+3 | 9.65
+4 | 20.37
+5 | 30.32
+6 | 37
+
+How far has it fallen at 10 seconds? End with 'Answer: X'.",,,N-FF-01,10,123.0,1: 1.23; 2: 4.92; 3: 11.07; 4: 19.68; 5: 30.75; 6: 44.28,-0.3153030796989568 0.465727146863452 -1.2862122829261142 0.3485656255897582 -0.13931913544580637 -1.6432213298351126
+N-FF-02-05,free_fall,real,noise_05,y = 1.8 * (x/1)^2,1.8,2,1: 1.68; 2: 7.22; 3: 16.34; 4: 27.07; 5: 43.22; 6: 60.83,9,9,145.8,145.8,0.0,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 1.68
+2 | 7.22
+3 | 16.34
+4 | 27.07
+5 | 43.22
+6 | 60.83
+
+How far has it fallen at 9 seconds? End with 'Answer: X'.",,,N-FF-02,5,145.8,1: 1.8; 2: 7.2; 3: 16.2; 4: 28.8; 5: 45; 6: 64.8,-1.3018708714491576 0.04669449766572196 0.16711936923041398 -1.2026850784390046 -0.7925659336075321 -1.2245073865776135
+N-FF-02-10,free_fall,real,noise_10,y = 1.8 * (x/1)^2,1.8,2,1: 1.86; 2: 7.5; 3: 17.29; 4: 28.17; 5: 47.32; 6: 64.8,9,9,145.8,145.8,0.0,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 1.86
+2 | 7.5
+3 | 17.29
+4 | 28.17
+5 | 47.32
+6 | 64.8
+
+How far has it fallen at 9 seconds? End with 'Answer: X'.",,,N-FF-02,10,145.8,1: 1.8; 2: 7.2; 3: 16.2; 4: 28.8; 5: 45; 6: 64.8,0.333602376159009 0.4229535862681528 0.6717332760173996 -0.21908681809762792 0.5162994554400894 0.00021039335763675383
+N-FF-03-05,free_fall,real,noise_05,y = 2.89 * (x/1)^2,2.89,2,1: 2.81; 2: 12.15; 3: 29.39; 4: 47.12; 5: 74.87; 6: 106.02,9,9,234.09,234.09,0.0,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 2.81
+2 | 12.15
+3 | 29.39
+4 | 47.12
+5 | 74.87
+6 | 106.02
+
+How far has it fallen at 9 seconds? End with 'Answer: X'.",,,N-FF-03,5,234.09,1: 2.89; 2: 11.56; 3: 26.01; 4: 46.24; 5: 72.25; 6: 104.04,-0.5325965500690127 1.0150581402147616 2.6016155979172857 0.38003190325395364 0.7245636053506039 0.38148279591287626
+N-FF-03-10,free_fall,real,noise_10,y = 2.89 * (x/1)^2,2.89,2,1: 2.62; 2: 13.83; 3: 27.05; 4: 44.9; 5: 76.87; 6: 112.31,9,9,234.09,234.09,0.0,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 2.62
+2 | 13.83
+3 | 27.05
+4 | 44.9
+5 | 76.87
+6 | 112.31
+
+How far has it fallen at 9 seconds? End with 'Answer: X'.",,,N-FF-03,10,234.09,1: 2.89; 2: 11.56; 3: 26.01; 4: 46.24; 5: 72.25; 6: 104.04,-0.9237819164271203 1.9633793265025739 0.398610490471979 -0.2901072749274396 0.6393440877650398 0.794973377894676
+N-FF-04-05,free_fall,real,noise_05,y = 1.94 * (x/1)^2,1.94,2,1: 1.99; 2: 7.77; 3: 17.74; 4: 29.75; 5: 45.38; 6: 66.56,10,10,194,194,0.0,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 1.99
+2 | 7.77
+3 | 17.74
+4 | 29.75
+5 | 45.38
+6 | 66.56
+
+How far has it fallen at 10 seconds? End with 'Answer: X'.",,,N-FF-04,5,194.0,1: 1.94; 2: 7.76; 3: 17.46; 4: 31.04; 5: 48.5; 6: 69.84,0.5535280592147849 0.03499918688678494 0.325134602936941 -0.8306534204414994 -1.2858400849765868 -0.9385135124466014
+N-FF-04-10,free_fall,real,noise_10,y = 1.94 * (x/1)^2,1.94,2,1: 1.83; 2: 7.69; 3: 20.43; 4: 32.5; 5: 42.12; 6: 65.13,10,10,194,194,0.0,P1,"A ball is dropped on a planet. The table shows how far it has fallen (meters) after each number of seconds.
+
+Seconds | Meters
+1 | 1.83
+2 | 7.69
+3 | 20.43
+4 | 32.5
+5 | 42.12
+6 | 65.13
+
+How far has it fallen at 10 seconds? End with 'Answer: X'.",,,N-FF-04,10,194.0,1: 1.94; 2: 7.76; 3: 17.46; 4: 31.04; 5: 48.5; 6: 69.84,-0.5806164967267197 -0.08740082644350426 1.7038350919879162 0.4708084144084435 -1.315779240712814 -0.6749746308528581
+N-KP-01-05,kepler,real,noise_05,y = 2.05 * (x/10)^1.5,2.05,1.5,10: 2.04; 20: 6.01; 30: 10.78; 40: 16.75; 50: 22.47; 60: 29.7,90,9,55.35,55.35,0.0,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 2.04
+20 | 6.01
+30 | 10.78
+40 | 16.75
+50 | 22.47
+60 | 29.7
+
+How many days does one full circle take at 90 thousand kilometers? End with 'Answer: X'.",,,N-KP-01,5,55.349999999999994,10: 2.05; 20: 5.8; 30: 10.65; 40: 16.4; 50: 22.92; 60: 30.13,-0.09255730797814139 0.7253270148776875 0.24789058721964946 0.42335067116647856 -0.39361249600021814 -0.2819018978960784
+N-KP-01-10,kepler,real,noise_10,y = 2.05 * (x/10)^1.5,2.05,1.5,10: 1.97; 20: 5.74; 30: 11.25; 40: 19.06; 50: 21.68; 60: 32.44,90,9,55.35,55.35,0.0,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 1.97
+20 | 5.74
+30 | 11.25
+40 | 19.06
+50 | 21.68
+60 | 32.44
+
+How many days does one full circle take at 90 thousand kilometers? End with 'Answer: X'.",,,N-KP-01,10,55.349999999999994,10: 2.05; 20: 5.8; 30: 10.65; 40: 16.4; 50: 22.92; 60: 30.13,-0.41026496471383084 -0.10853121644437458 0.5597855221140341 1.6195535453841374 -0.5389187468845623 0.7667178650676536
+N-KP-02-05,kepler,real,noise_05,y = 1.55 * (x/10)^1.5,1.55,1.5,10: 1.56; 20: 4.82; 30: 8.43; 40: 11.8; 50: 18; 60: 24.38,100,10,49.0153,49.0153,0.0,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 1.56
+20 | 4.82
+30 | 8.43
+40 | 11.8
+50 | 18
+60 | 24.38
+
+How many days does one full circle take at 100 thousand kilometers? End with 'Answer: X'.",,,N-KP-02,5,49.01530373260988,10: 1.55; 20: 4.38; 30: 8.05; 40: 12.4; 50: 17.33; 60: 22.78,0.1007015608863893 1.9892373247808646 0.9432319703154277 -0.9700647341575824 0.7764589504156635 1.4002981389507732
+N-KP-02-10,kepler,real,noise_10,y = 1.55 * (x/10)^1.5,1.55,1.5,10: 1.37; 20: 3.98; 30: 7.4; 40: 14.02; 50: 15.92; 60: 24.9,100,10,49.0153,49.0153,0.0,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 1.37
+20 | 3.98
+30 | 7.4
+40 | 14.02
+50 | 15.92
+60 | 24.9
+
+How many days does one full circle take at 100 thousand kilometers? End with 'Answer: X'.",,,N-KP-02,10,49.01530373260988,10: 1.55; 20: 4.38; 30: 8.05; 40: 12.4; 50: 17.33; 60: 22.78,-1.1528615660308346 -0.9316626052176619 -0.8143132550084717 1.3088163920739568 -0.8151105436021612 0.9322685229360469
+N-KP-03-05,kepler,real,noise_05,y = 6.22 * (x/10)^1.5,6.22,1.5,10: 6.32; 20: 18.31; 30: 32.48; 40: 46.9; 50: 74.71; 60: 89.92,90,9,167.94,167.94,0.0,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 6.32
+20 | 18.31
+30 | 32.48
+40 | 46.9
+50 | 74.71
+60 | 89.92
+
+How many days does one full circle take at 90 thousand kilometers? End with 'Answer: X'.",,,N-KP-03,5,167.94,10: 6.22; 20: 17.59; 30: 32.32; 40: 49.76; 50: 69.54; 60: 91.41,0.309926224928041 0.810372467027401 0.10086320123790707 -1.1507971305165459 1.4871874657766344 -0.32764107148095295
+N-KP-03-10,kepler,real,noise_10,y = 6.22 * (x/10)^1.5,6.22,1.5,10: 6.62; 20: 17.82; 30: 35.05; 40: 37.6; 50: 70.38; 60: 99.44,90,9,167.94,167.94,0.0,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 6.62
+20 | 17.82
+30 | 35.05
+40 | 37.6
+50 | 70.38
+60 | 99.44
+
+How many days does one full circle take at 90 thousand kilometers? End with 'Answer: X'.",,,N-KP-03,10,167.94,10: 6.22; 20: 17.59; 30: 32.32; 40: 49.76; 50: 69.54; 60: 91.41,0.6485846948627301 0.12715610625653592 0.843900600413133 -2.4447214636421015 0.12046796102911722 0.878053713014541
+N-KP-04-05,kepler,real,noise_05,y = 8.56 * (x/10)^1.5,8.56,1.5,10: 8.83; 20: 25.54; 30: 47.12; 40: 65.41; 50: 90.18; 60: 144.42,100,10,270.691,270.691,0.0,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 8.83
+20 | 25.54
+30 | 47.12
+40 | 65.41
+50 | 90.18
+60 | 144.42
+
+How many days does one full circle take at 100 thousand kilometers? End with 'Answer: X'.",,,N-KP-04,5,270.6909677104133,10: 8.56; 20: 24.21; 30: 44.48; 40: 68.48; 50: 95.7; 60: 125.81,0.6324121218546566 1.0943569355631606 1.188274474108208 -0.8979613546549989 -1.1542923663883464 2.9591694873435777
+N-KP-04-10,kepler,real,noise_10,y = 8.56 * (x/10)^1.5,8.56,1.5,10: 9.34; 20: 21.13; 30: 44.92; 40: 80.9; 50: 87.84; 60: 135.55,100,10,270.691,270.691,0.0,P5,"Moons travel in circles around a planet. The table shows how many days one full circle takes for a moon at each distance from the planet (thousands of kilometers).
+
+Thousand km | Days
+10 | 9.34
+20 | 21.13
+30 | 44.92
+40 | 80.9
+50 | 87.84
+60 | 135.55
+
+How many days does one full circle take at 100 thousand kilometers? End with 'Answer: X'.",,,N-KP-04,10,270.6909677104133,10: 8.56; 20: 24.21; 30: 44.48; 40: 68.48; 50: 95.7; 60: 125.81,0.9140470645732649 -1.271342382931746 0.09951946634704216 1.8139555304697261 -0.8212353820431757 0.774552191136813
+N-RD-01-05,decay,real,noise_05,y = 637.81 * exp(-0.218 * x),637.81,1,1: 524.42; 2: 356.61; 3: 336.88; 4: 273.98; 5: 205.82; 6: 169.36,9,9,89.6614,89.6614,0.0,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 524.42
+2 | 356.61
+3 | 336.88
+4 | 273.98
+5 | 205.82
+6 | 169.36
+
+How much is left after 9 hours? End with 'Answer: X'.",,,N-RD-01,5,89.6614071908473,1: 512.88; 2: 412.42; 3: 331.64; 4: 266.68; 5: 214.44; 6: 172.44,0.44984409197441566 -2.706651199142037 0.3160396045732532 0.5473133818420903 -0.8043424311750476 -0.3574612849713963
+N-RD-01-10,decay,real,noise_10,y = 637.81 * exp(-0.218 * x),637.81,1,1: 543.23; 2: 465.01; 3: 350.03; 4: 294.52; 5: 230.6; 6: 172.28,9,9,89.6614,89.6614,0.0,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 543.23
+2 | 465.01
+3 | 350.03
+4 | 294.52
+5 | 230.6
+6 | 172.28
+
+How much is left after 9 hours? End with 'Answer: X'.",,,N-RD-01,10,89.6614071908473,1: 512.88; 2: 412.42; 3: 331.64; 4: 266.68; 5: 214.44; 6: 172.44,0.5918332257103862 1.2752933389810808 0.5545503609351031 1.044016394140416 0.7534642888307657 -0.009368399985202322
+N-RD-02-05,decay,real,noise_05,y = 623.08 * exp(-0.268 * x),623.08,1,1: 496.82; 2: 357.47; 3: 260.84; 4: 204.44; 5: 157.94; 6: 127.55,10,10,42.7203,42.7203,0.0,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 496.82
+2 | 357.47
+3 | 260.84
+4 | 204.44
+5 | 157.94
+6 | 127.55
+
+How much is left after 10 hours? End with 'Answer: X'.",,,N-RD-02,5,42.72033009044748,1: 476.6; 2: 364.55; 3: 278.85; 4: 213.29; 5: 163.15; 6: 124.8,0.8486544883006062 -0.38846496661422736 -1.2915970529895795 -0.8301865903475145 -0.6393351847128376 0.44219893734965465
+N-RD-02-10,decay,real,noise_10,y = 623.08 * exp(-0.268 * x),623.08,1,1: 492.32; 2: 391.2; 3: 296.65; 4: 200.17; 5: 162.24; 6: 117.87,10,10,42.7203,42.7203,0.0,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 492.32
+2 | 391.2
+3 | 296.65
+4 | 200.17
+5 | 162.24
+6 | 117.87
+
+How much is left after 10 hours? End with 'Answer: X'.",,,N-RD-02,10,42.72033009044748,1: 476.6; 2: 364.55; 3: 278.85; 4: 213.29; 5: 163.15; 6: 124.8,0.3298750880285072 0.7309553649650208 0.6383517562183804 -0.6153653572182651 -0.056078716387988975 -0.555190987158788
+N-RD-03-05,decay,real,noise_05,y = 612.63 * exp(-0.119 * x),612.63,1,1: 487.8; 2: 467.63; 3: 405.09; 4: 377.2; 5: 336.93; 6: 266.33,10,10,186.3751,186.3751,0.0,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 487.8
+2 | 467.63
+3 | 405.09
+4 | 377.2
+5 | 336.93
+6 | 266.33
+
+How much is left after 10 hours? End with 'Answer: X'.",,,N-RD-03,5,186.37507300518493,1: 543.9; 2: 482.88; 3: 428.7; 4: 380.6; 5: 337.9; 6: 299.99,-2.062682903514296 -0.6315089600973811 -1.1017288051201277 -0.17907928592578407 -0.057729182160257714 -2.2440808269947587
+N-RD-03-10,decay,real,noise_10,y = 612.63 * exp(-0.119 * x),612.63,1,1: 544.33; 2: 472.19; 3: 453.6; 4: 468.66; 5: 330.16; 6: 293.09,10,10,186.3751,186.3751,0.0,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 544.33
+2 | 472.19
+3 | 453.6
+4 | 468.66
+5 | 330.16
+6 | 293.09
+
+How much is left after 10 hours? End with 'Answer: X'.",,,N-RD-03,10,186.37507300518493,1: 543.9; 2: 482.88; 3: 428.7; 4: 380.6; 5: 337.9; 6: 299.99,0.007965416908123883 -0.22125767619530937 0.5808910011907752 2.3136744601004122 -0.22929646104129317 -0.2301828012204954
+N-RD-04-05,decay,real,noise_05,y = 364.58 * exp(-0.105 * x),364.58,1,1: 309.78; 2: 270.91; 3: 255.28; 4: 263.28; 5: 212.09; 6: 196.79,9,9,141.7048,141.7048,0.0,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 309.78
+2 | 270.91
+3 | 255.28
+4 | 263.28
+5 | 212.09
+6 | 196.79
+
+How much is left after 9 hours? End with 'Answer: X'.",,,N-RD-04,5,141.70479795936112,1: 328.24; 2: 295.52; 3: 266.07; 4: 239.55; 5: 215.67; 6: 194.17,-1.125000058300308 -1.6655709956168268 -0.8108251835701937 1.981225753898324 -0.3323656363141026 0.2694509574452362
+N-RD-04-10,decay,real,noise_10,y = 364.58 * exp(-0.105 * x),364.58,1,1: 359.42; 2: 286.59; 3: 278.98; 4: 226.37; 5: 212.96; 6: 183.26,9,9,141.7048,141.7048,0.0,P9,"A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+Hours | Grams
+1 | 359.42
+2 | 286.59
+3 | 278.98
+4 | 226.37
+5 | 212.96
+6 | 183.26
+
+How much is left after 9 hours? End with 'Answer: X'.",,,N-RD-04,10,141.70479795936112,1: 328.24; 2: 295.52; 3: 266.07; 4: 239.55; 5: 215.67; 6: 194.17,0.9500352276771779 -0.30210853370665475 0.48527256455561346 -0.5501811934830131 -0.12540496628854877 -0.5618037597095943
+N-IS-01-05,inverse_square,real,noise_05,y = 7078.63 * (x/1)^-2,7078.63,-2,1: 6420.67; 2: 1638.76; 3: 795.48; 4: 436.44; 5: 281.84; 6: 194.09,10,10,70.7863,70.7863,0.0,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 6420.67
+2 | 1638.76
+3 | 795.48
+4 | 436.44
+5 | 281.84
+6 | 194.09
+
+How bright is the light at 10 meters? End with 'Answer: X'.",,,N-IS-01,5,70.7863,1: 7078.63; 2: 1769.66; 3: 786.51; 4: 442.41; 5: 283.15; 6: 196.63,-1.8590143176192604 -1.4793307500520452 0.22800026688212516 -0.27019202592279046 -0.09238501434487573 -0.25834525928586993
+N-IS-01-10,inverse_square,real,noise_10,y = 7078.63 * (x/1)^-2,7078.63,-2,1: 6082.98; 2: 2018.88; 3: 809.59; 4: 440.3; 5: 333.88; 6: 233.12,10,10,70.7863,70.7863,0.0,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 6082.98
+2 | 2018.88
+3 | 809.59
+4 | 440.3
+5 | 333.88
+6 | 233.12
+
+How bright is the light at 10 meters? End with 'Answer: X'.",,,N-IS-01,10,70.7863,1: 7078.63; 2: 1769.66; 3: 786.51; 4: 442.41; 5: 283.15; 6: 196.63,-1.4065571645578265 1.4083078477130682 0.2933933918572498 -0.04772576069599417 1.7917000156282419 1.8559456401693586
+N-IS-02-05,inverse_square,real,noise_05,y = 2955.05 * (x/1)^-2,2955.05,-2,1: 2976.41; 2: 743.91; 3: 319.4; 4: 185.54; 5: 125.91; 6: 86.27,10,10,29.5505,29.5505,0.0,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 2976.41
+2 | 743.91
+3 | 319.4
+4 | 185.54
+5 | 125.91
+6 | 86.27
+
+How bright is the light at 10 meters? End with 'Answer: X'.",,,N-IS-02,5,29.550500000000003,1: 2955.05; 2: 738.76; 3: 328.34; 4: 184.69; 5: 118.2; 6: 82.08,0.14454872239310357 0.13934463247048468 -0.5445115891792206 0.09160924591100562 1.3035414768921643 1.0205960660281415
+N-IS-02-10,inverse_square,real,noise_10,y = 2955.05 * (x/1)^-2,2955.05,-2,1: 3007.87; 2: 787.5; 3: 297.51; 4: 129.55; 5: 130.78; 6: 77.37,10,10,29.5505,29.5505,0.0,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 3007.87
+2 | 787.5
+3 | 297.51
+4 | 129.55
+5 | 130.78
+6 | 77.37
+
+How bright is the light at 10 meters? End with 'Answer: X'.",,,N-IS-02,10,29.550500000000003,1: 2955.05; 2: 738.76; 3: 328.34; 4: 184.69; 5: 118.2; 6: 82.08,0.1787290866236539 0.659744776912317 -0.9388204004702949 -2.985436701240132 1.0637003123170963 -0.5739641532778743
+N-IS-03-05,inverse_square,real,noise_05,y = 6812.93 * (x/1)^-2,6812.93,-2,1: 6343.52; 2: 1786.55; 3: 704.06; 4: 444.65; 5: 269.26; 6: 191.84,9,9,84.1102,84.1102,0.0,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 6343.52
+2 | 1786.55
+3 | 704.06
+4 | 444.65
+5 | 269.26
+6 | 191.84
+
+How bright is the light at 9 meters? End with 'Answer: X'.",,,N-IS-03,5,84.11024691358024,1: 6812.93; 2: 1703.23; 3: 756.99; 4: 425.81; 5: 272.52; 6: 189.25,-1.3779876561559783 0.978359662460424 -1.398512091924433 0.8851482650496297 -0.2392893644394706 0.27378790509718426
+N-IS-03-10,inverse_square,real,noise_10,y = 6812.93 * (x/1)^-2,6812.93,-2,1: 6810.31; 2: 1811.15; 3: 702.95; 4: 415.38; 5: 257.98; 6: 194.24,9,9,84.1102,84.1102,0.0,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 6810.31
+2 | 1811.15
+3 | 702.95
+4 | 415.38
+5 | 257.98
+6 | 194.24
+
+How bright is the light at 9 meters? End with 'Answer: X'.",,,N-IS-03,10,84.11024691358024,1: 6812.93; 2: 1703.23; 3: 756.99; 4: 425.81; 5: 272.52; 6: 189.25,-0.0038457195418917546 0.6336227608629883 -0.7138630769770113 -0.2447955890230236 -0.5333586651559191 0.2635959551552809
+N-IS-04-05,inverse_square,real,noise_05,y = 8127.59 * (x/1)^-2,8127.59,-2,1: 8699.32; 2: 2147.96; 3: 864.33; 4: 491.61; 5: 343.32; 6: 219.3,9,9,100.3406,100.3406,0.0,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 8699.32
+2 | 2147.96
+3 | 864.33
+4 | 491.61
+5 | 343.32
+6 | 219.3
+
+How bright is the light at 9 meters? End with 'Answer: X'.",,,N-IS-04,5,100.3406172839506,1: 8127.59; 2: 2031.9; 3: 903.07; 4: 507.97; 5: 325.1; 6: 225.77,1.406893376027067 1.142366836235743 -0.8579612903207314 -0.6441625832865361 1.1205576899127192 -0.5730959986458258
+N-IS-04-10,inverse_square,real,noise_10,y = 8127.59 * (x/1)^-2,8127.59,-2,1: 6656.82; 2: 1871.51; 3: 869.07; 4: 448.98; 5: 334.78; 6: 226.07,9,9,100.3406,100.3406,0.0,P10,"A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+Meters | Lux
+1 | 6656.82
+2 | 1871.51
+3 | 869.07
+4 | 448.98
+5 | 334.78
+6 | 226.07
+
+How bright is the light at 9 meters? End with 'Answer: X'.",,,N-IS-04,10,100.3406172839506,1: 8127.59; 2: 2031.9; 3: 903.07; 4: 507.97; 5: 325.1; 6: 225.77,-1.8095999537767729 -0.7893529152692473 -0.37649582515142327 -1.1613514456501166 0.2975001435001909 0.013343031792213819

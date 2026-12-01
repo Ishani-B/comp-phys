@@ -1,0 +1,549 @@
+{
+ "models": {
+  "gemma": {
+   "transitions": {
+    "exact to extended": {
+     "n": 5,
+     "lost5": 3,
+     "gained5": 0,
+     "lost10": 4,
+     "gained10": 0,
+     "diff": null,
+     "mean_error_change": 18.6
+    },
+    "same form, same answer": {
+     "n": 19,
+     "lost5": 0,
+     "gained5": 0,
+     "lost10": 0,
+     "gained10": 0,
+     "diff": null,
+     "mean_error_change": 0.0
+    },
+    "extended to overfit": {
+     "n": 1,
+     "lost5": 0,
+     "gained5": 0,
+     "lost10": 0,
+     "gained10": 0,
+     "diff": null,
+     "mean_error_change": 2.1
+    },
+    "same form, different answer": {
+     "n": 13,
+     "lost5": 4,
+     "gained5": 2,
+     "lost10": 3,
+     "gained10": 1,
+     "diff": null,
+     "mean_error_change": 0.7
+    },
+    "exact to unclear": {
+     "n": 1,
+     "lost5": 0,
+     "gained5": 0,
+     "lost10": 0,
+     "gained10": 0,
+     "diff": null,
+     "mean_error_change": 0.0
+    },
+    "exact to wrong": {
+     "n": 1,
+     "lost5": 0,
+     "gained5": 0,
+     "lost10": 1,
+     "gained10": 0,
+     "diff": null,
+     "mean_error_change": 31.1
+    }
+   },
+   "competition": {
+    "python_baseline": {
+     "n": 40,
+     "rival_fit": 3,
+     "rival_lower": 0,
+     "adopted": 0,
+     "nested_lower": 13,
+     "nested_adopted": 7,
+     "kept_reasons": {},
+     "kept_class": {},
+     "by_law": {}
+    },
+    "python_scaffold_b": {
+     "n": 40,
+     "rival_fit": 33,
+     "rival_lower": 22,
+     "adopted": 2,
+     "nested_lower": 22,
+     "nested_adopted": 11,
+     "kept_reasons": {
+      "none": 1,
+      "simplicity_noise": 1,
+      "known_law": 16,
+      "fit_measure": 2
+     },
+     "kept_class": {
+      "unclear": 1,
+      "extended": 13,
+      "exact": 6
+     },
+     "by_law": {
+      "kepler": [
+       6,
+       1
+      ],
+      "free_fall": [
+       7,
+       1
+      ],
+      "hooke": [
+       5,
+       0
+      ],
+      "decay": [
+       3,
+       0
+      ],
+      "inverse_square": [
+       1,
+       0
+      ]
+     }
+    }
+   },
+   "methods": {
+    "python_baseline": {
+     "plain least squares": 12,
+     "mean of ratios": 6,
+     "log least squares": 6,
+     "other": 1
+    },
+    "python_scaffold_b": {
+     "plain least squares": 14,
+     "mean of ratios": 2,
+     "other": 2
+    }
+   },
+   "decay_methods": {
+    "python_baseline": {
+     "plain least squares": 2,
+     "log least squares": 6
+    },
+    "python_scaffold_b": {
+     "plain least squares": 8
+    }
+   },
+   "narrow_cases": [
+    {
+     "item_id": "N-KP-04-05",
+     "setting": "python_scaffold_b",
+     "form": "poly2",
+     "class": "wrong",
+     "value": 369.66,
+     "y_true": 270.6909677104133,
+     "reason": "fit_measure",
+     "err_pct": 36.6
+    },
+    {
+     "item_id": "N-FF-03-05",
+     "setting": "python_scaffold_b",
+     "form": "poly3",
+     "class": "overfit",
+     "value": 240.4,
+     "y_true": 234.09,
+     "reason": "fit_measure",
+     "err_pct": 2.7
+    }
+   ],
+   "extended_forms": {
+    "python_baseline": {
+     "free_fall:poly2": 6,
+     "hooke:linear": 8,
+     "inverse_square:power": 1
+    },
+    "python_scaffold_b": {
+     "free_fall:poly2": 7,
+     "hooke:linear": 8,
+     "inverse_square:power": 3,
+     "kepler:power": 1
+    }
+   },
+   "broad_without_springs": {
+    "python_baseline": [
+     7,
+     32
+    ],
+    "python_scaffold_b": [
+     13,
+     32
+    ]
+   },
+   "tried_corrected": {
+    "python_baseline": {
+     "wrong": 3,
+     "exact": 30
+    },
+    "python_scaffold_b": {
+     "wrong": 21,
+     "exact": 34
+    }
+   },
+   "on_claudes_items": {
+    "A5": [
+     18,
+     16,
+     2,
+     4,
+     0.688
+    ],
+    "A10": [
+     28,
+     22,
+     1,
+     7,
+     0.07
+    ],
+    "R_narrow": [
+     0,
+     1,
+     1,
+     0,
+     1.0
+    ],
+    "R_broad": [
+     12,
+     17,
+     5,
+     0,
+     0.062
+    ]
+   }
+  },
+  "claude": {
+   "transitions": {
+    "same form, same answer": {
+     "n": 14,
+     "lost5": 0,
+     "gained5": 0,
+     "lost10": 0,
+     "gained10": 0,
+     "diff": null,
+     "mean_error_change": 0.0
+    },
+    "exact to extended": {
+     "n": 1,
+     "lost5": 0,
+     "gained5": 0,
+     "lost10": 1,
+     "gained10": 0,
+     "diff": null,
+     "mean_error_change": 16.3
+    },
+    "same form, different answer": {
+     "n": 9,
+     "lost5": 1,
+     "gained5": 0,
+     "lost10": 1,
+     "gained10": 0,
+     "diff": null,
+     "mean_error_change": 4.4
+    },
+    "extended to exact": {
+     "n": 3,
+     "lost5": 0,
+     "gained5": 1,
+     "lost10": 0,
+     "gained10": 0,
+     "diff": null,
+     "mean_error_change": -1.4
+    },
+    "extended to overfit": {
+     "n": 2,
+     "lost5": 0,
+     "gained5": 0,
+     "lost10": 2,
+     "gained10": 0,
+     "diff": null,
+     "mean_error_change": 19.3
+    },
+    "extended to extended": {
+     "n": 1,
+     "lost5": 0,
+     "gained5": 0,
+     "lost10": 0,
+     "gained10": 0,
+     "diff": null,
+     "mean_error_change": 1.9
+    },
+    "exact to wrong": {
+     "n": 1,
+     "lost5": 0,
+     "gained5": 0,
+     "lost10": 0,
+     "gained10": 0,
+     "diff": null,
+     "mean_error_change": 25.4
+    }
+   },
+   "competition": {
+    "python_baseline": {
+     "n": 31,
+     "rival_fit": 2,
+     "rival_lower": 2,
+     "adopted": 0,
+     "nested_lower": 17,
+     "nested_adopted": 12,
+     "kept_reasons": {
+      "known_law": 2
+     },
+     "kept_class": {
+      "exact": 1,
+      "extended": 1
+     },
+     "by_law": {
+      "kepler": [
+       1,
+       0
+      ],
+      "free_fall": [
+       1,
+       0
+      ]
+     }
+    },
+    "python_scaffold_b": {
+     "n": 31,
+     "rival_fit": 29,
+     "rival_lower": 16,
+     "adopted": 3,
+     "nested_lower": 28,
+     "nested_adopted": 11,
+     "kept_reasons": {
+      "known_law": 8,
+      "fit_measure": 5
+     },
+     "kept_class": {
+      "exact": 4,
+      "extended": 9
+     },
+     "by_law": {
+      "kepler": [
+       3,
+       0
+      ],
+      "free_fall": [
+       3,
+       0
+      ],
+      "hooke": [
+       6,
+       2
+      ],
+      "decay": [
+       3,
+       1
+      ],
+      "inverse_square": [
+       1,
+       0
+      ]
+     }
+    }
+   },
+   "methods": {
+    "python_baseline": {
+     "plain least squares": 9,
+     "other": 2,
+     "log least squares": 1
+    },
+    "python_scaffold_b": {
+     "plain least squares": 10,
+     "other": 2,
+     "mean of ratios": 1
+    }
+   },
+   "decay_methods": {
+    "python_baseline": {
+     "plain least squares": 6,
+     "log least squares": 1
+    },
+    "python_scaffold_b": {
+     "plain least squares": 7
+    }
+   },
+   "narrow_cases": [
+    {
+     "item_id": "N-HK-03-05",
+     "setting": "python_scaffold_b",
+     "form": "poly2",
+     "class": "overfit",
+     "value": 27.7,
+     "y_true": 36.72,
+     "reason": "fit_measure",
+     "err_pct": 24.6
+    },
+    {
+     "item_id": "N-HK-02-10",
+     "setting": "python_scaffold_b",
+     "form": "poly2",
+     "class": "overfit",
+     "value": 14.0,
+     "y_true": 19.71,
+     "reason": "fit_measure",
+     "err_pct": 29.0
+    },
+    {
+     "item_id": "N-RD-03-10",
+     "setting": "python_scaffold_b",
+     "form": "linear",
+     "class": "wrong",
+     "value": 117.38,
+     "y_true": 186.37507300518493,
+     "reason": "fit_measure",
+     "err_pct": 37.0
+    }
+   ],
+   "extended_forms": {
+    "python_baseline": {
+     "hooke:linear": 7,
+     "inverse_square:power": 6,
+     "free_fall:poly2": 4,
+     "kepler:power": 2
+    },
+    "python_scaffold_b": {
+     "free_fall:poly2": 4,
+     "inverse_square:power": 5,
+     "hooke:linear": 4,
+     "kepler:power": 1,
+     "hooke:power": 1
+    }
+   },
+   "broad_without_springs": {
+    "python_baseline": [
+     12,
+     24
+    ],
+    "python_scaffold_b": [
+     11,
+     24
+    ]
+   },
+   "tried_corrected": {
+    "python_baseline": {
+     "wrong": 2,
+     "exact": 23
+    },
+    "python_scaffold_b": {
+     "wrong": 25,
+     "exact": 29
+    }
+   }
+  }
+ },
+ "pooled": {
+  "A5": {
+   "pairs": 71,
+   "baseline": 40,
+   "scaffold": 35,
+   "scaffold_only": 3,
+   "baseline_only": 8,
+   "p": 0.2265625,
+   "p_by_base_law": 0.2814,
+   "ci_points": [
+    -16.666666666666664,
+    2.7027027027027026
+   ]
+  },
+  "A10": {
+   "pairs": 71,
+   "baseline": 58,
+   "scaffold": 47,
+   "scaffold_only": 1,
+   "baseline_only": 12,
+   "p": 0.00341796875,
+   "p_by_base_law": 0.008,
+   "ci_points": [
+    -25.675675675675674,
+    -7.042253521126761
+   ]
+  },
+  "R_narrow": {
+   "pairs": 71,
+   "baseline": 0,
+   "scaffold": 5,
+   "scaffold_only": 5,
+   "baseline_only": 0,
+   "p": 0.0625,
+   "p_by_base_law": 0.06175,
+   "ci_points": [
+    2.666666666666667,
+    12.857142857142856
+   ]
+  },
+  "R_broad": {
+   "pairs": 71,
+   "baseline": 34,
+   "scaffold": 39,
+   "scaffold_only": 8,
+   "baseline_only": 3,
+   "p": 0.2265625,
+   "p_by_base_law": 0.3952,
+   "ci_points": [
+    -4.166666666666666,
+    19.444444444444446
+   ]
+  },
+  "E": {
+   "larger": 29,
+   "smaller": 14,
+   "p": 0.00769387991408621,
+   "p_by_base_law": 0.0031,
+   "mean_diff": 3.5778855887115775
+  }
+ },
+ "ambiguous_labels_flipped": {
+  "gemma": {
+   "reading": "no detected difference",
+   "R_narrow": [
+    0,
+    2,
+    0.5
+   ],
+   "R_broad": [
+    15,
+    21,
+    0.031
+   ]
+  },
+  "claude": {
+   "reading": "no detected difference",
+   "R_narrow": [
+    0,
+    4,
+    0.125
+   ],
+   "R_broad": [
+    18,
+    20,
+    0.625
+   ]
+  }
+ },
+ "reference_on_claudes_items": {
+  "exact_ls": {
+   "within5": 17,
+   "within10": 26,
+   "n": 31
+  },
+  "exact_relative_ls": {
+   "within5": 25,
+   "within10": 29,
+   "n": 31
+  },
+  "lowest_residual_of_menu": {
+   "within5": 5,
+   "within10": 10,
+   "n": 31
+  }
+ }
+}
