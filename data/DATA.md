@@ -8,7 +8,7 @@ Declare your dataset here before you collect any model output.
 | **Retrieved on** | Generated 18 November 2026. The script has no randomness, so running it again gives the identical file. |
 | **Where it is** | [`freefall_starter.csv`](freefall_starter.csv), 30 items (Starter design) |
 | **SHA-256** | `2544157be9c08f0b640c79ca185863ff5ce51296261bede5af9eaf9164da474e` |
-| **Licence** | My own work, no third-party content. Free to copy and redistribute. |
+| **Licence** | My own work, no third-party content. [CC BY 4.0](../LICENSE-CC-BY-4.0.md). |
 | **Columns** | See below |
 
 | Column | Meaning |

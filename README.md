@@ -108,3 +108,7 @@ Hypotheses, tests and cutoffs are in [`PLAN.md`](PLAN.md) and each experiment's 
 - **Host precision.** Gemma ran in 16-bit on a rented GPU for the confirmatory study and Track 1. Its precision on Crusoe is unknown for the REPL control, scaffolds, extension, noisy controls and thinking control.
 - **Small and reused samples.** The 24 slight springs were used in Track 1 v2, the REPL control, the scaffolds and the thinking control.
 - **Post hoc results are leads, not tests.** Results in the right-hand column of the table were not confirmatory tests.
+
+## License
+
+Python code is under the [MIT License](LICENSE). Datasets, prompts, logs, results, plans and the manuscript are under [CC BY 4.0](LICENSE-CC-BY-4.0.md), which also has a note on model outputs.
