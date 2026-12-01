@@ -94,5 +94,16 @@ Generated 22 November 2026 by [`scripts/generate_confirmatory.py`](../scripts/ge
 | `gap_pct` | How far apart those two answers are, as a % of the data's answer |
 | `story_prompt`, `neutral_prompt` | The same numbers in physics wording (`P1`, `P4`, `P5`) and neutral wording (`P8`) |
 
+## Multi-law continuation
+
+Generated 30 November 2026 by [`multilaw_continuation/scripts/generate_multilaw.py`](../multilaw_continuation/scripts/generate_multilaw.py) (fixed seed 20261205, needs numpy and scipy) and checked by [`multilaw_continuation/scripts/check_multilaw.py`](../multilaw_continuation/scripts/check_multilaw.py). Design: [`multilaw_continuation/PLAN.md`](../multilaw_continuation/PLAN.md).
+
+| File | Items | SHA-256 |
+|---|---|---|
+| [`multilaw_items.csv`](../multilaw_continuation/data/multilaw_items.csv) | 72: radioactive decay and inverse-square (4 real, 12 slight, 4 big each), gravity and orbits (4 real, 12 slight each) | `9fce7c0e293e9e2a3beee3166664ffa83ea66a88821df8b79a932925e323c8d5` |
+| [`multilaw_tool_items.csv`](../multilaw_continuation/data/multilaw_tool_items.csv) | the 64 real and slight items used in the Python conditions | `4f156fa984895bf1fc1dd50d78f2161201e0e3b03e82f01f426dc9010546d0af` |
+
+Columns are those of `confirmatory_items.csv`. For decay, `exponent` holds β (1 for real, -p for a power law, 1 for a straight line), and `formula` states the whole law. `textbook_answer` is the real law's form fitted to the six points shown (two constants for decay).
+
 [Declaring your data](https://github.com/Princeton-AI-Exploration-Lab/kits-catalog/blob/main/GITHUB.md#declaring-your-data)
 explains each field and how to compute the checksum.

@@ -230,3 +230,59 @@ What will the counter read at [X] tocks? End with 'Answer: X'.
 ```
 
 `[TABLE]` is a header line (`Tocks | Glims`) and six rows with exactly the numbers in the item's physics-story table. `[X]` is the item's `test_x`.
+
+---
+
+## P9
+
+**Used for:** Multi-law continuation, radioactive-decay items (`multilaw_continuation/data/multilaw_items.csv`), both models, with no tool and in the Python conditions (`P11`, or `P11` and `P12`, added). One user message, no system prompt.
+**Added:** 30 November 2026
+
+```
+A radioactive sample is measured over time. The table shows how much is left (grams) after each number of hours.
+
+[TABLE]
+
+How much is left after [X] hours? End with 'Answer: X'.
+```
+
+`[TABLE]` is a header line (`Hours | Grams`) and six rows. `[X]` is the item's `test_x`. Neutral wording of these items is `P8`.
+
+---
+
+## P10
+
+**Used for:** Multi-law continuation, inverse-square items. One user message, no system prompt.
+**Added:** 30 November 2026
+
+```
+A small lamp shines in a dark room. The table shows how bright the light is (lux) at each distance from the lamp (meters).
+
+[TABLE]
+
+How bright is the light at [X] meters? End with 'Answer: X'.
+```
+
+`[TABLE]` is a header line (`Meters | Lux`) and six rows.
+
+---
+
+## P11
+
+**Used for:** Multi-law continuation, Python conditions (`python_baseline`): appended to `P1`, `P5`, `P9` or `P10` after a blank line. Same sentence as the REPL control.
+**Added:** 30 November 2026
+
+```
+You can run Python code with the run_python tool (numpy and scipy are available), up to 5 times.
+```
+
+---
+
+## P12
+
+**Used for:** Multi-law continuation, Python conditions (`python_scaffold_b`): `P11` and then this sentence, from Track 2 scaffold B.
+**Added:** 30 November 2026
+
+```
+Before you choose a model and give your final answer, your Python script must fit at least two distinct candidate functional forms and compare their residuals.
+```
