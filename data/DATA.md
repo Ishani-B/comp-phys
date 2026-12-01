@@ -126,5 +126,19 @@ Generated 1 December 2026 (UTC) by [`track2_noisy_controls/scripts/generate_nois
 
 Prompts are `P1`, `P4`, `P5`, `P9` and `P10` (physics wording only), with `P11`, or `P11` and `P12`, added. The neutral-wording columns are blank. The prompts do not mention noise.
 
+## Thinking-mode control
+
+Run 1 December 2026 (UTC). **No new items:** it reuses the 32 physics-worded spring test items (24 slight, 8 real) of Track 1 v2, the same ones as the REPL control and the scaffolds. Design: [`track2_thinking_control/PLAN.md`](../track2_thinking_control/PLAN.md).
+
+| File | Contents | SHA-256 |
+|---|---|---|
+| [`pairs_springs.jsonl`](../track1_mech_interp_v2/data/pairs_springs.jsonl) | the items (`split` is `test`, `law_type` is `slight` or `real`, prompt in `physics_prompt`) | `cf777e4947ffe6dfd97a3d1c4525a9a2c8d17cb0cc257505f38a3807b5d54b4c` |
+| [`episodes.jsonl`](../track2_thinking_control/results/episodes.jsonl) | 64 episodes: full transcripts, thinking traces, raw replies, token counts, final replies | `1604b0e398b9694ac5510d6bb8042f206b075e4ba603a35f7e103d5438346194` |
+| [`snippets.jsonl`](../track2_thinking_control/results/snippets.jsonl) | every executed Python script with its output and errors | `75965131bd54077971031facf1bb78deba97a88fe351df972782ac8f4454ce19` |
+| [`requests.jsonl`](../track2_thinking_control/results/requests.jsonl) | every request body as sent (no key) | `7331c0fae2f4605d5542b964a246135b40c696c0febcfe8ddfa222fccd45e38c` |
+| [`trace_labels.csv`](../track2_thinking_control/results/audit/trace_labels.csv) | audit classes of the 8 straight-line answers, with verbatim quotes and both passes' labels | `ae19f006627585b0d4baf2cfeeca7a35dfbce54cc91ee706a7aa46c12381213c` |
+
+`condition` is `no_tool_physics_thinking` or `python_physics_baseline_thinking` (the same prompt plus the REPL control's tool sentence, `P11`). Thinking traces are in `traces` (field `reasoning` in the raw replies).
+
 [Declaring your data](https://github.com/Princeton-AI-Exploration-Lab/kits-catalog/blob/main/GITHUB.md#declaring-your-data)
 explains each field and how to compute the checksum.

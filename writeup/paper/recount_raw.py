@@ -202,6 +202,25 @@ def recount(N):
                 got[f"med{lv}"] = f"{100 * med([err[(s, i)] for i in ids if nz[i]['noise_pct'] == lv]):.1f}%"
             bad += [(m, t, k, v, N[f"nz_{m}_{t}_{k}"]) for k, v in got.items() if N[f"nz_{m}_{t}_{k}"] != v]
         add(f"raw recount: noisy-control accuracy and median errors for {m} match the manuscript", not bad and str(len(ids)) == N[f"nz_{m}_pairs"], bad or "10 values")
+
+    # Thinking-mode control: the 2 x 2 table from the raw replies
+    sp = {i["item_id"]: i for i in jl("track1_mech_interp_v2", "data", "pairs_springs.jsonl")}
+    cells = defaultdict(lambda: defaultdict(int))
+    differ = 0
+    for e in jl("track2_thinking_control", "results", "episodes.jsonl"):
+        last = e["raw"][-1]["choices"][0]["message"]
+        txt = "" if last.get("tool_calls") else (last.get("content") or "")
+        differ += txt != e["final"]
+        v, it, c = num(txt), sp[e["item_id"]], "on_py" if e["condition"].startswith("python") else "on_nt"
+        if it["law_type"] == "real":
+            cells[c]["r"] += near(v, it["y_target"])
+        else:
+            f, l = near(v, it["y_target"]), near(v, it["y_linear"])
+            cells[c]["f"] += f
+            cells[c]["l"] += l
+            cells[c]["n"] += not f and not l
+    add("raw recount: every thinking-control reply equals the last raw turn", differ == 0, f"{differ} differ")
+    add("raw recount: thinking-on cells match the manuscript", all(str(cells[c][k]) == N[f"th_{c}_{k}"] for c in cells for k in "fln") and all(f"{cells[c]['r']}/8" == N[f"th_{c}_real"] for c in cells) and len(cells) == 2, {c: dict(v) for c, v in cells.items()})
     return out
 
 

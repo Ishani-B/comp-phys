@@ -863,6 +863,104 @@ def noisy_controls():
     put("nz_flip_narrow", ph["ambiguous_labels_flipped"]["claude"]["R_narrow"][1])
 
 
+def thinking_control():
+    """Thinking-mode control on the spring items, recounted here from the saved episodes (not from analyze_thinking.py)."""
+    D = ("track2_thinking_control", "results")
+    items = {i["item_id"]: i for i in jl("track1_mech_interp_v2", "data", "pairs_springs.jsonl")}
+    NT, PY = "no_tool_physics_thinking", "python_physics_baseline_thinking"
+    eps = jl(*D, "episodes.jsonl")
+    src = {"off_nt": [e for e in jl("repl_control", "results", "no_tool_crusoe", "episodes.jsonl") if e["wording"] == "physics"], "off_py": [e for e in jl("repl_control", "results", "episodes.jsonl") if e["wording"] == "physics"],
+           "on_nt": [e for e in eps if e["condition"] == NT], "on_py": [e for e in eps if e["condition"] == PY]}
+    S = {}
+    for c, es in src.items():
+        S[c] = {}
+        for e in es:
+            it, v = items[e["item_id"]], extract_answer(e["final"] or "")[0]
+            S[c][e["item_id"]] = (w5(v, it["y_target"]), w5(v, it["y_linear"]))
+        sl = [S[c][i] for i in S[c] if items[i]["law_type"] == "slight"]
+        rl = [S[c][i] for i in S[c] if items[i]["law_type"] == "real"]
+        put(f"th_{c}_f", sum(a for a, _ in sl))
+        put(f"th_{c}_l", sum(b for _, b in sl))
+        put(f"th_{c}_n", sum(not a and not b for a, b in sl))
+        put(f"th_{c}_real", f"{sum(a for a, _ in rl)}/{len(rl)}")
+    slight = sorted(i for i in S["on_py"] if items[i]["law_type"] == "slight")
+    put("th_slight", len(slight))
+    put("th_episodes", len(eps))
+    put("th_cost", f"${sum(e['cost_usd'] for e in eps):.2f}")
+    put("th_max_tokens", f"{jl(*D, 'requests.jsonl')[0]['body']['max_tokens']:,}")
+    cut = {e["item_id"] for e in eps if any(t["choices"][0]["finish_reason"] == "length" for t in e["raw"])}
+    put("th_cut", len(cut))
+    put("th_cut_nt", sum(e["condition"] == NT and e["done_reason"] == "length" for e in eps))
+    pv = {}
+    for k, a, b in (("P1", "on_py", "off_py"), ("P2", "on_nt", "off_nt"), ("P3", "on_py", "on_nt")):
+        x, y, pv[k] = mcn([S[a][i][1] for i in slight], [S[b][i][1] for i in slight])
+        put(f"th_{k}_gain", x)
+        put(f"th_{k}_loss", y)
+        keep = [i for i in slight if i not in cut] if k != "P1" else slight
+        x, y, q = mcn([S[a][i][1] for i in keep], [S[b][i][1] for i in keep])
+        put(f"th_{k}x_items", len(keep))
+        put(f"th_{k}x_lines", f"{sum(S[a][i][1] for i in keep)} and {sum(S[b][i][1] for i in keep)}")
+        put(f"th_{k}x_p", pf(q))
+    for k, a in zip(pv, holm(list(pv.values()))):
+        put(f"th_{k}_p", pf(pv[k]))
+        put(f"th_{k}_holm", pf(a))
+        put(f"th_{k}_ok", "yes" if a < 0.05 else "no")
+    put("th_P1_holm2", f"{holm(list(pv.values()))[0]:.2g}")
+    put("th_follow_gain", sum(S["on_py"][i][0] and not S["off_py"][i][0] for i in slight))
+    put("th_follow_loss", sum(S["off_py"][i][0] and not S["on_py"][i][0] for i in slight))
+    put("th_follow_p", pf(mcn([S["on_py"][i][0] for i in slight], [S["off_py"][i][0] for i in slight])[2]))
+    sb = {}
+    for e in jl("track2_scaffold", "results", "episodes.jsonl"):
+        if e["scaffold"] == "B":
+            v = extract_answer(e["final"] or "")[0]
+            sb[e["item_id"]] = (w5(v, items[e["item_id"]]["y_target"]), w5(v, items[e["item_id"]]["y_linear"]))
+    put("th_sb_l", sum(sb[i][1] for i in slight))
+    put("th_sb_f", sum(sb[i][0] for i in slight))
+    put("th_sb_line_p", pf(mcn([S["on_py"][i][1] for i in slight], [sb[i][1] for i in slight])[2]))
+    put("th_sb_follow_p", pf(mcn([S["on_py"][i][0] for i in slight], [sb[i][0] for i in slight])[2]))
+    put("th_sb_rescued", sum(sb[i][0] for i in slight if S["on_py"][i][1]))
+    put("th_amp_off", N["th_off_py_l"] - N["th_off_nt_l"])
+    put("th_amp_on", N["th_on_py_l"] - N["th_on_nt_l"])
+    k = N["th_on_py_l"]
+    put("th_reading", "eliminates the collapse" if k <= 3 else "reduces it" if k <= 8 else "does not fix it")
+    was = [i for i in slight if S["off_py"][i][1]]
+    put("th_now_followed", sum(S["on_py"][i][0] for i in was))
+    put("th_now_line", sum(S["on_py"][i][1] for i in was))
+    off, on = defaultdict(list), defaultdict(list)
+    for r in jl("repl_control", "results", "snippets.jsonl"):
+        if r["episode_id"].endswith("|physics"):
+            off[r["episode_id"].split("|")[0]].append(r["code"])
+    for r in jl(*D, "snippets.jsonl"):
+        if r["episode_id"].endswith("|" + PY):
+            on[r["episode_id"].split("|")[0]].append(r["code"])
+    for tag, d in (("off", off), ("on", on)):
+        fam = {i: set().union(*[classify(c)["families"] for c in d[i]] or [set()]) for i in slight}
+        put(f"th_{tag}_lineonly", sum(v == {"linear"} for v in fam.values()))
+        put(f"th_{tag}_power", sum("power" in v for v in fam.values()))
+        put(f"th_{tag}_two", sum(len(v) >= 2 for v in fam.values()))
+        put(f"th_{tag}_scripts", f"{np.median([len(d[i]) for i in slight]):g}")
+    lab = csvrows(*D, "audit", "trace_labels.csv")
+    put("th_collapses", len(lab))
+    put("th_agree", sum(r["label_A"] == r["label_B"] for r in lab))
+    for tag, c in (("py", PY), ("nt", NT)):
+        for x in "abc":
+            put(f"th_aud_{tag}_{x}", sum(r["label"] == x and r["episode_id"].endswith(c) for r in lab))
+    put("th_why_standard", sum(r["why_line"].startswith("simplest") for r in lab))
+    for tag, c in (("py", PY), ("nt", NT)):
+        put(f"th_why_{tag}_standard", sum(r["why_line"].startswith("simplest") and r["episode_id"].endswith(c) for r in lab))
+        put(f"th_why_{tag}_hooke", sum(r["why_line"].startswith("Hooke") and r["episode_id"].endswith(c) for r in lab))
+    put("th_why_hooke", sum(r["why_line"].startswith("Hooke") for r in lab))
+    ph = json.load(open(J(*D, "posthoc.json")))
+    put("th_printed", ph["right_answer_printed"]["line"][0])
+    r = ph["reply_mentions_curvature_or_other_model"][PY]
+    put("th_reply_line", f"{r['line'][0]} of {r['line'][1]}")
+    put("th_reply_followed", f"{r['followed'][0]} of {r['followed'][1]}")
+    s = ph["claimed_online_search"]
+    put("th_search", len(s))
+    put("th_search_line", sum(any(x["episode_id"] == i for x in lab) for i in s))
+    put("th_search_cut", sum(i.split("|")[0] in cut and i.endswith(NT) for i in s))
+
+
 def design():
     gc = open(J("scripts", "generate_confirmatory.py"), encoding="utf-8").read()
     an = open(J("scripts", "analyze_confirmatory.py"), encoding="utf-8").read()
@@ -896,6 +994,7 @@ def build():
     repl()
     scaffold()
     noisy_controls()
+    thinking_control()
     return N
 
 

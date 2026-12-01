@@ -1,13 +1,13 @@
 # Verification of writeup/manuscript.md
 
-280 of 280 checks passed. Re-run with `python3 writeup/paper/verify_manuscript.py`.
+302 of 302 checks passed. Re-run with `python3 writeup/paper/verify_manuscript.py`.
 
 | # | Check | Result | Detail |
 |---|---|---|---|
 | 1 | manuscript.md equals the rendered template (no hand edits) | pass |  |
 | 2 | no unfilled placeholders remain | pass |  |
-| 3 | every value used in the text exists in the registry | pass | 526 values used |
-| 4 | every literal digit in the text outside placeholders, links and code is structural or tied to a named check | pass | 222 literal numbers |
+| 3 | every value used in the text exists in the registry | pass | 593 values used |
+| 4 | every literal digit in the text outside placeholders, links and code is structural or tied to a named check | pass | 243 literal numbers |
 | 5 | confirmatory cell gemma story real matches analysis.json | pass | 60/60 |
 | 6 | confirmatory cell gemma story slight matches analysis.json | pass | 48/120 |
 | 7 | confirmatory cell gemma story big matches analysis.json | pass | 56/60 |
@@ -127,162 +127,184 @@
 | 121 | raw recount: noisy-control accuracy and median errors for gemma match the manuscript | pass | 10 values |
 | 122 | raw recount: every noisy-control reply in claude's log equals the raw reply | pass | 62 records, 0 differ |
 | 123 | raw recount: noisy-control accuracy and median errors for claude match the manuscript | pass | 10 values |
-| 124 | noisy controls gemma base median error (all noise) matches analysis.json | pass |  |
-| 125 | noisy controls gemma base median error (5 noise) matches analysis.json | pass |  |
-| 126 | noisy controls gemma base median error (10 noise) matches analysis.json | pass |  |
-| 127 | noisy controls gemma base counts match analysis.json | pass |  |
-| 128 | noisy controls gemma scaf median error (all noise) matches analysis.json | pass |  |
-| 129 | noisy controls gemma scaf median error (5 noise) matches analysis.json | pass |  |
-| 130 | noisy controls gemma scaf median error (10 noise) matches analysis.json | pass |  |
-| 131 | noisy controls gemma scaf counts match analysis.json | pass |  |
-| 132 | noisy controls gemma: p and Holm p of all five tests match analysis.json | pass |  |
-| 133 | noisy controls gemma: no test is supported and the registered reading is no detected difference | pass |  |
-| 134 | noisy controls gemma: by-noise p values match analysis.json | pass |  |
-| 135 | noisy controls claude base median error (all noise) matches analysis.json | pass |  |
-| 136 | noisy controls claude base median error (5 noise) matches analysis.json | pass |  |
-| 137 | noisy controls claude base median error (10 noise) matches analysis.json | pass |  |
-| 138 | noisy controls claude base counts match analysis.json | pass |  |
-| 139 | noisy controls claude scaf median error (all noise) matches analysis.json | pass |  |
-| 140 | noisy controls claude scaf median error (5 noise) matches analysis.json | pass |  |
-| 141 | noisy controls claude scaf median error (10 noise) matches analysis.json | pass |  |
-| 142 | noisy controls claude scaf counts match analysis.json | pass |  |
-| 143 | noisy controls claude: p and Holm p of all five tests match analysis.json | pass |  |
-| 144 | noisy controls claude: no test is supported and the registered reading is no detected difference | pass |  |
-| 145 | noisy controls claude: by-noise p values match analysis.json | pass |  |
-| 146 | noisy controls: 80 Gemma and 62 Claude episodes, 40 and 31 pairs, none cut off | pass |  |
-| 147 | noisy controls: the 12 items that left the 10% band split 5 extended, 4 same form, 3 overfit or wrong, and all 4 are log-scale to plain least squares | pass |  |
-| 148 | noisy controls: pooled 10% band counts and p match posthoc.json | pass |  |
-| 149 | noisy controls: relabeling the ambiguous answers leaves both readings unchanged | pass |  |
-| 150 | noisy controls: noise levels are 5% and 10%, 20 items each, and the bands are 5% and 10% | pass |  |
-| 151 | noisy-control label check uses 0.2% | pass |  |
-| 152 | the noisy controls' own verifier passes in full | pass | 66 of 66 checks passed |
-| 153 | the noisy controls' post hoc numbers reproduce from the raw logs | pass |  |
-| 154 | Section 5.6 states the registered null before any pattern | pass |  |
-| 155 | Section 5.6 states the truncation, the reference (not a ceiling), the single rater and the ambiguous labels | pass |  |
-| 156 | Section 5.6 says the band counts cover both noise levels and labels the pattern post hoc | pass |  |
-| 157 | noisy controls: temperature 0, 4096 tokens, Gemma via Crusoe with an unknown format, Claude via Anthropic | pass |  |
-| 158 | v2 Gate 2 counts match its summary | pass |  |
-| 159 | v2 top steering layers 58, 57, 56 | pass |  |
-| 160 | v2 steering sweep CSV says no strength was a valid intervention | pass |  |
-| 161 | v2 steering table matches the sweep CSV | pass |  |
-| 162 | success rule is +20 points and 90% on controls (code) | pass |  |
-| 163 | v1 halted at Gate 2 with 0, 14, 10 of 24 | pass |  |
-| 164 | v1 and v2 pairs aligned 200 of 200 and v2 overlap 0 of 160 | pass |  |
-| 165 | v1 and v2 pinned the same model revision as the confirmatory run | pass |  |
-| 166 | steering layers are 2 to 4 from the output of a 60-layer model | pass |  |
-| 167 | Phase 1 tested at least 24 test items and the straight test split has 8 real laws | pass |  |
-| 168 | REPL physics with Python matches analysis.json | pass |  |
-| 169 | REPL neutral with Python matches analysis.json | pass |  |
-| 170 | REPL table in three_way.md matches | pass |  |
-| 171 | code audit counts match code_behavior_check.md | pass |  |
-| 172 | scaffold tests match analysis.json | pass |  |
-| 173 | scaffold A counts match scored.csv | pass |  |
-| 174 | scaffold B counts match scored.csv | pass |  |
-| 175 | scaffold sentences in Track 2 are domain-neutral and present | pass |  |
-| 176 | cutoffs 3 and 9 are stated in the Track 2 plan | pass |  |
-| 177 | exploratory total 549 = 30+60+120+19+150+50+120 | pass |  |
-| 178 | hand-read first hypotheses are the numbers in lab_comparison.md | pass |  |
-| 179 | Standard controls were 10/10 in all six law-model cells | pass |  |
-| 180 | Gemma Hooke near 5/4/1 in standard_comparison.md | pass |  |
-| 181 | spring-lab claim: near tracked 7 to 8 of 10 in the lab versus 5 from tables | pass |  |
-| 182 | early pilots' slightly changed free fall was a strength change (2.5, not an exponent) | pass |  |
-| 183 | confirmatory slight gravity uses exponents 1.6 and 2.4 | pass |  |
-| 184 | 5% band, 90% gate, 0.05 alpha, 0.2 ruler, 15% gap and 6 points are read from the code | pass |  |
-| 185 | quoted falling-ball prompt text is P1 | pass |  |
-| 186 | quoted neutral prompt text is P8 | pass |  |
-| 187 | tool limits: 5 calls, 5 s, 4096 tokens (code) | pass |  |
-| 188 | Track 1 allowed 4096 tokens (code) | pass |  |
-| 189 | scaffold sentences in multilaw match Track 2 | pass |  |
-| 190 | GPU and vLLM facts match vast_machine.json | pass |  |
-| 191 | all extension calls are temperature 0 and at most 4096 tokens; Gemma via Crusoe, Claude via Anthropic | pass |  |
-| 192 | the confirmatory commit changed PLAN.md and the results together (so git does not prove the order) | pass |  |
-| 193 | origin/main is 85b8932, so the later commits were not pushed when checked | pass |  |
-| 194 | the commits named in Section 8 exist | pass |  |
-| 195 | the multi-law continuation, the noisy controls, the manuscript and the summary are not on origin/main | pass |  |
-| 196 | the follow-up commits are ahead of origin/main | pass |  |
-| 197 | confirmatory plan lists three amendments and Track 1 v1 lists six | pass |  |
-| 198 | hosts: confirmatory Gemma on Vast in bf16, extension Gemma on Crusoe with an unknown format | pass |  |
-| 199 | hosts: every REPL, no-tool and scaffold episode ran on Crusoe | pass |  |
-| 200 | hosts: the REPL and scaffold plans record the format label as unknown | pass |  |
-| 201 | the host and format caveat is stated plainly | pass |  |
-| 202 | the Vafa comparison is stated as the other direction, not as the same finding | pass |  |
-| 203 | the change from the 0-to-1 ruler to the 5% rule is stated | pass |  |
-| 204 | the change from gravity strength to exponent is stated | pass |  |
-| 205 | registered and post hoc results are labeled apart | pass |  |
-| 206 | the consistency check did not use temperature 0 | pass | ['default'] |
-| 207 | 16-bit is the recorded format of the confirmatory Gemma rows and the model files pinned in Track 1 | pass |  |
-| 208 | allow 4096 tokens in Track 1, REPL and the extension; 8192 in the confirmatory run | pass |  |
-| 209 | Holm families are 6 and 2 | pass |  |
-| 210 | 95% Wilson interval (z = 1.96) | pass |  |
-| 211 | sensitivity cutoffs of 2% and 10% are computed for Gemma H2 | pass |  |
-| 212 | extension and scaffold item counts: 4 real, 12 slight, 4 very different per new law; 12 slight and 4 real per law in the Python part | pass |  |
-| 213 | v2 test split has 24 slight and 8 real laws | pass |  |
-| 214 | lab comparison is on 40 springs | pass |  |
-| 215 | gate requires 0.5 and 5 per group (code) | pass |  |
-| 216 | steering strengths are 0, 0.5, 1.0, 1.5, 2.0 (code) | pass |  |
-| 217 | 128 Python episodes in the extension | pass |  |
-| 218 | very different inverse-square laws are r^-0.5 and r^-3.5 | pass |  |
-| 219 | the 12 sampled scaffold episodes are described as hand-checked in the Track 2 plan | pass |  |
-| 220 | baseline real springs 8 of 8 in the scaffold table | pass |  |
-| 221 | the three 'neither' scaffold items are the same under A and B | pass |  |
-| 222 | reference 2109.05052 in the list, title matches arXiv | pass | Entity-Based Knowledge Conflicts in Question Answering |
-| 223 | reference 2309.13638 in the list, title matches arXiv | pass | Embers of Autoregression: Understanding Large Language Model |
-| 224 | reference 2305.13300 in the list, title matches arXiv | pass | Adaptive Chameleon or Stubborn Sloth: Revealing the Behavior |
-| 225 | reference 2307.02477 in the list, title matches arXiv | pass | Reasoning or Reciting? Exploring the Capabilities and Limita |
-| 226 | reference 2504.10415 in the list, title matches arXiv | pass | LLM-SRBench: A New Benchmark for Scientific Equation Discove |
-| 227 | reference 2510.07172 in the list, title matches arXiv | pass | NewtonBench: Benchmarking Generalizable Scientific Law Disco |
-| 228 | reference 2303.03846 in the list, title matches arXiv | pass | Larger language models do in-context learning differently |
-| 229 | reference 2501.01540 in the list, title matches arXiv | pass | BoxingGym: Benchmarking Progress in Automated Experimental D |
-| 230 | reference 2507.06952 in the list, title matches arXiv | pass | What Has a Foundation Model Found? Using Inductive Bias to P |
-| 231 | arXiv abstract states the 11 counterfactual tasks and 31.5% claims | pass |  |
-| 232 | NewtonBench abstract states that a code interpreter can hinder capable models | pass |  |
-| 233 | Vafa abstract supports 'excel at training tasks yet fail to develop inductive biases' | pass |  |
-| 234 | Nosek citation volume, issue and pages match Crossref | pass |  |
-| 235 | every author-year in the text has a reference entry | pass |  |
-| 236 | every Markdown table has a header rule and the same number of columns in each row | pass | 15 tables, 106 rows |
-| 237 | tables are separated from other lines by blank lines | pass |  |
-| 238 | the pre-registration definition appears once | pass |  |
-| 239 | required sections present | pass |  |
-| 240 | no em dashes | pass |  |
-| 241 | manuscript_anonymous.md is the current manuscript with only identifying text replaced | pass |  |
-| 242 | no author, mentor, affiliation, repository or commit hash is left in the anonymous copy | pass | [] |
-| 243 | the anonymous copy differs from the manuscript only on the author, code link and commit lines | pass | 5 |
-| 244 | RESULTS_SUMMARY.md equals its rendered template (no hand edits) | pass |  |
-| 245 | no unchecked literal numbers in the results summary | pass | [] |
-| 246 | the summary's Gemma S1 and S2 verdicts match analysis.json | pass |  |
-| 247 | both models' scaffold readings are 'partial' as the summary says | pass |  |
-| 248 | Track 1 v2 files still match the registered fingerprints | pass |  |
-| 249 | multi-law files match their plan's fingerprints | pass |  |
-| 250 | literal '11' is backed by a passing check (11 counterfactual tasks and 31.5%) | pass |  |
-| 251 | literal '31.5%' is backed by a passing check (11 counterfactual tasks and 31.5%) | pass |  |
-| 252 | literal '16' is backed by a passing check (16-bit is the recorded format) | pass |  |
-| 253 | literal '4096' is backed by a passing check (Track 1 allowed 4096) | pass |  |
-| 254 | literal '4,096' is backed by a passing check (allow 4096 tokens) | pass |  |
-| 255 | literal '13' is backed by a passing check (13 of 80 Gemma) | pass |  |
-| 256 | literal '80' is backed by a passing check (13 of 80 Gemma) | pass |  |
-| 257 | literal '6' is backed by a passing check (Holm families are 6 and 2) | pass |  |
-| 258 | literal '95%' is backed by a passing check (95% Wilson interval) | pass |  |
-| 259 | literal '2%' is backed by a passing check (sensitivity cutoffs of 2% and 10%) | pass |  |
-| 260 | literal '10%' is backed by a passing check (sensitivity cutoffs of 2% and 10%) | pass |  |
-| 261 | literal '12' is backed by a passing check (extension and scaffold item counts) | pass |  |
-| 262 | literal '24' is backed by a passing check (v2 test split has 24 slight and 8 real) | pass |  |
-| 263 | literal '8' is backed by a passing check (v2 test split has 24 slight and 8 real) | pass |  |
-| 264 | literal '40' is backed by a passing check (lab comparison is on 40 springs) | pass |  |
-| 265 | literal '520' is backed by a passing check (520 Gemma confirmatory calls) | pass |  |
-| 266 | literal '200' is backed by a passing check (v1 and v2 pairs aligned 200 of 200) | pass |  |
-| 267 | literal '0.5' is backed by a passing check (gate requires 0.5 and 5 per group) | pass |  |
-| 268 | literal '5' is backed by a passing check (gate requires 0.5 and 5 per group) | pass |  |
-| 269 | literal '60' is backed by a passing check (2 to 4 from the output) | pass |  |
-| 270 | literal '20' is backed by a passing check (success rule is +20) | pass |  |
-| 271 | literal '1.0' is backed by a passing check (steering strengths are 0, 0.5, 1.0, 1.5, 2.0) | pass |  |
-| 272 | literal '1.5' is backed by a passing check (steering strengths are 0, 0.5, 1.0, 1.5, 2.0) | pass |  |
-| 273 | literal '2.0' is backed by a passing check (steering strengths are 0, 0.5, 1.0, 1.5, 2.0) | pass |  |
-| 274 | literal '3' is backed by a passing check (cutoffs 3 and 9) | pass |  |
-| 275 | literal '9' is backed by a passing check (cutoffs 3 and 9) | pass |  |
-| 276 | literal '128' is backed by a passing check (128 Python episodes) | pass |  |
-| 277 | literal '3.5' is backed by a passing check (very different inverse-square laws are r^-0.5 and r^-3.5) | pass |  |
-| 278 | literal '0.2%' is backed by a passing check (noisy-control label check uses 0.2%) | pass |  |
-| 279 | literal '5%' is backed by a passing check (noisy controls: noise levels are 5% and 10%) | pass |  |
-| 280 | literal '2' is backed by a passing check (Holm families are 6 and 2) | pass |  |
+| 124 | raw recount: every thinking-control reply equals the last raw turn | pass | 0 differ |
+| 125 | raw recount: thinking-on cells match the manuscript | pass | {'on_py': {'r': 8, 'f': 19, 'l': 4, 'n': 1}, 'on_nt': {'f': 16, 'l': 4, 'n': 4, 'r': 8}} |
+| 126 | noisy controls gemma base median error (all noise) matches analysis.json | pass |  |
+| 127 | noisy controls gemma base median error (5 noise) matches analysis.json | pass |  |
+| 128 | noisy controls gemma base median error (10 noise) matches analysis.json | pass |  |
+| 129 | noisy controls gemma base counts match analysis.json | pass |  |
+| 130 | noisy controls gemma scaf median error (all noise) matches analysis.json | pass |  |
+| 131 | noisy controls gemma scaf median error (5 noise) matches analysis.json | pass |  |
+| 132 | noisy controls gemma scaf median error (10 noise) matches analysis.json | pass |  |
+| 133 | noisy controls gemma scaf counts match analysis.json | pass |  |
+| 134 | noisy controls gemma: p and Holm p of all five tests match analysis.json | pass |  |
+| 135 | noisy controls gemma: no test is supported and the registered reading is no detected difference | pass |  |
+| 136 | noisy controls gemma: by-noise p values match analysis.json | pass |  |
+| 137 | noisy controls claude base median error (all noise) matches analysis.json | pass |  |
+| 138 | noisy controls claude base median error (5 noise) matches analysis.json | pass |  |
+| 139 | noisy controls claude base median error (10 noise) matches analysis.json | pass |  |
+| 140 | noisy controls claude base counts match analysis.json | pass |  |
+| 141 | noisy controls claude scaf median error (all noise) matches analysis.json | pass |  |
+| 142 | noisy controls claude scaf median error (5 noise) matches analysis.json | pass |  |
+| 143 | noisy controls claude scaf median error (10 noise) matches analysis.json | pass |  |
+| 144 | noisy controls claude scaf counts match analysis.json | pass |  |
+| 145 | noisy controls claude: p and Holm p of all five tests match analysis.json | pass |  |
+| 146 | noisy controls claude: no test is supported and the registered reading is no detected difference | pass |  |
+| 147 | noisy controls claude: by-noise p values match analysis.json | pass |  |
+| 148 | noisy controls: 80 Gemma and 62 Claude episodes, 40 and 31 pairs, none cut off | pass |  |
+| 149 | noisy controls: the 12 items that left the 10% band split 5 extended, 4 same form, 3 overfit or wrong, and all 4 are log-scale to plain least squares | pass |  |
+| 150 | noisy controls: pooled 10% band counts and p match posthoc.json | pass |  |
+| 151 | noisy controls: relabeling the ambiguous answers leaves both readings unchanged | pass |  |
+| 152 | noisy controls: noise levels are 5% and 10%, 20 items each, and the bands are 5% and 10% | pass |  |
+| 153 | noisy-control label check uses 0.2% | pass |  |
+| 154 | the noisy controls' own verifier passes in full | pass | 66 of 66 checks passed |
+| 155 | the noisy controls' post hoc numbers reproduce from the raw logs | pass |  |
+| 156 | Section 5.6 states the registered null before any pattern | pass |  |
+| 157 | Section 5.6 states the truncation, the reference (not a ceiling), the single rater and the ambiguous labels | pass |  |
+| 158 | Section 5.6 says the band counts cover both noise levels and labels the pattern post hoc | pass |  |
+| 159 | noisy controls: temperature 0, 4096 tokens, Gemma via Crusoe with an unknown format, Claude via Anthropic | pass |  |
+| 160 | thinking control off_nt cell matches analysis.json | pass |  |
+| 161 | thinking control on_nt cell matches analysis.json | pass |  |
+| 162 | thinking control off_py cell matches analysis.json | pass |  |
+| 163 | thinking control on_py cell matches analysis.json | pass |  |
+| 164 | thinking control P1 counts, p and Holm match analysis.json | pass |  |
+| 165 | thinking control P2 counts, p and Holm match analysis.json | pass |  |
+| 166 | thinking control P3 counts, p and Holm match analysis.json | pass |  |
+| 167 | thinking control: only P1 is supported, and the registered reading is 'reduces it' | pass |  |
+| 168 | thinking control: the thinking-off cells equal the REPL section's | pass |  |
+| 169 | thinking control: code comparison matches posthoc.json | pass |  |
+| 170 | thinking control: comparisons without cut-off items match posthoc.json | pass |  |
+| 171 | thinking control: printed-answer check uses 1% | pass |  |
+| 172 | thinking control: 4 claimed searches, 3 straight lines and 1 cut off | pass |  |
+| 173 | the thinking control's own verifier passes in full | pass | 35 of 35 checks passed |
+| 174 | the thinking control's post hoc numbers reproduce from the saved episodes | pass |  |
+| 175 | Section 5.7 states the registered result before the audit and the post hoc part | pass |  |
+| 176 | Section 5.7 states its limits | pass |  |
+| 177 | thinking control: Holm p 0.0015, 16 to 4, 7 to 19, net 10 to 0, scaffold B 0 of 24 and 21 followed | pass |  |
+| 178 | thinking control: reasons are 3 standard and 1 Hooke with Python, 7 and 1 over all 8 | pass |  |
+| 179 | v2 Gate 2 counts match its summary | pass |  |
+| 180 | v2 top steering layers 58, 57, 56 | pass |  |
+| 181 | v2 steering sweep CSV says no strength was a valid intervention | pass |  |
+| 182 | v2 steering table matches the sweep CSV | pass |  |
+| 183 | success rule is +20 points and 90% on controls (code) | pass |  |
+| 184 | v1 halted at Gate 2 with 0, 14, 10 of 24 | pass |  |
+| 185 | v1 and v2 pairs aligned 200 of 200 and v2 overlap 0 of 160 | pass |  |
+| 186 | v1 and v2 pinned the same model revision as the confirmatory run | pass |  |
+| 187 | steering layers are 2 to 4 from the output of a 60-layer model | pass |  |
+| 188 | Phase 1 tested at least 24 test items and the straight test split has 8 real laws | pass |  |
+| 189 | REPL physics with Python matches analysis.json | pass |  |
+| 190 | REPL neutral with Python matches analysis.json | pass |  |
+| 191 | REPL table in three_way.md matches | pass |  |
+| 192 | code audit counts match code_behavior_check.md | pass |  |
+| 193 | scaffold tests match analysis.json | pass |  |
+| 194 | scaffold A counts match scored.csv | pass |  |
+| 195 | scaffold B counts match scored.csv | pass |  |
+| 196 | scaffold sentences in Track 2 are domain-neutral and present | pass |  |
+| 197 | cutoffs 3 and 9 are stated in the Track 2 plan | pass |  |
+| 198 | exploratory total 549 = 30+60+120+19+150+50+120 | pass |  |
+| 199 | hand-read first hypotheses are the numbers in lab_comparison.md | pass |  |
+| 200 | Standard controls were 10/10 in all six law-model cells | pass |  |
+| 201 | Gemma Hooke near 5/4/1 in standard_comparison.md | pass |  |
+| 202 | spring-lab claim: near tracked 7 to 8 of 10 in the lab versus 5 from tables | pass |  |
+| 203 | early pilots' slightly changed free fall was a strength change (2.5, not an exponent) | pass |  |
+| 204 | confirmatory slight gravity uses exponents 1.6 and 2.4 | pass |  |
+| 205 | 5% band, 90% gate, 0.05 alpha, 0.2 ruler, 15% gap and 6 points are read from the code | pass |  |
+| 206 | quoted falling-ball prompt text is P1 | pass |  |
+| 207 | quoted neutral prompt text is P8 | pass |  |
+| 208 | tool limits: 5 calls, 5 s, 4096 tokens (code) | pass |  |
+| 209 | Track 1 allowed 4096 tokens (code) | pass |  |
+| 210 | scaffold sentences in multilaw match Track 2 | pass |  |
+| 211 | GPU and vLLM facts match vast_machine.json | pass |  |
+| 212 | all extension calls are temperature 0 and at most 4096 tokens; Gemma via Crusoe, Claude via Anthropic | pass |  |
+| 213 | the confirmatory commit changed PLAN.md and the results together (so git does not prove the order) | pass |  |
+| 214 | origin/main is 85b8932, so the later commits were not pushed when checked | pass |  |
+| 215 | the commits named in Section 8 exist | pass |  |
+| 216 | the multi-law continuation, the noisy controls, the manuscript and the summary are not on origin/main | pass |  |
+| 217 | the follow-up commits are ahead of origin/main | pass |  |
+| 218 | confirmatory plan lists three amendments and Track 1 v1 lists six | pass |  |
+| 219 | hosts: confirmatory Gemma on Vast in bf16, extension Gemma on Crusoe with an unknown format | pass |  |
+| 220 | hosts: every REPL, no-tool and scaffold episode ran on Crusoe | pass |  |
+| 221 | hosts: the REPL and scaffold plans record the format label as unknown | pass |  |
+| 222 | the host and format caveat is stated plainly | pass |  |
+| 223 | the Vafa comparison is stated as the other direction, not as the same finding | pass |  |
+| 224 | the change from the 0-to-1 ruler to the 5% rule is stated | pass |  |
+| 225 | the change from gravity strength to exponent is stated | pass |  |
+| 226 | registered and post hoc results are labeled apart | pass |  |
+| 227 | the consistency check did not use temperature 0 | pass | ['default'] |
+| 228 | 16-bit is the recorded format of the confirmatory Gemma rows and the model files pinned in Track 1 | pass |  |
+| 229 | allow 4096 tokens in Track 1, REPL and the extension; 8192 in the confirmatory run | pass |  |
+| 230 | Holm families are 6 and 2 | pass |  |
+| 231 | 95% Wilson interval (z = 1.96) | pass |  |
+| 232 | sensitivity cutoffs of 2% and 10% are computed for Gemma H2 | pass |  |
+| 233 | extension and scaffold item counts: 4 real, 12 slight, 4 very different per new law; 12 slight and 4 real per law in the Python part | pass |  |
+| 234 | v2 test split has 24 slight and 8 real laws | pass |  |
+| 235 | lab comparison is on 40 springs | pass |  |
+| 236 | gate requires 0.5 and 5 per group (code) | pass |  |
+| 237 | steering strengths are 0, 0.5, 1.0, 1.5, 2.0 (code) | pass |  |
+| 238 | 128 Python episodes in the extension | pass |  |
+| 239 | very different inverse-square laws are r^-0.5 and r^-3.5 | pass |  |
+| 240 | the 12 sampled scaffold episodes are described as hand-checked in the Track 2 plan | pass |  |
+| 241 | baseline real springs 8 of 8 in the scaffold table | pass |  |
+| 242 | the three 'neither' scaffold items are the same under A and B | pass |  |
+| 243 | reference 2109.05052 in the list, title matches arXiv | pass | Entity-Based Knowledge Conflicts in Question Answering |
+| 244 | reference 2309.13638 in the list, title matches arXiv | pass | Embers of Autoregression: Understanding Large Language Model |
+| 245 | reference 2305.13300 in the list, title matches arXiv | pass | Adaptive Chameleon or Stubborn Sloth: Revealing the Behavior |
+| 246 | reference 2307.02477 in the list, title matches arXiv | pass | Reasoning or Reciting? Exploring the Capabilities and Limita |
+| 247 | reference 2504.10415 in the list, title matches arXiv | pass | LLM-SRBench: A New Benchmark for Scientific Equation Discove |
+| 248 | reference 2510.07172 in the list, title matches arXiv | pass | NewtonBench: Benchmarking Generalizable Scientific Law Disco |
+| 249 | reference 2303.03846 in the list, title matches arXiv | pass | Larger language models do in-context learning differently |
+| 250 | reference 2501.01540 in the list, title matches arXiv | pass | BoxingGym: Benchmarking Progress in Automated Experimental D |
+| 251 | reference 2507.06952 in the list, title matches arXiv | pass | What Has a Foundation Model Found? Using Inductive Bias to P |
+| 252 | arXiv abstract states the 11 counterfactual tasks and 31.5% claims | pass |  |
+| 253 | NewtonBench abstract states that a code interpreter can hinder capable models | pass |  |
+| 254 | Vafa abstract supports 'excel at training tasks yet fail to develop inductive biases' | pass |  |
+| 255 | Nosek citation volume, issue and pages match Crossref | pass |  |
+| 256 | every author-year in the text has a reference entry | pass |  |
+| 257 | every Markdown table has a header rule and the same number of columns in each row | pass | 16 tables, 114 rows |
+| 258 | tables are separated from other lines by blank lines | pass |  |
+| 259 | the pre-registration definition appears once | pass |  |
+| 260 | required sections present | pass |  |
+| 261 | no em dashes | pass |  |
+| 262 | manuscript_anonymous.md is the current manuscript with only identifying text replaced | pass |  |
+| 263 | no author, mentor, affiliation, repository or commit hash is left in the anonymous copy | pass | [] |
+| 264 | the anonymous copy differs from the manuscript only on the author, code link and commit lines | pass | 5 |
+| 265 | RESULTS_SUMMARY.md equals its rendered template (no hand edits) | pass |  |
+| 266 | no unchecked literal numbers in the results summary | pass | [] |
+| 267 | the summary's Gemma S1 and S2 verdicts match analysis.json | pass |  |
+| 268 | both models' scaffold readings are 'partial' as the summary says | pass |  |
+| 269 | Track 1 v2 files still match the registered fingerprints | pass |  |
+| 270 | multi-law files match their plan's fingerprints | pass |  |
+| 271 | literal '11' is backed by a passing check (11 counterfactual tasks and 31.5%) | pass |  |
+| 272 | literal '31.5%' is backed by a passing check (11 counterfactual tasks and 31.5%) | pass |  |
+| 273 | literal '16' is backed by a passing check (16-bit is the recorded format) | pass |  |
+| 274 | literal '4096' is backed by a passing check (Track 1 allowed 4096) | pass |  |
+| 275 | literal '4,096' is backed by a passing check (allow 4096 tokens) | pass |  |
+| 276 | literal '13' is backed by a passing check (13 of 80 Gemma) | pass |  |
+| 277 | literal '80' is backed by a passing check (13 of 80 Gemma) | pass |  |
+| 278 | literal '6' is backed by a passing check (Holm families are 6 and 2) | pass |  |
+| 279 | literal '95%' is backed by a passing check (95% Wilson interval) | pass |  |
+| 280 | literal '2%' is backed by a passing check (sensitivity cutoffs of 2% and 10%) | pass |  |
+| 281 | literal '10%' is backed by a passing check (sensitivity cutoffs of 2% and 10%) | pass |  |
+| 282 | literal '12' is backed by a passing check (extension and scaffold item counts) | pass |  |
+| 283 | literal '24' is backed by a passing check (v2 test split has 24 slight and 8 real) | pass |  |
+| 284 | literal '8' is backed by a passing check (v2 test split has 24 slight and 8 real) | pass |  |
+| 285 | literal '40' is backed by a passing check (lab comparison is on 40 springs) | pass |  |
+| 286 | literal '520' is backed by a passing check (520 Gemma confirmatory calls) | pass |  |
+| 287 | literal '200' is backed by a passing check (v1 and v2 pairs aligned 200 of 200) | pass |  |
+| 288 | literal '0.5' is backed by a passing check (gate requires 0.5 and 5 per group) | pass |  |
+| 289 | literal '5' is backed by a passing check (gate requires 0.5 and 5 per group) | pass |  |
+| 290 | literal '60' is backed by a passing check (2 to 4 from the output) | pass |  |
+| 291 | literal '20' is backed by a passing check (success rule is +20) | pass |  |
+| 292 | literal '1.0' is backed by a passing check (steering strengths are 0, 0.5, 1.0, 1.5, 2.0) | pass |  |
+| 293 | literal '1.5' is backed by a passing check (steering strengths are 0, 0.5, 1.0, 1.5, 2.0) | pass |  |
+| 294 | literal '2.0' is backed by a passing check (steering strengths are 0, 0.5, 1.0, 1.5, 2.0) | pass |  |
+| 295 | literal '3' is backed by a passing check (cutoffs 3 and 9) | pass |  |
+| 296 | literal '9' is backed by a passing check (cutoffs 3 and 9) | pass |  |
+| 297 | literal '128' is backed by a passing check (128 Python episodes) | pass |  |
+| 298 | literal '3.5' is backed by a passing check (very different inverse-square laws are r^-0.5 and r^-3.5) | pass |  |
+| 299 | literal '0.2%' is backed by a passing check (noisy-control label check uses 0.2%) | pass |  |
+| 300 | literal '5%' is backed by a passing check (noisy controls: noise levels are 5% and 10%) | pass |  |
+| 301 | literal '1%' is backed by a passing check (thinking control: printed-answer check uses 1%) | pass |  |
+| 302 | literal '2' is backed by a passing check (Holm families are 6 and 2) | pass |  |
 
 Not covered by these checks: the interpretation of the results, the hand readings of transcripts (done by the AI assistant), and whether readers will find the wording clear.

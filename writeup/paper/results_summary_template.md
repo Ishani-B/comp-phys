@@ -2,7 +2,7 @@
 
 Quick reference for *When the Data Disagree with the Textbook* (`writeup/manuscript.md`). Every number is filled in from the data by `writeup/paper/build_release.py` and checked by `writeup/paper/verify_manuscript.py`. "Followed" means within {{tol_pct}} of the data's correct answer. "Slight" laws have a slightly changed exponent.
 
-**Read these numbers with three cautions.** Gemma's precision on Crusoe is unknown for the REPL control, scaffolds, extension and noisy controls (the confirmatory study and Track 1 used a 16-bit Vast.ai GPU). Plans were committed with their results, so git does not prove they came first. Results marked *post hoc* were found after looking and are leads, not tests.
+**Read these numbers with three cautions.** Gemma's precision on Crusoe is unknown for the REPL control, scaffolds, extension, noisy controls and thinking control (the confirmatory study and Track 1 used a 16-bit Vast.ai GPU). Plans were committed with their results, so git does not prove they came first. Results marked *post hoc* were found after looking and are leads, not tests.
 
 ## Slight laws followed, by law (no tool)
 
@@ -90,3 +90,20 @@ For scale, the true form fitted by ordinary least squares is within 5% on {{nz_r
 **Pattern** (*post hoc*, uncorrected). An overfit or wrong form that the script had fit beat the law's own form on the points in {{nz_gemma_rival}} Gemma and {{nz_claude_rival}} Claude scaffold-B episodes and was adopted in {{nz_gemma_adopted}} and {{nz_claude_adopted}}. Pooled over both models and both noise levels, {{nz_lost}} items left the 10% band and {{nz_gained}} entered it (p = {{nz_pool_p}}; {{nz_pool_p_group}} grouped by base law). {{nz_lost_kept}} of the {{nz_lost}} kept the textbook family: {{nz_lost_ext}} added free parameters and {{nz_lost_same}} only changed how the constants were fitted.
 
 **Labels.** One rater (the AI assistant), from shuffled replies with model, condition and noise hidden; a reply can still reveal its condition. {{nz_ambiguous}} of {{nz_labels}} labels are ambiguous, and flipping them leaves the registered verdict unchanged.
+
+## Thinking mode: Gemma, slight springs, thinking off and on
+
+| Condition (Crusoe) | Followed | Straight line | Neither | Real springs |
+|---|---|---|---|---|
+| No tool, thinking off | {{th_off_nt_f}} | {{th_off_nt_l}} | {{th_off_nt_n}} | {{th_off_nt_real}} |
+| No tool, thinking on | {{th_on_nt_f}} | {{th_on_nt_l}} | {{th_on_nt_n}} | {{th_on_nt_real}} |
+| Python, thinking off | {{th_off_py_f}} | {{th_off_py_l}} | {{th_off_py_n}} | {{th_off_py_real}} |
+| Python, thinking on | {{th_on_py_f}} | {{th_on_py_l}} | {{th_on_py_n}} | {{th_on_py_real}} |
+
+**Registered result: thinking significantly reduced the tool-amplified collapse** ({{th_off_py_l}} to {{th_on_py_l}} of {{th_slight}} straight lines, Holm p = {{th_P1_holm2}}; followed {{th_off_py_f}} to {{th_on_py_f}}). The net number the tool added went from {{th_amp_off}} to {{th_amp_on}}. It does not meet the "eliminates" cutoff (3 or fewer). Without the tool, thinking made no significant difference ({{th_off_nt_l}} to {{th_on_nt_l}}, Holm p = {{th_P2_holm}}); {{th_cut_nt}} of those episodes were cut off at {{th_max_tokens}} tokens and are that cell's "neither".
+
+**Caveats.** The token limit rose from {{ml_max_tokens}} to {{th_max_tokens}} along with thinking, the thinking-off baselines were not rerun, the items were used before, and the hypotheses and cutoffs were drafted by the AI assistant.
+
+**Trace audit** of the {{th_collapses}} remaining straight lines (never noticed curvature / noticed and kept the line / switched and went back): Python {{th_aud_py_a}} / {{th_aud_py_b}} / {{th_aud_py_c}}, no tool {{th_aud_nt_a}} / {{th_aud_nt_b}} / {{th_aud_nt_c}}; mixed by the registered rule. All {{th_collapses}} noticed the curvature. Two passes by fresh instances of the same AI model family agreed on {{th_agree}} of {{th_collapses}}, with several (b) or (c) choices called close. *Post hoc:* all {{th_on_power}} Python episodes on slight springs fit a power law; the right value was printed and discarded in all {{th_printed}} Python collapses; the reason was what is standard for such problems in {{th_why_standard}} of {{th_collapses}} and Hooke's law in {{th_why_hooke}}; {{th_search}} of {{th_episodes}} traces claim a web search that did not happen ({{th_search_line}} ended as straight lines).
+
+**Against scaffold B** (*post hoc*, not run together): thinking left {{th_on_py_l}} of {{th_slight}} straight lines and scaffold B with thinking off left {{th_sb_l}} of {{th_slight}}, not a significant difference (p = {{th_sb_line_p}}).

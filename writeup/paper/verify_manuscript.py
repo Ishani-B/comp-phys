@@ -59,11 +59,11 @@ main = body[:refs_at]
 STRUCT = {t: r for t, r in (("2030", "class year"), ("2026", "date"), ("30", "date"), ("2018", "citation year"), ("2021", "citation year"), ("2023", "citation year"), ("2024", "citation year"), ("2025", "citation year"),
     ("31", "model name Gemma 4 31B"), ("4.6", "model name Claude Sonnet 4.6"), ("1", "section, label or ordinal"), ("2", "section, label or ordinal"), ("3", "section, label or ordinal"), ("4", "section, label, model name or ordinal"),
     ("5", "section or label"), ("6", "section or ordinal"), ("7", "section"), ("8", "section"), ("10", "a quoted prompt"), ("2.1", "section"), ("2.2", "section"), ("2.3", "section"), ("2.4", "section"), ("3.1", "section"), ("3.2", "section"), ("3.3", "section"), ("3.4", "section"), ("4.1", "section"), ("4.2", "section"),
-    ("5.1", "section"), ("5.2", "section"), ("5.3", "section"), ("5.4", "section"), ("5.5", "section"), ("5.6", "section"), ("0", "ruler endpoint, phase number or strength 0"))}
+    ("5.1", "section"), ("5.2", "section"), ("5.3", "section"), ("5.4", "section"), ("5.5", "section"), ("5.6", "section"), ("5.7", "section"), ("29", "date"), ("0", "ruler endpoint, phase number or strength 0"))}
 LINKED = {"11": "11 counterfactual tasks and 31.5%", "31.5%": "11 counterfactual tasks and 31.5%", "16": "16-bit is the recorded format", "4096": "Track 1 allowed 4096", "4,096": "allow 4096 tokens", "13": "13 of 80 Gemma", "80": "13 of 80 Gemma",
           "6": "Holm families are 6 and 2", "95%": "95% Wilson interval", "2%": "sensitivity cutoffs of 2% and 10%", "10%": "sensitivity cutoffs of 2% and 10%", "12": "extension and scaffold item counts", "24": "v2 test split has 24 slight and 8 real", "8": "v2 test split has 24 slight and 8 real",
           "40": "lab comparison is on 40 springs", "520": "520 Gemma confirmatory calls", "200": "v1 and v2 pairs aligned 200 of 200", "0.5": "gate requires 0.5 and 5 per group", "5": "gate requires 0.5 and 5 per group", "60": "2 to 4 from the output", "20": "success rule is +20",
-          "1.0": "steering strengths are 0, 0.5, 1.0, 1.5, 2.0", "1.5": "steering strengths are 0, 0.5, 1.0, 1.5, 2.0", "2.0": "steering strengths are 0, 0.5, 1.0, 1.5, 2.0", "3": "cutoffs 3 and 9", "9": "cutoffs 3 and 9", "128": "128 Python episodes", "3.5": "very different inverse-square laws are r^-0.5 and r^-3.5", "0.2%": "noisy-control label check uses 0.2%", "5%": "noisy controls: noise levels are 5% and 10%", "2": "Holm families are 6 and 2"}
+          "1.0": "steering strengths are 0, 0.5, 1.0, 1.5, 2.0", "1.5": "steering strengths are 0, 0.5, 1.0, 1.5, 2.0", "2.0": "steering strengths are 0, 0.5, 1.0, 1.5, 2.0", "3": "cutoffs 3 and 9", "9": "cutoffs 3 and 9", "128": "128 Python episodes", "3.5": "very different inverse-square laws are r^-0.5 and r^-3.5", "0.2%": "noisy-control label check uses 0.2%", "5%": "noisy controls: noise levels are 5% and 10%", "1%": "thinking control: printed-answer check uses 1%", "2": "Holm families are 6 and 2"}
 tokens = re.findall(r"(?<![\w.])\d+(?:[.,]\d+)*%?", main)
 clean = [t.rstrip(",.") for t in tokens]
 unlisted = sorted({t for t in clean if t not in STRUCT and t not in LINKED and t.rstrip("%") not in STRUCT})
@@ -193,6 +193,32 @@ check("Section 5.6 says the band counts cover both noise levels and labels the p
 nrow = pn.csvrows("track2_noisy_controls", "results", "gemma", "run_log.csv") + pn.csvrows("track2_noisy_controls", "results", "claude", "run_log.csv")
 check("noisy controls: temperature 0, 4096 tokens, Gemma via Crusoe with an unknown format, Claude via Anthropic", all(r["temperature"] == "0.0" and r["max_tokens"] == "4096" and (r["provider"], r["quantization"]) == (("Crusoe", "unknown") if r["model"] == pn.G else ("Anthropic", "n/a")) for r in nrow))
 
+# 3c. Thinking-mode control (track2_thinking_control)
+tha = load("track2_thinking_control/results/analysis.json")
+for k, c in (("off_nt", "no_tool_physics"), ("on_nt", "no_tool_physics_thinking"), ("off_py", "python_physics_baseline"), ("on_py", "python_physics_baseline_thinking")):
+    t = tha["table"][c]
+    check(f"thinking control {k} cell matches analysis.json", (N[f"th_{k}_f"], N[f"th_{k}_l"], N[f"th_{k}_n"], N[f"th_{k}_real"]) == (str(t["slight"]["followed"]), str(t["slight"]["line"]), str(t["slight"]["neither"]), f"{t['real']['followed']}/8"))
+for k in ("P1", "P2", "P3"):
+    t = tha["tests"][k]
+    check(f"thinking control {k} counts, p and Holm match analysis.json", (N[f"th_{k}_gain"], N[f"th_{k}_loss"], N[f"th_{k}_p"], N[f"th_{k}_holm"]) == (str(t["gained"]), str(t["lost"]), pn.pf(t["p"]), pn.pf(t["p_holm"])))
+check("thinking control: only P1 is supported, and the registered reading is 'reduces it'", (N["th_P1_ok"], N["th_P2_ok"], N["th_P3_ok"], N["th_reading"]) == ("yes", "no", "no", "reduces it") and tha["reading"] == "reduces it")
+check("thinking control: the thinking-off cells equal the REPL section's", (N["th_off_nt_l"], N["th_off_py_l"], N["th_off_py_f"], N["th_off_nt_f"]) == (N["r_cru_physics_l"], N["r_tool_physics_l"], N["r_tool_physics_f"], N["r_cru_physics_f"]))
+thp = load("track2_thinking_control/results/posthoc.json")
+check("thinking control: code comparison matches posthoc.json", (N["th_off_lineonly"], N["th_on_lineonly"], N["th_off_power"], N["th_on_power"]) == tuple(str(thp["families_tried"][a][b]) for a, b in (("off", "linear only"), ("on", "linear only"), ("off", "power law"), ("on", "power law"))))
+check("thinking control: comparisons without cut-off items match posthoc.json", all(N[f"th_{k}x_lines"] == "{} and {}".format(*thp["without_cut_off"][k]["line"]) and N[f"th_{k}x_p"] == pn.pf(thp["without_cut_off"][k]["line_p"]) and N[f"th_{k}x_items"] == str(thp["without_cut_off"][k]["items"]) for k in ("P2", "P3")))
+check("thinking control: printed-answer check uses 1%", "<= .01" in read("track2_thinking_control/scripts/posthoc_thinking.py") and thp["right_answer_printed"]["line"] == [4, 4])
+check("thinking control: 4 claimed searches, 3 straight lines and 1 cut off", (N["th_search"], N["th_search_line"], N["th_search_cut"]) == ("4", "3", "1"))
+vt = subprocess.run([sys.executable, os.path.join(ROOT, "track2_thinking_control", "scripts", "verify_thinking.py")], capture_output=True, text=True)
+check("the thinking control's own verifier passes in full", vt.returncode == 0, vt.stdout.strip().splitlines()[-1] if vt.stdout else vt.stderr[-120:])
+before = read("track2_thinking_control/results/posthoc.json")
+rt = subprocess.run([sys.executable, os.path.join(ROOT, "track2_thinking_control", "scripts", "posthoc_thinking.py")], capture_output=True, text=True)
+check("the thinking control's post hoc numbers reproduce from the saved episodes", rt.returncode == 0 and read("track2_thinking_control/results/posthoc.json") == before)
+s7 = text.split("### 5.7")[1].split("## 6. Discussion")[0]
+check("Section 5.7 states the registered result before the audit and the post hoc part", s7.index("Registered result: thinking significantly reduced the tool-amplified collapse") < s7.index("**Caveats.**") < s7.index("Trace audit of the") < s7.index("What the code and traces show (post hoc)") < s7.index("Contrast with scaffold B (post hoc"))
+check("Section 5.7 states its limits", all(x in s7 for x in ("so the two cannot be separated", "These items had been used before", "were not rerun", "drafted by the AI assistant and not reviewed", "By the registered rule this is mixed", "same AI model family", "not independent human coders", "not proof of how it decided", "others could be missed", "-token limit, gave no answer", "does not prove the two are equal", "is not a significant difference", "Scaffold B with thinking on was not tested")))
+check("thinking control: Holm p 0.0015, 16 to 4, 7 to 19, net 10 to 0, scaffold B 0 of 24 and 21 followed", (N["th_P1_holm2"], N["th_off_py_l"], N["th_on_py_l"], N["th_off_py_f"], N["th_on_py_f"], N["th_amp_off"], N["th_amp_on"], N["th_sb_l"], N["th_sb_f"]) == ("0.0015", "16", "4", "7", "19", "10", "0", "0", "21") and (N["th_sb_l"], N["th_sb_f"]) == (N["s_B_l"], N["s_B_f"]) and N["th_sb_rescued"] == N["th_on_py_l"])
+check("thinking control: reasons are 3 standard and 1 Hooke with Python, 7 and 1 over all 8", (N["th_why_py_standard"], N["th_why_py_hooke"], N["th_why_standard"], N["th_why_hooke"], N["th_collapses"]) == ("3", "1", "7", "1", "8"))
+
 # 4. Track 1
 v2 = load("track1_mech_interp_v2/results/phase2_prefix_validation.json")
 check("v2 Gate 2 counts match its summary", N["t1_g_pooled"] == f"{v2['pooled']['n_followed_data']} followed, {v2['pooled']['n_straight_line']} straight line, {v2['pooled_rates']['n_excluded']} neither" and f"{v2['pooled']['point_biserial']:.2f}" == N["t1_corr_pooled"] and f"{v2['physics']['separation']['point_biserial']:.2f}" == N["t1_corr_physics"])
@@ -257,7 +283,7 @@ pub = git("rev-parse", "--verify", "--quiet", "origin/main")
 check("the confirmatory commit changed PLAN.md and the results together (so git does not prove the order)", all(f in git("show", "--name-only", "--format=", "85b8932").splitlines() for f in ("PLAN.md", "results/confirmatory/run_log.csv")))
 check("origin/main is 85b8932, so the later commits were not pushed when checked", pub.startswith("85b8932"))
 check("the commits named in Section 8 exist", all(git("cat-file", "-t", c) == "commit" for c in ("85b8932", "1e30ac3", "51dba4a", "cf20697", "cc42e47", "8c91ce8")))
-check("the multi-law continuation, the noisy controls, the manuscript and the summary are not on origin/main", all(git("ls-tree", "-r", "origin/main", "--name-only", x) == "" for x in ("multilaw_continuation", "track2_noisy_controls", "writeup/manuscript.md", "RESULTS_SUMMARY.md")))
+check("the multi-law continuation, the noisy controls, the manuscript and the summary are not on origin/main", all(git("ls-tree", "-r", "origin/main", "--name-only", x) == "" for x in ("multilaw_continuation", "track2_noisy_controls", "track2_thinking_control", "writeup/manuscript.md", "RESULTS_SUMMARY.md")))
 check("the follow-up commits are ahead of origin/main", all(git("merge-base", "--is-ancestor", c, "origin/main") != "x" and subprocess.run(["git", "merge-base", "--is-ancestor", c, "origin/main"], cwd=ROOT).returncode != 0 for c in ("1e30ac3", "51dba4a", "cf20697", "cc42e47", "8c91ce8")))
 check("confirmatory plan lists three amendments and Track 1 v1 lists six", len(re.findall(r"\*\*Amendment", read("PLAN.md"))) >= 3 and len(re.findall(r"^\d\. \*", read("PLAN.md").split("## Track 1: inside")[1].split("## Track 1 v2")[0].split("**Amendments")[1].split("**Phase 0")[0], re.M)) == 6)
 
@@ -266,7 +292,7 @@ ml_rows, cf_rows = pn.csvrows("multilaw_continuation", "results", "run_log.csv")
 check("hosts: confirmatory Gemma on Vast in bf16, extension Gemma on Crusoe with an unknown format", {(r["provider"], r["quantization"]) for r in cf_rows if r["model"] == pn.G} == {("Vast (self-hosted vLLM)", "bf16")} and {(r["provider"], r["quantization"]) for r in ml_rows if r["model"] == pn.G} == {("Crusoe", "unknown")})
 check("hosts: every REPL, no-tool and scaffold episode ran on Crusoe", all({str(e["providers"]) for e in pn.jl(*f)} == {"['Crusoe']"} for f in (("repl_control", "results", "episodes.jsonl"), ("repl_control", "results", "no_tool_crusoe", "episodes.jsonl"), ("track2_scaffold", "results", "episodes.jsonl"))))
 check("hosts: the REPL and scaffold plans record the format label as unknown", all('label "unknown"' in read(f) or 'label was "unknown"' in read(f) for f in ("repl_control/PLAN.md", "track2_scaffold/PLAN.md")))
-check("the host and format caveat is stated plainly", "the precision Gemma was served at in those four is not known" in text and "rented through Vast.ai" in text)
+check("the host and format caveat is stated plainly", "the precision Gemma was served at in those five is not known" in text and "rented through Vast.ai" in text)
 check("the Vafa comparison is stated as the other direction, not as the same finding", "The result here is the other direction" in text and "The two findings are compatible, and the second does not follow from the first." in text)
 check("the change from the 0-to-1 ruler to the 5% rule is stated", "The pilot work used a 0-to-1 ruler" in text and "From the confirmatory study onward I use a scale-invariant rule instead" in text)
 check("the change from gravity strength to exponent is stated", "changed the strength of gravity" in text and "the slight changes move the exponent instead" in text)

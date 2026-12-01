@@ -2,7 +2,7 @@
 
 Quick reference for *When the Data Disagree with the Textbook* (`writeup/manuscript.md`). Every number is filled in from the data by `writeup/paper/build_release.py` and checked by `writeup/paper/verify_manuscript.py`. "Followed" means within 5% of the data's correct answer. "Slight" laws have a slightly changed exponent.
 
-**Read these numbers with three cautions.** Gemma's precision on Crusoe is unknown for the REPL control, scaffolds, extension and noisy controls (the confirmatory study and Track 1 used a 16-bit Vast.ai GPU). Plans were committed with their results, so git does not prove they came first. Results marked *post hoc* were found after looking and are leads, not tests.
+**Read these numbers with three cautions.** Gemma's precision on Crusoe is unknown for the REPL control, scaffolds, extension, noisy controls and thinking control (the confirmatory study and Track 1 used a 16-bit Vast.ai GPU). Plans were committed with their results, so git does not prove they came first. Results marked *post hoc* were found after looking and are leads, not tests.
 
 ## Slight laws followed, by law (no tool)
 
@@ -90,3 +90,20 @@ For scale, the true form fitted by ordinary least squares is within 5% on 23/40 
 **Pattern** (*post hoc*, uncorrected). An overfit or wrong form that the script had fit beat the law's own form on the points in 22 Gemma and 16 Claude scaffold-B episodes and was adopted in 2 and 3. Pooled over both models and both noise levels, 12 items left the 10% band and 1 entered it (p = 0.003; 0.008 grouped by base law). 9 of the 12 kept the textbook family: 5 added free parameters and 4 only changed how the constants were fitted.
 
 **Labels.** One rater (the AI assistant), from shuffled replies with model, condition and noise hidden; a reply can still reveal its condition. 4 of 142 labels are ambiguous, and flipping them leaves the registered verdict unchanged.
+
+## Thinking mode: Gemma, slight springs, thinking off and on
+
+| Condition (Crusoe) | Followed | Straight line | Neither | Real springs |
+|---|---|---|---|---|
+| No tool, thinking off | 13 | 6 | 5 | 8/8 |
+| No tool, thinking on | 16 | 4 | 4 | 8/8 |
+| Python, thinking off | 7 | 16 | 1 | 8/8 |
+| Python, thinking on | 19 | 4 | 1 | 8/8 |
+
+**Registered result: thinking significantly reduced the tool-amplified collapse** (16 to 4 of 24 straight lines, Holm p = 0.0015; followed 7 to 19). The net number the tool added went from 10 to 0. It does not meet the "eliminates" cutoff (3 or fewer). Without the tool, thinking made no significant difference (6 to 4, Holm p = 1.00); 4 of those episodes were cut off at 16,384 tokens and are that cell's "neither".
+
+**Caveats.** The token limit rose from 4096 to 16,384 along with thinking, the thinking-off baselines were not rerun, the items were used before, and the hypotheses and cutoffs were drafted by the AI assistant.
+
+**Trace audit** of the 8 remaining straight lines (never noticed curvature / noticed and kept the line / switched and went back): Python 0 / 2 / 2, no tool 0 / 3 / 1; mixed by the registered rule. All 8 noticed the curvature. Two passes by fresh instances of the same AI model family agreed on 8 of 8, with several (b) or (c) choices called close. *Post hoc:* all 24 Python episodes on slight springs fit a power law; the right value was printed and discarded in all 4 Python collapses; the reason was what is standard for such problems in 7 of 8 and Hooke's law in 1; 4 of 64 traces claim a web search that did not happen (3 ended as straight lines).
+
+**Against scaffold B** (*post hoc*, not run together): thinking left 4 of 24 straight lines and scaffold B with thinking off left 0 of 24, not a significant difference (p = 0.12).
