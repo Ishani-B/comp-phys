@@ -85,7 +85,7 @@ python3 track2_thinking_control/scripts/verify_thinking.py
 python3 writeup/paper/verify_manuscript.py
 ```
 
-Expected: 25 of 25, 66 of 66, 35 of 35 and 302 of 302. The last script rewrites `writeup/paper/VERIFICATION.md`. Three of its 302 checks (beginning "origin/main is 85b8932", "the multi-law continuation" and "the follow-up commits") test the manuscript's dated statement that later work had not yet been pushed. They fail in a clone of the published repository, so 299 of 302 is expected there, with only those three failing. They do not concern data or results.
+Expected: 25 of 25, 66 of 66, 35 of 35 and 302 of 302. The last script rewrites `writeup/paper/VERIFICATION.md`. It reads the git history, so it needs a full clone, not a shallow one or a downloaded zip.
 
 To run all saved model code again in the sandbox (macOS):
 
@@ -100,7 +100,7 @@ Collecting new data is separate and is not free: the runners call hosted models 
 
 Hypotheses, tests and cutoffs are in [`PLAN.md`](PLAN.md) and each experiment's own `PLAN.md`; datasets and checksums are in [`data/DATA.md`](data/DATA.md); results with their cautions are in [`RESULTS_SUMMARY.md`](RESULTS_SUMMARY.md). Manuscript Sections 2.3 and 7 give the status of every result and the full limitations. The main caveats are:
 
-- **Timing is documented, not independently proven.** Plans were committed together with their results and no third-party registry was used, so git does not prove that the plans came first. Plans were amended before runs or before scoring, and the amendments are listed in them.
+- **Timing is documented, not independently proven.** Plans were committed together with their results and no third-party registry was used, so git does not prove that the plans came first. The plans of every follow-up after the confirmatory study were published only after their runs. Plans were amended before runs or before scoring, and the amendments are listed in them.
 - **AI assistance.** The experiments were implemented, run and analyzed with an AI coding assistant (Claude, through Claude Code), and Claude Sonnet 4.6 is one of the models tested. The assistant wrote the tests and cutoffs of the scaffold, extension, noisy-control and thinking-control plans and of Claude's addendum, and the author did not review them before the calls.
 - **Hand coding.** The noisy-run form labels have one rater, the assistant, and feed two registered tests. The thinking traces were classed in two passes by instances of the same AI model family, not by independent humans.
 - **Incomplete run.** Claude's noisy run stopped at 31 of 40 pairs when its budget ran out.

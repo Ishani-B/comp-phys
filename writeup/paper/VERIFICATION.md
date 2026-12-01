@@ -217,10 +217,10 @@
 | 211 | GPU and vLLM facts match vast_machine.json | pass |  |
 | 212 | all extension calls are temperature 0 and at most 4096 tokens; Gemma via Crusoe, Claude via Anthropic | pass |  |
 | 213 | the confirmatory commit changed PLAN.md and the results together (so git does not prove the order) | pass |  |
-| 214 | origin/main is 85b8932, so the later commits were not pushed when checked | pass |  |
+| 214 | the confirmatory commit comes before every follow-up commit named in Section 8 | pass |  |
 | 215 | the commits named in Section 8 exist | pass |  |
-| 216 | the multi-law continuation, the noisy controls, the manuscript and the summary are not on origin/main | pass |  |
-| 217 | the follow-up commits are ahead of origin/main | pass |  |
+| 216 | the multi-law continuation, the noisy controls, the thinking control, the manuscript and the summary are tracked, and were in neither the confirmatory commit nor the last commit Section 8 names | pass |  |
+| 217 | the commits named in Section 8 are in this branch's history | pass |  |
 | 218 | confirmatory plan lists three amendments and Track 1 v1 lists six | pass |  |
 | 219 | hosts: confirmatory Gemma on Vast in bf16, extension Gemma on Crusoe with an unknown format | pass |  |
 | 220 | hosts: every REPL, no-tool and scaffold episode ran on Crusoe | pass |  |

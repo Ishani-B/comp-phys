@@ -279,12 +279,12 @@ check("GPU and vLLM facts match vast_machine.json", (N["gpu_name"], N["gpu_gb"],
 check("all extension calls are temperature 0 and at most 4096 tokens; Gemma via Crusoe, Claude via Anthropic", all(r["temperature"] == "0.0" and r["max_tokens"] == "4096" and ((r["model"] == pn.G) == (r["provider"] == "Crusoe")) for r in pn.csvrows("multilaw_continuation", "results", "run_log.csv")))
 
 # 8. Git facts
-pub = git("rev-parse", "--verify", "--quiet", "origin/main")
 check("the confirmatory commit changed PLAN.md and the results together (so git does not prove the order)", all(f in git("show", "--name-only", "--format=", "85b8932").splitlines() for f in ("PLAN.md", "results/confirmatory/run_log.csv")))
-check("origin/main is 85b8932, so the later commits were not pushed when checked", pub.startswith("85b8932"))
+anc = lambda a, b: subprocess.run(["git", "merge-base", "--is-ancestor", a, b], cwd=ROOT, capture_output=True).returncode == 0
+check("the confirmatory commit comes before every follow-up commit named in Section 8", all(anc("85b8932", c) and not anc(c, "85b8932") for c in ("1e30ac3", "51dba4a", "cf20697", "cc42e47", "8c91ce8")))
 check("the commits named in Section 8 exist", all(git("cat-file", "-t", c) == "commit" for c in ("85b8932", "1e30ac3", "51dba4a", "cf20697", "cc42e47", "8c91ce8")))
-check("the multi-law continuation, the noisy controls, the manuscript and the summary are not on origin/main", all(git("ls-tree", "-r", "origin/main", "--name-only", x) == "" for x in ("multilaw_continuation", "track2_noisy_controls", "track2_thinking_control", "writeup/manuscript.md", "RESULTS_SUMMARY.md")))
-check("the follow-up commits are ahead of origin/main", all(git("merge-base", "--is-ancestor", c, "origin/main") != "x" and subprocess.run(["git", "merge-base", "--is-ancestor", c, "origin/main"], cwd=ROOT).returncode != 0 for c in ("1e30ac3", "51dba4a", "cf20697", "cc42e47", "8c91ce8")))
+check("the multi-law continuation, the noisy controls, the thinking control, the manuscript and the summary are tracked, and were in neither the confirmatory commit nor the last commit Section 8 names", all(git("ls-tree", "-r", "HEAD", "--name-only", x) != "" and git("ls-tree", "-r", "85b8932", "--name-only", x) == "" and git("ls-tree", "-r", "8c91ce8", "--name-only", x) == "" for x in ("multilaw_continuation", "track2_noisy_controls", "track2_thinking_control", "writeup/manuscript.md", "RESULTS_SUMMARY.md")))
+check("the commits named in Section 8 are in this branch's history", all(anc(c, "HEAD") for c in ("85b8932", "1e30ac3", "51dba4a", "cf20697", "cc42e47", "8c91ce8")))
 check("confirmatory plan lists three amendments and Track 1 v1 lists six", len(re.findall(r"\*\*Amendment", read("PLAN.md"))) >= 3 and len(re.findall(r"^\d\. \*", read("PLAN.md").split("## Track 1: inside")[1].split("## Track 1 v2")[0].split("**Amendments")[1].split("**Phase 0")[0], re.M)) == 6)
 
 # 8a. Host and format caveats are true and stated

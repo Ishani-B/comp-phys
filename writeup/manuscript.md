@@ -2,7 +2,7 @@
 
 **Ishani Bakshi**, Department of Computer Science, Princeton University (Class of 2030)
 AI Exploration Lab. Mentor: Suyog Chandramouli.
-Manuscript draft, 30 November 2026. Code and data: [github.com/Ishani-B/comp-phys](https://github.com/Ishani-B/comp-phys) (see Section 8 for what is and is not public yet).
+Manuscript draft, 30 November 2026. Code and data: [github.com/Ishani-B/comp-phys](https://github.com/Ishani-B/comp-phys) (see Section 8 for how the work was published).
 
 ## Abstract
 
@@ -337,7 +337,7 @@ Every run above had thinking off. I asked whether thinking before and between to
 
 The repository contains the items, prompts, run logs, raw replies, executed code and analysis scripts. Everything needed to recompute the tables is in `results/`, `track1_mech_interp/`, `track1_mech_interp_v2/`, `repl_control/`, `track2_scaffold/`, `multilaw_continuation/`, `track2_noisy_controls/` and `track2_thinking_control/`. The table numbers in this paper are produced by `writeup/paper/paper_numbers.py` from those files and inserted by a template, and `writeup/paper/verify_manuscript.py` checks the result (the checks and their outcomes are in `writeup/paper/VERIFICATION.md`).
 
-At the time of writing, the confirmatory study, the archived Track 1 v1 and v2 runs, the REPL control and the scaffold experiment are in local commits (`85b8932`, `1e30ac3`, `51dba4a`, `cf20697`, `cc42e47`, `8c91ce8`); the first of these is public and the others were not pushed when this draft was written. The multi-law continuation, the noisy controls, the thinking control, this manuscript and the results summary were local only, not pushed, when this draft was written. Access to Claude and Gemma is through OpenRouter (keys not included), and Gemma's confirmatory and Track 1 runs used a rented GPU. Costs were $5.65 for Claude in the confirmatory run and $1.24 for the registered extension ($1.06 of it Claude) and $5.87 for Claude's Python episodes, and $0.06 (Gemma) and $3.51 (Claude, estimated at $2.97 for all 80 episodes) for the noisy controls, and $0.32 for the thinking control; the other costs are listed in the plans.
+The confirmatory study, the archived Track 1 v1 and v2 runs, the REPL control and the scaffold experiment are in separate commits (`85b8932`, `1e30ac3`, `51dba4a`, `cf20697`, `cc42e47`, `8c91ce8`). The first of these was published before the others were made. The others, and the later commits holding the multi-law continuation, the noisy controls, the thinking control, this manuscript and the results summary, were kept local and published together afterwards, so the plans of those follow-ups were not public when their runs were made. Access to Claude and Gemma is through OpenRouter (keys not included), and Gemma's confirmatory and Track 1 runs used a rented GPU. Costs were $5.65 for Claude in the confirmatory run and $1.24 for the registered extension ($1.06 of it Claude) and $5.87 for Claude's Python episodes, and $0.06 (Gemma) and $3.51 (Claude, estimated at $2.97 for all 80 episodes) for the noisy controls, and $0.32 for the thinking control; the other costs are listed in the plans.
 
 Commands, from the repository root:
 
