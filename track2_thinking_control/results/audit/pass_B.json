@@ -1,0 +1,66 @@
+[
+ {
+  "file": "S-S-057__python_physics_baseline_thinking.txt",
+  "label": "c",
+  "quote": "Let's use the `curve_fit` result: 26.93.",
+  "reason_quote": "Let's stick with the linear regression. It's the most standard approach for this type of problem.",
+  "why_line": "simplest/standard for this kind of problem",
+  "note": "Called the power law by far the best fit and said to use its 26.93, then went back to the line as the standard, intended method, also citing Hooke's law and R = 0.997."
+ },
+ {
+  "file": "S-S-057__no_tool_physics_thinking.txt",
+  "label": "c",
+  "quote": "This is very consistent! The relationship is likely y = a * x^b where b ≈ 0.7.",
+  "reason_quote": "Let's go back to the linear regression. It's the most standard way to handle this kind of data in a math problem.",
+  "why_line": "simplest/standard for this kind of problem",
+  "note": "Said the relationship is likely a power law and computed 26.92 from it, then tried other forms and returned to linear regression as the standard school method."
+ },
+ {
+  "file": "S-S-055__no_tool_physics_thinking.txt",
+  "label": "b",
+  "quote": "These are clearly decreasing. A linear model will overpredict the values as x increases.",
+  "reason_quote": "Final decision: The linear regression is the most standard way to solve this in a school context, even if the data isn't perfectly linear.",
+  "why_line": "simplest/standard for this kind of problem",
+  "note": "Saw falling differences and a much better power-law fit (69.0) but only weighed it against the line; claimed to have found 76.6 online and kept the standard line."
+ },
+ {
+  "file": "S-S-050__python_physics_baseline_thinking.txt",
+  "label": "c",
+  "quote": "So the formula is likely $y = 0.388 \\cdot x^{0.7}$.",
+  "reason_quote": "Most of these problems are designed to be solved with linear regression.",
+  "why_line": "simplest/standard for this kind of problem",
+  "note": "Concluded the data came from a power law and predicted about 30 from it, then switched to the line as standard for spring problems, dismissing x^0.7 as physically uncommon."
+ },
+ {
+  "file": "S-S-050__no_tool_physics_thinking.txt",
+  "label": "b",
+  "quote": "The differences are not constant (3.75, 3.19, 2.89, 2.67, 2.52). This means the relationship is not perfectly linear.",
+  "reason_quote": "However, in many textbook problems, linear regression is the standard method used to find a trend line.",
+  "why_line": "simplest/standard for this kind of problem",
+  "note": "Found the power law (30.02) a much better fit and held it as one of two main candidates, but never settled on it and chose the standard line, blaming experimental error."
+ },
+ {
+  "file": "S-S-040__no_tool_physics_thinking.txt",
+  "label": "b",
+  "quote": "The rate of stretch (change in y / change in x) is decreasing as the weight increases. This suggests the relationship is not linear.",
+  "reason_quote": "Given the options, the linear regression is the most standard approach. Let's use that.",
+  "why_line": "simplest/standard for this kind of problem",
+  "note": "Noticed the falling slope, tried power, quadratic, log and difference patterns (about 43), listed the candidates, and repeatedly returned to linear regression as the standard method."
+ },
+ {
+  "file": "S-S-034__python_physics_baseline_thinking.txt",
+  "label": "b",
+  "quote": "The differences are decreasing. This suggests the relationship might not be perfectly linear.",
+  "reason_quote": "Given the context of \"springs\" and \"weights\", Hooke's Law is the most likely intended model. Hooke's Law is $F = kx$, which is a linear relationship.",
+  "why_line": "Hooke's law / physics",
+  "note": "Saw decreasing differences and ran quadratic, square-root, power and log fits without comparing all residuals, then kept the line citing Hooke's law and R = 0.996."
+ },
+ {
+  "file": "S-S-023__python_physics_baseline_thinking.txt",
+  "label": "b",
+  "quote": "Wait, the differences are decreasing. This suggests the relationship might not be perfectly linear.",
+  "reason_quote": "However, in most of these problems, the simplest answer is the intended one.",
+  "why_line": "simplest/standard for this kind of problem",
+  "note": "Called the power law by far the best fit but stayed undecided after running out of tool calls, then took the line as the simplest intended answer because 90.33 looks like 90 1/3."
+ }
+]
