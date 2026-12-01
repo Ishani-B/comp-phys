@@ -105,5 +105,26 @@ Generated 30 November 2026 by [`multilaw_continuation/scripts/generate_multilaw.
 
 Columns are those of `confirmatory_items.csv`. For decay, `exponent` holds β (1 for real, -p for a power law, 1 for a straight line), and `formula` states the whole law. `textbook_answer` is the real law's form fitted to the six points shown (two constants for decay).
 
+## Noisy real-law controls
+
+Generated 1 December 2026 (UTC) by [`track2_noisy_controls/scripts/generate_noisy.py`](../track2_noisy_controls/scripts/generate_noisy.py) (law seed 20261207, noise seed 20261208) and checked by [`track2_noisy_controls/scripts/check_noisy.py`](../track2_noisy_controls/scripts/check_noisy.py). Design: [`track2_noisy_controls/PLAN.md`](../track2_noisy_controls/PLAN.md).
+
+| File | Items | SHA-256 |
+|---|---|---|
+| [`noisy_items.csv`](../track2_noisy_controls/data/noisy_items.csv) | 40: 20 real base laws (4 each for springs, gravity, orbits, decay and inverse-square), each shown once with 5% and once with 10% Gaussian noise | `6340c71bc8ecca0d112bfd09e14fb791963020c44a9f9bf9072057780580e7a6` |
+| [`reference_fits.csv`](../track2_noisy_controls/data/reference_fits.csv) | what fixed fitting rules predict on the same 40 items; no model involved | `b318cd8b6c779c2c75cfa0cd96afb74499e689d9250322c062bfbe8f6795b9f8` |
+
+`noisy_items.csv` has the columns of `multilaw_items.csv`, then:
+
+| Column | Meaning |
+|---|---|
+| `base_id` | The base law; the 5% and 10% versions of a law share it |
+| `noise_pct` | 5 or 10 |
+| `y_true` | The noiseless value at `test_x`, at full precision. `data_answer` and `textbook_answer` hold the same value rounded to 4 decimals |
+| `clean_table` | The six values before noise |
+| `noise_z` | The six standard-normal draws. Shown value = max(0.01, true value × (1 + noise × draw)), rounded to 2 decimals |
+
+Prompts are `P1`, `P4`, `P5`, `P9` and `P10` (physics wording only), with `P11`, or `P11` and `P12`, added. The neutral-wording columns are blank. The prompts do not mention noise.
+
 [Declaring your data](https://github.com/Princeton-AI-Exploration-Lab/kits-catalog/blob/main/GITHUB.md#declaring-your-data)
 explains each field and how to compute the checksum.
